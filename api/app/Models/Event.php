@@ -22,6 +22,7 @@ class Event extends Model
         return self::create([
             'title' => $data['title'],
             'description' => $data['description'],
+            'location' => $data['location'],
             'image' => $data['image'],
             'slug' => Str::slug($data['title']),
             'start_date' => $data['start_date'],
@@ -49,6 +50,7 @@ class Event extends Model
         $event->update([
             'title' => $data['title'],
             'description' => $data['description'],
+            'location' => $data['location'],
             'image' => $data['image'],
             'slug' => Str::slug($data['title']),
             'start_date' => $data['start_date'],
@@ -66,7 +68,7 @@ class Event extends Model
 
     public function attendees()
     {
-        return $this->belongsToMany(Attendee::class);
+        return $this->hasMany(Attendee::class);
     }
 
     public function tickets()
