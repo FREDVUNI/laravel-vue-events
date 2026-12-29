@@ -1,7 +1,7 @@
 <template>
-  <section class="container mx-auto px-5 py-12">
+  <section class="min-h-screen flex items-center justify-center px-5 py-12">
     <div
-      class="max-w-sm mx-auto bg-white rounded-lg overflow-hidden p-8 shadow-lg"
+      class="max-w-sm w-full bg-white rounded-lg overflow-hidden p-8 shadow-lg"
     >
       <h1 class="text-2xl font-bold text-center mb-8">Sign in</h1>
       <form @submit="submitHandler">
