@@ -18,6 +18,7 @@
           :src="eventImageUrl(event.image)"
           :alt="event.title"
           class="w-full h-96 object-cover"
+          @error="onImageError"
         />
         <div class="p-8">
           <h1 class="text-3xl font-bold text-gray-800">{{ event.title }}</h1>
@@ -205,10 +206,14 @@ export default {
     },
 
     eventImageUrl(image) {
-      if (!image) return "";
+      if (!image) return "/images/event-placeholder.svg";
       if (/^https?:\/\//i.test(image)) return image;
       const apiUrl = import.meta.env.VITE_API_URL || "";
       return `${apiUrl.replace(/\/api\/?$/, "")}/uploads/events/${image}`;
+    },
+
+    onImageError(event) {
+      event.target.src = "/images/event-placeholder.svg";
     },
   },
 };
