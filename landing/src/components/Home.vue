@@ -460,6 +460,7 @@
 
 <script>
 import axios from "axios";
+import { useAuthStore } from "../stores/authStore";
 
 export default {
   name: "EventsManagement",
@@ -470,6 +471,10 @@ export default {
       upcomingEvents: [],
     };
   },
+  setup() {
+    const authStore = useAuthStore();
+    return { authStore };
+  },
   mounted() {
     window.addEventListener("scroll", this.handleScroll);
     this.fetchUpcomingEvents();
@@ -478,6 +483,10 @@ export default {
     window.removeEventListener("scroll", this.handleScroll);
   },
   methods: {
+    logout() {
+      this.authStore.logout();
+      this.$router.push("/");
+    },
     handleScroll() {
       this.isScrolled = window.scrollY > 0;
     },
