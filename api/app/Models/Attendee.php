@@ -14,7 +14,7 @@ class Attendee extends Model
 
     public static function fetchAttendees()
     {
-        return self::with('events')->latest()->get();
+        return self::with('event')->latest()->get();
     }
 
     public static function createAttendee(array $data)
@@ -53,7 +53,6 @@ class Attendee extends Model
             'name' => $data['name'],
             'email' => $data['email'],
             'phone' => $data['phone'],
-            'email_id' => $data['email_id'],
             'slug' => Str::slug($data['name'] . " " . $data['email']),
             'event_id' => $data['event_id'],
         ]);
@@ -67,8 +66,8 @@ class Attendee extends Model
         return $attendee;
     }
 
-    public function events()
+    public function event()
     {
-        return $this->belongsToMany(Event::class);
+        return $this->belongsTo(Event::class);
     }
 }
