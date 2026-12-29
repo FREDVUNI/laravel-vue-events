@@ -10,78 +10,80 @@
       <div
         id="header"
         :class="{ scrolled: isScrolled }"
-        class="mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4"
+        class="py-4"
       >
-        <a href="#" class="flex items-center gap-2 text-lg font-bold">
-          <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
-          Ratiba
-        </a>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+          <a href="#" class="flex items-center gap-2 text-lg font-bold">
+            <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
+            Ratiba
+          </a>
 
-        <button
-          @click="toggleMobileMenu"
-          class="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none"
-        >
-          <svg
-            class="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
+          <button
+            @click="toggleMobileMenu"
+            class="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none"
           >
-            <path
-              :class="{
-                hidden: mobileMenuOpen,
-                'inline-flex': !mobileMenuOpen,
-              }"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 6h16M4 12h16M4 18h16"
-            ></path>
-            <path
-              :class="{
-                hidden: !mobileMenuOpen,
-                'inline-flex': mobileMenuOpen,
-              }"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"
-            ></path>
-          </svg>
-        </button>
-        <ul
-          :class="{ hidden: mobileMenuOpen }"
-          class="md:flex items-center space-x-4 hidden lg:flex"
-        >
-          <li>
-            <a href="#" class="text-gray-600 hover:text-gray-800">Home</a>
-          </li>
-          <li>
-            <a href="#about" @click="scrollToSection('about', $event)" class="text-gray-600 hover:text-gray-800">About</a>
-          </li>
-          <li>
-            <a href="#upcoming" @click="scrollToSection('upcoming', $event)" class="text-gray-600 hover:text-gray-800"
-              >Events</a
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
             >
-          </li>
-          <li>
-            <a href="#contact" @click="scrollToSection('contact', $event)" class="text-gray-600 hover:text-gray-800"
-              >Contact</a
-            >
-          </li>
-          <li v-if="authStore.isAuthenticated">
-            <button
-              @click="logout"
-              class="text-gray-600 hover:text-gray-800"
-            >
-              Sign Out
-            </button>
-          </li>
-          <li v-else class="flex items-center gap-2 ml-2">
-            <router-link to="/login" class="nav-pill-ghost">Log in</router-link>
-            <router-link to="/signup" class="nav-pill-solid">Sign up</router-link>
-          </li>
-        </ul>
+              <path
+                :class="{
+                  hidden: mobileMenuOpen,
+                  'inline-flex': !mobileMenuOpen,
+                }"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+              <path
+                :class="{
+                  hidden: !mobileMenuOpen,
+                  'inline-flex': mobileMenuOpen,
+                }"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+          <ul
+            :class="{ hidden: mobileMenuOpen }"
+            class="md:flex items-center space-x-4 hidden lg:flex"
+          >
+            <li>
+              <a href="#" class="text-gray-600 hover:text-gray-800">Home</a>
+            </li>
+            <li>
+              <a href="#about" @click="scrollToSection('about', $event)" class="text-gray-600 hover:text-gray-800">About</a>
+            </li>
+            <li>
+              <a href="#upcoming" @click="scrollToSection('upcoming', $event)" class="text-gray-600 hover:text-gray-800"
+                >Events</a
+              >
+            </li>
+            <li>
+              <a href="#contact" @click="scrollToSection('contact', $event)" class="text-gray-600 hover:text-gray-800"
+                >Contact</a
+              >
+            </li>
+            <li v-if="authStore.isAuthenticated">
+              <button
+                @click="logout"
+                class="text-gray-600 hover:text-gray-800"
+              >
+                Sign Out
+              </button>
+            </li>
+            <li v-else class="flex items-center gap-2 ml-2">
+              <router-link to="/login" class="nav-pill-ghost">Log in</router-link>
+              <router-link to="/signup" class="nav-pill-solid">Sign up</router-link>
+            </li>
+          </ul>
+        </div>
       </div>
       <div
         :class="{ block: mobileMenuOpen, hidden: !mobileMenuOpen }"
@@ -480,7 +482,7 @@
     </section>
 
     <footer class="bg-gray-900 pt-16 pb-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-10">
           <div class="col-span-2 sm:col-span-1">
             <a href="#" class="flex items-center gap-2 text-white font-bold text-lg mb-4">
