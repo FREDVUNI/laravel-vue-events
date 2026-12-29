@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
+import EventsBrowseView from "../views/EventsBrowseView.vue";
 import EventDetailsView from "../views/EventDetailsView.vue";
 import LoginView from "../views/LoginView.vue";
 import SignupView from "../views/SignupView.vue";
@@ -13,6 +14,11 @@ const router = createRouter({
       path: "/",
       name: "home",
       component: HomeView,
+    },
+    {
+      path: "/events",
+      name: "events-browse",
+      component: EventsBrowseView,
     },
     {
       path: "/events/:slug",
