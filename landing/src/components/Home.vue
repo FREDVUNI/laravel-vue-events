@@ -57,15 +57,15 @@
             <a href="#" class="text-gray-600 hover:text-gray-800">Home</a>
           </li>
           <li>
-            <a href="#about" class="text-gray-600 hover:text-gray-800">About</a>
+            <a href="#about" @click="scrollToSection('about', $event)" class="text-gray-600 hover:text-gray-800">About</a>
           </li>
           <li>
-            <a href="#upcoming" class="text-gray-600 hover:text-gray-800"
+            <a href="#upcoming" @click="scrollToSection('upcoming', $event)" class="text-gray-600 hover:text-gray-800"
               >Events</a
             >
           </li>
           <li>
-            <a href="#contact" class="text-gray-600 hover:text-gray-800"
+            <a href="#contact" @click="scrollToSection('contact', $event)" class="text-gray-600 hover:text-gray-800"
               >Contact</a
             >
           </li>
@@ -98,6 +98,7 @@
           <li>
             <a
               href="#about"
+              @click="scrollToSection('about', $event)"
               class="block px-4 py-2 text-gray-600 hover:text-gray-800"
               >About</a
             >
@@ -105,6 +106,7 @@
           <li>
             <a
               href="#upcoming"
+              @click="scrollToSection('upcoming', $event)"
               class="block px-4 py-2 text-gray-600 hover:text-gray-800"
               >Events</a
             >
@@ -112,6 +114,7 @@
           <li>
             <a
               href="#contact"
+              @click="scrollToSection('contact', $event)"
               class="block px-4 py-2 text-gray-600 hover:text-gray-800"
               >Contact</a
             >
@@ -169,11 +172,13 @@
         <div class="hero-cta mt-10 flex flex-wrap items-center justify-center gap-4">
           <a
             href="#upcoming"
+            @click="scrollToSection('upcoming', $event)"
             class="hero-btn-primary inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition"
             >Explore Events</a
           >
           <a
             href="#about"
+            @click="scrollToSection('about', $event)"
             class="hero-btn-ghost inline-block border-2 border-white/50 hover:border-white text-white font-bold py-3 px-6 rounded-lg transition"
             >Learn More</a
           >
@@ -188,20 +193,24 @@
         class="hero-event-card hidden lg:flex"
         :class="spot.class"
       >
-        <img
-          v-if="upcomingEvents[index]"
-          :src="eventImageUrl(upcomingEvents[index].image)"
-          :alt="upcomingEvents[index].title"
-          class="hero-event-card-img"
-          @error="onImageError"
-        />
+        <span class="hero-event-thumb-wrap">
+          <img
+            v-if="upcomingEvents[index]"
+            :src="eventImageUrl(upcomingEvents[index].image)"
+            :alt="upcomingEvents[index].title"
+            class="hero-event-card-img"
+            @error="onImageError"
+          />
+          <span class="hero-event-pulse"></span>
+        </span>
         <span v-if="upcomingEvents[index]" class="hero-event-card-text">
           <span class="hero-event-card-label">{{ formatDate(upcomingEvents[index].start_date) }}</span>
           <span class="hero-event-card-title">{{ upcomingEvents[index].title }}</span>
         </span>
+        <i class="fas fa-arrow-right hero-event-arrow"></i>
       </router-link>
 
-      <a href="#categories" class="hero-scroll-cue" aria-label="Scroll down">
+      <a href="#categories" @click="scrollToSection('categories', $event)" class="hero-scroll-cue" aria-label="Scroll down">
         <i class="fas fa-chevron-down"></i>
       </a>
 
@@ -272,6 +281,7 @@
             </p>
             <a
               href="#upcoming"
+              @click="scrollToSection('upcoming', $event)"
               class="inline-flex items-center gap-2 mt-6 text-indigo-600 font-semibold hover:text-indigo-800 transition"
             >
               See what's on <i class="fas fa-arrow-right text-sm"></i>
@@ -500,9 +510,9 @@
             </h4>
             <ul class="space-y-3 text-gray-400 text-sm">
               <li><a href="#" class="hover:text-white transition">Home</a></li>
-              <li><a href="#about" class="hover:text-white transition">About</a></li>
-              <li><a href="#upcoming" class="hover:text-white transition">Events</a></li>
-              <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+              <li><a href="#about" @click="scrollToSection('about', $event)" class="hover:text-white transition">About</a></li>
+              <li><a href="#upcoming" @click="scrollToSection('upcoming', $event)" class="hover:text-white transition">Events</a></li>
+              <li><a href="#contact" @click="scrollToSection('contact', $event)" class="hover:text-white transition">Contact</a></li>
             </ul>
           </div>
 
@@ -554,6 +564,7 @@
 <script>
 import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
+import { consumePendingScroll } from "../scrollIntent";
 
 export default {
   name: "Ratiba",
@@ -588,6 +599,11 @@ export default {
     window.addEventListener("scroll", this.handleScroll);
     this.fetchUpcomingEvents();
     this.initScrollAnimations();
+
+    const pendingSection = consumePendingScroll();
+    if (pendingSection) {
+      this.$nextTick(() => requestAnimationFrame(() => this.scrollToSection(pendingSection)));
+    }
   },
   beforeUnmount() {
     window.removeEventListener("scroll", this.handleScroll);
@@ -617,6 +633,14 @@ export default {
     logout() {
       this.authStore.logout();
       this.$router.push("/");
+    },
+    scrollToSection(id, event) {
+      if (event) event.preventDefault();
+      this.mobileMenuOpen = false;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top, behavior: "smooth" });
     },
     handleScroll() {
       this.isScrolled = window.scrollY > 0;
@@ -926,34 +950,83 @@ export default {
 .hero-event-card {
   position: absolute;
   z-index: 10;
-  width: 168px;
-  flex-direction: column;
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.97);
-  border-radius: 1rem;
-  padding: 0.5rem;
+  width: 232px;
+  align-items: center;
+  gap: 0.7rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 1.1rem;
+  padding: 0.6rem 0.8rem 0.6rem 0.6rem;
   text-decoration: none;
-  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.4);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 14px 28px -10px rgba(79, 70, 229, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .hero-event-card:hover {
-  transform: translateY(-5px) rotate(0deg) !important;
-  box-shadow: 0 20px 36px -12px rgba(0, 0, 0, 0.45);
+  transform: translateY(-6px) rotate(0deg) scale(1.03) !important;
+  background: rgba(255, 255, 255, 0.99);
+  box-shadow: 0 20px 36px -10px rgba(79, 70, 229, 0.45), 0 10px 20px -8px rgba(0, 0, 0, 0.35);
+}
+
+.hero-event-card:hover .hero-event-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+  color: #4f46e5;
+}
+
+.hero-event-thumb-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
 }
 
 .hero-event-card-img {
-  width: 100%;
-  height: 80px;
+  width: 44px;
+  height: 44px;
   object-fit: cover;
-  border-radius: 0.6rem;
+  border-radius: 0.65rem;
   display: block;
+}
+
+.hero-event-pulse {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95);
+}
+
+.hero-event-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #f59e0b;
+  animation: heroPulseRing 1.8s ease-out infinite;
+}
+
+@keyframes heroPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
 }
 
 .hero-event-card-text {
   display: flex;
   flex-direction: column;
-  padding: 0 0.2rem 0.15rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .hero-event-card-label {
@@ -966,32 +1039,54 @@ export default {
 
 .hero-event-card-title {
   margin-top: 0.15rem;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.25;
   color: #111827;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-event-arrow {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: #c7d2fe;
+  opacity: 0.6;
+  transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
 }
 
 .hero-event-spot-1 {
-  top: 20%;
-  left: 6%;
-  transform: rotate(-7deg);
+  top: 18%;
+  left: 5%;
+  animation: heroFloat1 7s ease-in-out infinite;
 }
 
 .hero-event-spot-2 {
-  top: 58%;
-  right: 5%;
-  transform: rotate(5deg);
+  top: 56%;
+  right: 4%;
+  animation: heroFloat2 8s ease-in-out infinite 0.6s;
 }
 
 .hero-event-spot-3 {
-  bottom: 9%;
-  left: 12%;
-  transform: rotate(-4deg);
+  bottom: 15%;
+  left: 10%;
+  animation: heroFloat3 7.5s ease-in-out infinite 1.2s;
+}
+
+@keyframes heroFloat1 {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(-6deg) translateY(-10px); }
+}
+
+@keyframes heroFloat2 {
+  0%, 100% { transform: rotate(5deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-12px); }
+}
+
+@keyframes heroFloat3 {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(-4deg) translateY(-9px); }
 }
 
 .hero-scroll-cue {
@@ -1306,6 +1401,16 @@ export default {
   }
 
   .hero-scroll-cue {
+    animation: none;
+  }
+
+  .hero-event-spot-1,
+  .hero-event-spot-2,
+  .hero-event-spot-3 {
+    animation: none;
+  }
+
+  .hero-event-pulse::after {
     animation: none;
   }
 }
