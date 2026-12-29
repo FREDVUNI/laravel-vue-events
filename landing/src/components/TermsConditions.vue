@@ -14,10 +14,10 @@
         <section>
           <p>
             These Terms and Conditions ("Terms") govern access to and use of
-            the Karibu Events platform, including its website, APIs and
+            the Ratiba platform, including its website, APIs and
             any associated mobile or desktop applications (together, the
-            "Platform"), operated by Karibu Events, Kampala, Uganda
-            ("Karibu Events", "we", "us" or "our"). By creating an
+            "Platform"), operated by Ratiba, Kampala, Uganda
+            ("Ratiba", "we", "us" or "our"). By creating an
             account, browsing events, registering for an event, or purchasing
             a ticket through the Platform, you ("User", "you") agree to be
             bound by these Terms. If you do not agree, you must not use the
@@ -74,7 +74,7 @@
             description), for obtaining any licences, permits or approvals
             required by Ugandan law or local authorities to host the Event,
             and for honouring the terms under which Tickets were sold or
-            RSVPs accepted. Karibu Events is not a party to, and assumes
+            RSVPs accepted. Ratiba is not a party to, and assumes
             no liability for, the relationship between an Organizer and an
             Attendee, except as expressly stated in these Terms.
           </p>
@@ -89,13 +89,13 @@
             subject to availability and the Organizer's own conditions. Where
             an Event requires payment, Ticket prices are set by the Organizer
             and displayed before checkout; payments are processed through a
-            third-party payment processor, and Karibu Events does not
+            third-party payment processor, and Ratiba does not
             store your full card or mobile money credentials. All amounts
             are inclusive of any fees disclosed at checkout unless stated
             otherwise. Refunds, exchanges and cancellations are governed by
             the Organizer's stated policy for that Event; where no policy is
             stated, Tickets are non-refundable except where an Event is
-            cancelled by its Organizer or by Karibu Events, in which case
+            cancelled by its Organizer or by Ratiba, in which case
             a refund of the Ticket price (excluding non-recoverable
             processing fees) will be arranged within a reasonable time.
           </p>
@@ -133,10 +133,10 @@
           </h2>
           <p>
             The Platform's software, design, logos and branding are the
-            property of Karibu Events or its licensors and may not be
+            property of Ratiba or its licensors and may not be
             copied, reproduced or distributed without prior written consent.
             Organizers retain ownership of the Event content they upload, but
-            grant Karibu Events a licence to display and distribute that
+            grant Ratiba a licence to display and distribute that
             content solely for operating the Platform.
           </p>
         </section>
@@ -147,13 +147,13 @@
           </h2>
           <p>
             The Platform is provided "as is" and "as available." To the
-            fullest extent permitted by the laws of Uganda, Karibu Events
+            fullest extent permitted by the laws of Uganda, Ratiba
             disclaims all warranties, express or implied, regarding the
             Platform's availability, accuracy or fitness for a particular
             purpose, and does not guarantee that any Event will take place as
-            advertised. Karibu Events's aggregate liability for any
+            advertised. Ratiba's aggregate liability for any
             claim arising from use of the Platform is limited to the amount
-            of fees, if any, paid by you to Karibu Events (as opposed to
+            of fees, if any, paid by you to Ratiba (as opposed to
             an Organizer) in the twelve months preceding the claim, except
             where such limitation is not permitted by law.
           </p>
@@ -217,7 +217,7 @@
             This document is provided to give Users a clear, good-faith
             description of the terms governing use of the Platform under
             Ugandan law. It is not a substitute for advice from a qualified
-            Ugandan advocate, and Karibu Events recommends professional
+            Ugandan advocate, and Ratiba recommends professional
             legal review before relying on it for a specific commercial or
             regulatory situation.
           </p>

@@ -11,6 +11,6 @@
   <line x1="24" y1="16" x2="24" y2="26" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
   <line x1="40" y1="16" x2="40" y2="26" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
   <circle cx="40" cy="40" r="5" fill="#f59e0b"/>
-  <text x="76" y="31" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffffff">Karibu</text>
+  <text x="76" y="31" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffffff">Ratiba</text>
   <text x="76" y="52" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#9ca3af" letter-spacing="1">EVENTS</text>
 </svg>

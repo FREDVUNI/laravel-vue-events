@@ -13,12 +13,12 @@
       <div class="prose-like space-y-6 text-gray-700 leading-relaxed">
         <section>
           <p>
-            Karibu Events, Kampala, Uganda ("Karibu Events", "we",
-            "us" or "our") operates the Karibu Events platform (the
+            Ratiba, Kampala, Uganda ("Ratiba", "we",
+            "us" or "our") operates the Ratiba platform (the
             "Platform"). This Privacy Policy explains what personal data we
             collect from Organizers and Attendees, how we use it, and the
             rights available to you under the Data Protection and Privacy
-            Act, 2019 of Uganda ("the DPPA"). Karibu Events acts as the
+            Act, 2019 of Uganda ("the DPPA"). Ratiba acts as the
             data controller for personal data processed through the
             Platform.
           </p>
@@ -47,7 +47,7 @@
               <strong>Transaction data:</strong> for paid Tickets, the
               payment method, status, amount and a transaction reference.
               Full card or mobile money credentials are handled directly by
-              our payment processor and are not stored by Karibu Events.
+              our payment processor and are not stored by Ratiba.
             </li>
             <li>
               <strong>Technical data:</strong> basic request information
@@ -234,7 +234,7 @@
             This document is provided to give Users a clear, good-faith
             description of how data is handled under Ugandan law. It is not
             a substitute for advice from a qualified Ugandan advocate, and
-            Karibu Events recommends professional legal review before
+            Ratiba recommends professional legal review before
             relying on it for a specific commercial or regulatory situation.
           </p>
         </section>

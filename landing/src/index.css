@@ -6,6 +6,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* base.css resets font-weight on every element and pseudo-element, which
+   strips Font Awesome's required weight off its icon glyphs. */
+.fas::before,
+.fa-solid::before {
+  font-weight: 900 !important;
+}
+.far::before,
+.fa-regular::before,
+.fab::before,
+.fa-brands::before {
+  font-weight: 400 !important;
+}
+
 [data-animate] {
   opacity: 0;
   transform: translateY(32px);

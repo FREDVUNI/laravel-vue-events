@@ -1,93 +1,70 @@
 <template>
-  <div class="min-h-screen flex">
-    <div class="hidden lg:flex lg:w-5/12 brand-panel relative flex-col justify-between p-12">
-      <router-link to="/" class="flex items-center gap-2 text-white font-bold text-lg relative z-10">
-        <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
-        Karibu Events
-      </router-link>
-      <div class="relative z-10">
-        <h2 class="text-3xl font-bold text-white leading-snug">
-          Welcome back. Your next event is waiting.
-        </h2>
-        <p class="mt-4 text-indigo-100">
-          Sign in to RSVP, manage your registrations, and never miss what's
-          happening in Kampala.
-        </p>
-      </div>
-      <p class="relative z-10 text-indigo-200 text-sm">&copy; {{ new Date().getFullYear() }} Karibu Events</p>
-    </div>
+  <div class="modal-backdrop min-h-screen flex items-center justify-center p-4">
+    <div class="relative max-w-[440px] w-full auth-card">
+      <button
+        type="button"
+        @click="close"
+        aria-label="Close"
+        class="absolute -top-3 -right-3 h-9 w-9 rounded-full bg-white shadow-md flex items-center justify-center text-gray-500 hover:text-gray-800 transition z-10"
+      >
+        <i class="fas fa-xmark"></i>
+      </button>
 
-    <div class="flex-1 flex items-center justify-center px-4 py-12 bg-gray-50">
-      <div class="max-w-sm w-full auth-card">
-        <router-link
-          to="/"
-          class="lg:hidden text-indigo-600 hover:text-indigo-800 text-sm font-medium inline-flex items-center gap-1 mb-6"
-          >&larr; Back to home</router-link
-        >
-        <div class="flex flex-col items-center lg:items-start mb-8">
-          <img
-            src="/images/logo-icon.svg"
-            alt="Karibu Events"
-            class="h-12 w-12 rounded-xl shadow-sm lg:hidden mb-4"
-          />
-          <h1 class="text-2xl font-bold text-gray-900">Sign in</h1>
-          <p class="text-sm text-gray-500 mt-1">Enter your details to continue</p>
+      <div class="bg-white rounded-3xl shadow-2xl p-8 sm:p-10">
+        <div class="flex flex-col items-center mb-7">
+          <img src="/images/logo-icon.svg" alt="Ratiba" class="h-12 w-12 rounded-2xl shadow-sm" />
+          <h1 class="text-2xl font-bold text-gray-900 mt-4">Welcome back</h1>
+          <p class="text-sm text-gray-500 mt-1">Sign in to continue to Ratiba</p>
         </div>
         <form @submit.prevent="submitHandler">
-          <div class="mb-4">
-            <label for="email" class="text-gray-700 font-semibold block mb-2"
-              >Email</label
+          <div class="mb-3">
+            <label for="email" class="text-gray-700 font-semibold block mb-2 text-sm"
+              >Email <span class="text-red-500">*</span></label
             >
             <input
               type="email"
               id="email"
               v-model="formData.email"
               @input="clearError('email')"
-              class="w-full px-4 py-2 rounded-lg border placeholder-gray-400 transition focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
-              :class="{
-                'border-red-500': errors.email,
-                'border-gray-300': !errors.email,
-              }"
+              class="pill-input w-full px-5 py-4 text-base rounded-full bg-gray-100 border-2 placeholder-gray-500 transition focus:outline-none focus:bg-white focus:border-indigo-500"
+              :class="errors.email ? 'border-red-500' : 'border-transparent'"
               placeholder="Enter email"
             />
-            <p v-if="errors.email" class="text-red-500 text-xs mt-1">
+            <p v-if="errors.email" class="text-red-500 text-xs mt-1 ml-4">
               {{ errors.email }}
             </p>
           </div>
-          <div class="mb-6">
-            <label for="password" class="text-gray-700 font-semibold block mb-2"
-              >Password</label
+          <div class="mb-5">
+            <label for="password" class="text-gray-700 font-semibold block mb-2 text-sm"
+              >Password <span class="text-red-500">*</span></label
             >
             <input
               type="password"
               id="password"
               v-model="formData.password"
               @input="clearError('password')"
-              class="w-full px-4 py-2 rounded-lg border placeholder-gray-400 transition focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent"
-              :class="{
-                'border-red-500': errors.password,
-                'border-gray-300': !errors.password,
-              }"
+              class="pill-input w-full px-5 py-4 text-base rounded-full bg-gray-100 border-2 placeholder-gray-500 transition focus:outline-none focus:bg-white focus:border-indigo-500"
+              :class="errors.password ? 'border-red-500' : 'border-transparent'"
               placeholder="Enter password"
             />
-            <p v-if="errors.password" class="text-red-500 text-xs mt-1">
+            <p v-if="errors.password" class="text-red-500 text-xs mt-1 ml-4">
               {{ errors.password }}
             </p>
           </div>
-          <p v-if="errors.general" class="text-red-500 text-sm mb-4">
+          <p v-if="errors.general" class="text-red-500 text-sm mb-4 text-center">
             {{ errors.general }}
           </p>
           <button
             type="submit"
             :disabled="isLoading"
-            class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg transition disabled:opacity-70"
+            class="pill-input w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base py-4 rounded-full transition disabled:opacity-70"
           >
             Sign In
           </button>
         </form>
-        <p class="text-center lg:text-left text-sm text-gray-600 mt-6">
+        <p class="text-center text-sm text-gray-600 mt-6">
           Don't have an account?
-          <router-link to="/signup" class="text-indigo-600 hover:text-indigo-800 font-medium"
+          <router-link to="/signup" class="text-indigo-600 hover:text-indigo-800 font-semibold"
             >Sign up</router-link
           >
         </p>
@@ -121,6 +98,10 @@ export default {
       if (errors[field]) errors[field] = "";
     };
 
+    const close = () => {
+      router.push(route.query.redirect || "/");
+    };
+
     const submitHandler = async () => {
       errors.general = "";
       isLoading.value = true;
@@ -147,39 +128,36 @@ export default {
       }
     };
 
-    return { formData, errors, isLoading, clearError, submitHandler };
+    return { formData, errors, isLoading, clearError, submitHandler, close };
   },
 };
 </script>
 
 <style scoped>
-.brand-panel {
+.modal-backdrop {
   background-image:
-    linear-gradient(160deg, rgba(49, 46, 129, 0.92), rgba(67, 56, 202, 0.88)),
-    url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80");
+    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)),
+    url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80");
   background-size: cover;
   background-position: center;
 }
 
-.brand-panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.25), transparent 50%);
+.pill-input {
+  height: 56px;
 }
 
 .auth-card {
-  animation: authCardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: authCardIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes authCardIn {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.98);
+    transform: scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
   }
 }
 

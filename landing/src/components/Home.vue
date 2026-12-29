@@ -14,7 +14,7 @@
       >
         <a href="#" class="flex items-center gap-2 text-lg font-bold">
           <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
-          Karibu Events
+          Ratiba
         </a>
 
         <button
@@ -146,7 +146,7 @@
           >Kampala, Uganda</span
         >
         <h1 class="text-5xl sm:text-6xl font-extrabold text-white leading-tight">
-          Welcome to Karibu Events
+          Welcome to Ratiba
         </h1>
         <p class="mt-6 text-lg sm:text-xl text-gray-200 max-w-xl mx-auto">
           Discover, RSVP and show up &mdash; we bring the events to you.
@@ -173,7 +173,7 @@
             Built for organizers and attendees
           </h2>
           <p class="mt-4 text-gray-600">
-            Karibu Events makes it simple to publish an event, fill the room,
+            Ratiba makes it simple to publish an event, fill the room,
             and keep attendees in the loop &mdash; from the first RSVP to the
             day you show up.
           </p>
@@ -307,9 +307,9 @@
 
     <footer class="bg-gray-800 py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-        <img src="/images/logo-light.svg" alt="Karibu Events" class="h-10 mb-6" />
+        <img src="/images/logo-light.svg" alt="Ratiba" class="h-10 mb-6" />
         <p class="text-center text-gray-400">
-          &copy; {{ new Date().getFullYear() }} Karibu Events. All rights
+          &copy; {{ new Date().getFullYear() }} Ratiba. All rights
           reserved.
         </p>
         <p class="text-center text-gray-400 mt-2 space-x-4">
@@ -330,7 +330,7 @@ import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
 
 export default {
-  name: "KaribuEvents",
+  name: "Ratiba",
   data() {
     return {
       mobileMenuOpen: false,
