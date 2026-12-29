@@ -15,14 +15,14 @@ class DashboardController
         $currentYear = now()->year;
 
         $ticketsPerMonth = Ticket::whereYear('created_at', $currentYear)
-            ->selectRaw('MONTH(created_at) as month, COUNT(*) as count')
-            ->groupBy('month')
-            ->pluck('count', 'month');
+            ->get(['created_at'])
+            ->groupBy(fn ($ticket) => $ticket->created_at->month)
+            ->map->count();
 
         $eventsPerMonth = Event::whereYear('created_at', $currentYear)
-            ->selectRaw('MONTH(created_at) as month, COUNT(*) as count')
-            ->groupBy('month')
-            ->pluck('count', 'month');
+            ->get(['created_at'])
+            ->groupBy(fn ($event) => $event->created_at->month)
+            ->map->count();
 
         return response()->json([
             'total_events' => Event::count(),
