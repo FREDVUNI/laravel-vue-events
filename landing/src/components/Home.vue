@@ -2,8 +2,8 @@
   <div class="bg-gray-100 min-h-screen">
     <nav
       :class="{
-        'bg-transparent': !isScrolled && !mobileMenuOpen,
-        'bg-white': isScrolled || mobileMenuOpen,
+        'bg-transparent': !mobileMenuOpen,
+        'bg-white': mobileMenuOpen,
       }"
       class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 w-full"
     >
@@ -179,10 +179,45 @@
           >
         </div>
       </div>
+
+      <router-link
+        v-for="(spot, index) in heroEventSpots"
+        :key="spot.class"
+        v-show="upcomingEvents[index]"
+        :to="upcomingEvents[index] ? { name: 'event-details', params: { slug: upcomingEvents[index].slug } } : '#'"
+        class="hero-event-card hidden lg:flex"
+        :class="spot.class"
+      >
+        <img
+          v-if="upcomingEvents[index]"
+          :src="eventImageUrl(upcomingEvents[index].image)"
+          :alt="upcomingEvents[index].title"
+          class="hero-event-card-img"
+          @error="onImageError"
+        />
+        <span v-if="upcomingEvents[index]" class="hero-event-card-text">
+          <span class="hero-event-card-label">{{ formatDate(upcomingEvents[index].start_date) }}</span>
+          <span class="hero-event-card-title">{{ upcomingEvents[index].title }}</span>
+        </span>
+      </router-link>
+
+      <a href="#categories" class="hero-scroll-cue" aria-label="Scroll down">
+        <i class="fas fa-chevron-down"></i>
+      </a>
+
+      <div class="wave-divider">
+        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
+          <path
+            fill="#ffffff"
+            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
+          ></path>
+        </svg>
+      </div>
     </section>
 
-    <section class="bg-white py-20" id="categories">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="relative bg-white py-20 overflow-hidden" id="categories">
+      <div class="categories-bg"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12" data-animate="fade-up">
           <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">What's on</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">
@@ -210,9 +245,18 @@
           </div>
         </div>
       </div>
+
+      <div class="wave-divider wave-divider-flip">
+        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
+          <path
+            fill="#f9fafb"
+            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
+          ></path>
+        </svg>
+      </div>
     </section>
 
-    <section class="bg-gray-50 py-24" id="about">
+    <section class="relative bg-gray-50 py-24" id="about">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start">
           <div class="lg:col-span-2" data-animate="fade-right">
@@ -279,9 +323,18 @@
           </div>
         </div>
       </div>
+
+      <div class="wave-divider">
+        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
+          <path
+            fill="#ffffff"
+            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
+          ></path>
+        </svg>
+      </div>
     </section>
 
-    <section class="bg-white py-24" id="upcoming">
+    <section class="relative bg-white py-24" id="upcoming">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-16" data-animate="fade-up">
           <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">Don't miss out</span>
@@ -342,9 +395,18 @@
           </router-link>
         </div>
       </div>
+
+      <div class="wave-divider wave-divider-flip">
+        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
+          <path
+            fill="#f9fafb"
+            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
+          ></path>
+        </svg>
+      </div>
     </section>
 
-    <section class="bg-gray-50 py-24 overflow-hidden" id="contact">
+    <section class="relative bg-gray-50 py-24 overflow-hidden" id="contact">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="contact-card relative overflow-hidden rounded-3xl px-6 py-14 sm:px-12 lg:px-16 sm:py-16">
           <div class="contact-orb contact-orb-1"></div>
@@ -386,13 +448,22 @@
             <div class="hidden lg:flex justify-center relative" data-animate="fade-left">
               <div class="contact-photo-blob"></div>
               <img
-                src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=500&q=80"
+                src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=500&q=80"
                 alt=""
                 class="contact-photo relative"
               />
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="wave-divider">
+        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
+          <path
+            fill="#111827"
+            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
+          ></path>
+        </svg>
       </div>
     </section>
 
@@ -490,6 +561,11 @@ export default {
       isScrolled: false,
       upcomingEvents: [],
       heroOffset: 0,
+      heroEventSpots: [
+        { class: "hero-event-spot-1" },
+        { class: "hero-event-spot-2" },
+        { class: "hero-event-spot-3" },
+      ],
       eventTypes: [
         { icon: "fa-music", label: "Music & Concerts", bg: "bg-pink-50", text: "text-pink-600" },
         { icon: "fa-laptop-code", label: "Tech & Business", bg: "bg-indigo-50", text: "text-indigo-600" },
@@ -598,11 +674,9 @@ export default {
 }
 
 #header.scrolled {
-  background-color: white;
-  /* width: 100%; */
-}
-
-#header.scrolled {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 8px 24px -16px rgba(15, 23, 42, 0.15);
 }
 
@@ -611,7 +685,7 @@ export default {
 }
 
 #header.scrolled a {
-  color: gray;
+  color: #374151;
 }
 
 .nav-link {
@@ -847,6 +921,137 @@ export default {
   }
 }
 
+.hero-event-card {
+  position: absolute;
+  z-index: 10;
+  width: 168px;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 1rem;
+  padding: 0.5rem;
+  text-decoration: none;
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-event-card:hover {
+  transform: translateY(-5px) rotate(0deg) !important;
+  box-shadow: 0 20px 36px -12px rgba(0, 0, 0, 0.45);
+}
+
+.hero-event-card-img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 0.6rem;
+  display: block;
+}
+
+.hero-event-card-text {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.2rem 0.15rem;
+}
+
+.hero-event-card-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #4f46e5;
+}
+
+.hero-event-card-title {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #111827;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hero-event-spot-1 {
+  top: 20%;
+  left: 6%;
+  transform: rotate(-7deg);
+}
+
+.hero-event-spot-2 {
+  top: 58%;
+  right: 5%;
+  transform: rotate(5deg);
+}
+
+.hero-event-spot-3 {
+  bottom: 9%;
+  left: 12%;
+  transform: rotate(-4deg);
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.85rem;
+  animation: scrollCueBounce 2.2s ease-in-out infinite;
+}
+
+.hero-scroll-cue:hover {
+  border-color: #fff;
+}
+
+@keyframes scrollCueBounce {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-50%, 8px);
+    opacity: 1;
+  }
+}
+
+.wave-divider {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  line-height: 0;
+  z-index: 20;
+}
+
+.wave-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wave-divider-flip svg {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 640px) {
+  .wave-divider {
+    height: 74px;
+  }
+}
+
 .firework .spark:nth-child(1) {
   transform: rotate(0deg);
 }
@@ -1068,6 +1273,17 @@ export default {
   border-color: transparent;
 }
 
+.categories-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=60");
+  background-size: cover;
+  background-position: center 30%;
+  filter: grayscale(1);
+  opacity: 0.05;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-title,
   #hero p,
@@ -1085,6 +1301,10 @@ export default {
 
   .firework {
     display: none;
+  }
+
+  .hero-scroll-cue {
+    animation: none;
   }
 }
 
