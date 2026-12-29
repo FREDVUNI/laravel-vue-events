@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
+        $this->call(RoleSeeder::class);
+
         // Ensure the admin exists and assign it to $admin
         $admin = User::updateOrCreate(
             ['email' => 'admin@gmail.com'],
