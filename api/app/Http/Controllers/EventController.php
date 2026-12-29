@@ -23,6 +23,7 @@ class EventController extends Controller
             $data = $request->validate([
                 "title" => "required|unique:events|min:4|max:20",
                 "description" => "required|min:4|max:200",
+                "location" => "required|string|max:255",
                 "slug" => "required",
                 "image" => "required|image|max:2048|mimes:jpeg,jpg,png,gif",
                 "start_date" => "required|date_format:Y-m-d H:i:s|after:now",
@@ -73,6 +74,7 @@ class EventController extends Controller
             $data = $request->validate([
                 "title" => "required|min:4|max:20",
                 "description" => "required|min:4|max:200",
+                "location" => "required|string|max:255",
                 "slug" => "required",
                 "image" => "required|image|max:2048|mimes:jpg,gif,png",
                 "start_date" => "required|date_format:Y-m-d H:i:s|after:now",
