@@ -40,6 +40,17 @@ const router = createRouter({
       component: PrivacyView,
     },
   ],
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition;
+    if (to.hash) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({ el: to.hash, top: 80, behavior: "smooth" });
+        }, 150);
+      });
+    }
+    return { top: 0 };
+  },
 });
 
 export default router;
