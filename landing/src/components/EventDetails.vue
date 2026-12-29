@@ -203,6 +203,10 @@ export default {
   },
   methods: {
     close() {
+      if (this.$route.query.from === "events") {
+        this.$router.push("/events");
+        return;
+      }
       setPendingScroll("upcoming");
       this.$router.push("/");
     },
