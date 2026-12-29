@@ -138,7 +138,7 @@ class EventController extends Controller
         $events = Event::where('start_date', '>', now())
             ->orderBy('start_date')
             ->take(6)
-            ->get(['title', 'slug', 'image', 'start_date', 'description']);
+            ->get(['title', 'slug', 'image', 'start_date', 'description', 'location']);
 
         return response()->json(['events' => $events]);
     }
