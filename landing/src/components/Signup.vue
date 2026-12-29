@@ -68,6 +68,16 @@
         <p v-if="errors.general" class="text-red-500 text-sm mb-4">
           {{ errors.general }}
         </p>
+        <p class="text-xs text-gray-500 mb-4">
+          By signing up, you agree to our
+          <router-link to="/terms" class="text-indigo-600 hover:text-indigo-800"
+            >Terms and Conditions</router-link
+          >
+          and
+          <router-link to="/privacy" class="text-indigo-600 hover:text-indigo-800"
+            >Privacy Policy</router-link
+          >.
+        </p>
         <button
           type="submit"
           :disabled="isLoading"
