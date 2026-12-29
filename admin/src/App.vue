@@ -7,9 +7,9 @@
       "
     >
       <SideBar />
-      <div class="flex flex-1 flex-col">
+      <div class="flex flex-1 flex-col min-w-0">
         <TopBar class="w-full" />
-        <div class="flex-1">
+        <div class="flex-1 min-w-0">
           <router-view />
         </div>
       </div>
