@@ -327,7 +327,7 @@
             class="rounded-lg p-6 relative"
           >
             <img
-              :src="event.image"
+              :src="eventImageUrl(event.image)"
               :alt="event.title"
               class="w-full h-80 object-cover rounded-md"
             />
@@ -431,6 +431,8 @@
 </template>
 
 <script>
+import axios from "axios";
+
 export default {
   name: "EventsManagement",
   data() {
@@ -458,11 +460,26 @@ export default {
     async fetchUpcomingEvents() {
       try {
         const apiUrl = import.meta.env.VITE_API_URL;
-        const { data } = await axios.get(`${apiUrl}/public/upcoming-events`);
+        const { data } = await axios.get(`${apiUrl}/events/upcoming`);
         this.upcomingEvents = data.events;
       } catch (error) {
         console.error(error);
       }
+    },
+
+    formatDate(date) {
+      return new Date(date).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+    },
+
+    eventImageUrl(image) {
+      if (!image) return "";
+      if (/^https?:\/\//i.test(image)) return image;
+      const apiUrl = import.meta.env.VITE_API_URL || "";
+      return `${apiUrl.replace(/\/api\/?$/, "")}/uploads/events/${image}`;
     },
   },
 };
