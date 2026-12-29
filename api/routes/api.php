@@ -14,7 +14,9 @@ use App\Http\Controllers\DashboardController;
 | PUBLIC routes (landing page — no auth)
 |--------------------------------------------------------------------------
 */
+
 Route::get('/events',           [EventController::class, 'events']);
+Route::get('/events/upcoming',  [EventController::class, 'publicUpcoming']);
 Route::get('/events/show/{slug}', [EventController::class, 'show']);
 
 /*
@@ -50,9 +52,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/tickets',     [TicketController::class, 'store']);
     Route::get('/tickets/show/{slug}', [TicketController::class, 'show']);
 
-    // Payments
+    // Payments (ownership-scoped to the authenticated user; admins/organizers see all — enforced in the controller)
     Route::post('/payments',          [PaymentController::class, 'store']);
-    Route::get('/payments',           [PaymentController::class, 'index']);
     Route::get('/payments/{slug}',    [PaymentController::class, 'show']);
     Route::patch('/payments/{slug}',  [PaymentController::class, 'update']);
     Route::delete('/payments/{slug}', [PaymentController::class, 'cancel']);
@@ -82,7 +83,7 @@ Route::middleware(['auth:sanctum', 'role:admin,organizer'])->group(function () {
     // Events CRUD
     Route::post('/events',                [EventController::class, 'store']);
     Route::patch('/events/update/{slug}', [EventController::class, 'update']);
-    Route::delete('/events/delete/{slug}',[EventController::class, 'delete']);
+    Route::delete('/events/delete/{slug}', [EventController::class, 'delete']);
     Route::get('/events/edit/{slug}',     [EventController::class, 'edit']);
 
     // Counts for dashboards
@@ -90,10 +91,13 @@ Route::middleware(['auth:sanctum', 'role:admin,organizer'])->group(function () {
     Route::get('/upcoming-events-count',   [EventController::class, 'countUpcomingEvents']);
     Route::get('/tickets/sold-tickets-count', [TicketController::class, 'count']);
 
+    // Payments overview (financial data — staff only)
+    Route::get('/payments', [PaymentController::class, 'index']);
+
     // Attendee management (view/edit/delete — creation happens via RSVP above)
     Route::get('/attendees',                [AttendeeController::class, 'attendees']);
     Route::get('/attendees/show/{slug}',    [AttendeeController::class, 'show']);
     Route::get('/attendees/edit/{slug}',    [AttendeeController::class, 'edit']);
-    Route::patch('/attendees/update/{slug}',[AttendeeController::class, 'update']);
-    Route::delete('/attendees/delete/{slug}',[AttendeeController::class, 'delete']);
+    Route::patch('/attendees/update/{slug}', [AttendeeController::class, 'update']);
+    Route::delete('/attendees/delete/{slug}', [AttendeeController::class, 'delete']);
 });
