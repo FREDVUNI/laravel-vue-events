@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use \App\Models\Attendee;
-use App\Models\Event;
 use Illuminate\Http\Request;
 
 class AttendeeController extends Controller
@@ -28,8 +27,6 @@ class AttendeeController extends Controller
                 'event_id' => 'required|exists:events,id',
             ]);
             $attendee = Attendee::createAttendee($data);
-            $event = Event::findOrFail($data['event_id']);
-            $event->attendees()->attach($attendee->id);
             return response()->json(['attendees' => $attendee], 201);
         } catch (\Illuminate\Validation\ValidationException $e) {
             return response()->json(['errors' => $e->errors()], 400);
@@ -69,17 +66,7 @@ class AttendeeController extends Controller
                 'slug' => 'required',
                 'event_id' => 'required|exists:events,id',
             ]);
-            $attendee = Attendee::getAttendee($slug);
-
-            $currentEvent = $attendee->events()->first();
-            if ($currentEvent) {
-                $currentEvent->attendees()->detach($attendee->id);
-            }
-
             $update = Attendee::updateAttendee($data, $slug);
-
-            $newEvent = Event::findOrFail($data['event_id']);
-            $newEvent->attendees()->attach($attendee->id);
 
             return response()->json(['attendee' => $update], 200);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
