@@ -25,6 +25,27 @@
         </div>
 
         <div class="mb-4">
+          <label for="location" class="block text-[#5a7184] font-semibold mb-2"
+            >Location</label
+          >
+          <input
+            type="text"
+            id="location"
+            v-model="formData.location"
+            @input="clearError('location')"
+            class="w-full px-4 py-2 rounded-lg border placeholder-[#959ead] text-dark-hard"
+            :class="{
+              'border-red-500': errors.location,
+              'border-[#c3cad9]': !errors.location,
+            }"
+            placeholder="Enter location"
+          />
+          <p v-if="errors.location" class="text-red-500 text-xs mt-1">
+            {{ errors.location }}
+          </p>
+        </div>
+
+        <div class="mb-4">
           <label
             for="description"
             class="block text-[#5a7184] font-semibold mb-2"
@@ -135,6 +156,7 @@ export default {
     const router = useRouter();
     const formData = reactive({
       title: "",
+      location: "",
       description: "",
       image: "",
       start_date: formatDate(new Date()),
@@ -161,6 +183,9 @@ export default {
       if (!isValid()) {
         if (formData.title.trim() === "") {
           errors.title = "Event title is required";
+        }
+        if (formData.location.trim() === "") {
+          errors.location = "Location is required";
         }
         if (formData.description.trim() === "") {
           errors.description = "Description is required";
@@ -196,6 +221,7 @@ export default {
       try {
         const data = new FormData();
         data.append("title", formData.title);
+        data.append("location", formData.location);
         data.append("description", formData.description);
         data.append("image", formData.image);
         data.append("start_date", formData.start_date);
@@ -216,6 +242,9 @@ export default {
         ) {
           errors.title = error.response.data.errors.title
             ? error.response.data.errors.title[0]
+            : "";
+          errors.location = error.response.data.errors.location
+            ? error.response.data.errors.location[0]
             : "";
           errors.description = error.response.data.errors.description
             ? error.response.data.errors.description[0]
