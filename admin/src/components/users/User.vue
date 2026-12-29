@@ -29,6 +29,7 @@
             </v-card-title>
             <v-divider></v-divider>
 
+            <div style="overflow-x: auto">
             <v-data-table
               v-model:search="search"
               :items="usersData"
@@ -61,6 +62,7 @@
                 </tr>
               </template>
             </v-data-table>
+            </div>
           </v-card>
         </v-col>
       </v-row>
