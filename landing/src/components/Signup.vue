@@ -1,7 +1,10 @@
 <template>
   <div class="bg-gray-100 min-h-screen flex items-center justify-center px-4">
     <div class="max-w-sm w-full bg-white rounded-lg shadow p-8">
-      <h1 class="text-2xl font-bold text-center text-gray-800 mb-8">
+      <router-link to="/" class="text-indigo-600 hover:text-indigo-800 text-sm"
+        >&larr; Back to home</router-link
+      >
+      <h1 class="text-2xl font-bold text-center text-gray-800 mb-8 mt-4">
         Create your account
       </h1>
       <form @submit.prevent="submitHandler">
