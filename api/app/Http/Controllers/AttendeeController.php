@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use \App\Models\Attendee;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class AttendeeController extends Controller
 {
@@ -19,10 +20,18 @@ class AttendeeController extends Controller
     public function store(Request $request)
     {
         try {
+            $eventId = $request->input('event_id');
+
             $data = $request->validate([
                 'name' => 'required|min:3|string',
-                'phone' => 'required|min:10|max:14|unique:attendees',
-                'email' => 'required|email|unique:attendees',
+                'phone' => [
+                    'required', 'min:10', 'max:14',
+                    Rule::unique('attendees')->where('event_id', $eventId),
+                ],
+                'email' => [
+                    'required', 'email',
+                    Rule::unique('attendees')->where('event_id', $eventId),
+                ],
                 'slug' => 'required',
                 'event_id' => 'required|exists:events,id',
             ]);
