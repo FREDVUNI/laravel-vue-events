@@ -49,7 +49,7 @@
                 <tr>
                   <td v-if="!isSmallScreen">{{ index + 1 }}</td>
                   <td>{{ item.name }}</td>
-                  <td>{{ item.email }}</td>
+                  <td class="truncate-cell" :title="item.email">{{ item.email }}</td>
                   <td v-if="!isSmallScreen">{{ item.role }}</td>
                   <td>
                     <v-icon @click="editUser(item)" class="mx-2"
@@ -131,5 +131,18 @@ export default {
 <style>
 .search-input {
   width: 300px;
+}
+
+.truncate-cell {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .truncate-cell {
+    max-width: 120px;
+  }
 }
 </style>
