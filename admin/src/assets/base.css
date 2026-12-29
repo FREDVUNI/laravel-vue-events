@@ -63,6 +63,11 @@ body {
   overflow-x: hidden;
 }
 
+.v-row,
+.v-col {
+  min-width: 0;
+}
+
 body {
   min-height: 100vh;
   color: var(--color-text);
