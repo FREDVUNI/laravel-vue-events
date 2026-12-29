@@ -1,20 +1,37 @@
 <template>
-  <div
-    class="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-indigo-50 via-white to-amber-50"
-  >
-    <div class="max-w-sm w-full auth-card">
-      <router-link
-        to="/"
-        class="text-indigo-600 hover:text-indigo-800 text-sm font-medium inline-flex items-center gap-1"
-        >&larr; Back to home</router-link
-      >
-      <div class="bg-white rounded-2xl shadow-xl p-8 mt-4">
-        <div class="flex flex-col items-center mb-6">
-          <img src="/images/logo-icon.svg" alt="Karibu Events" class="h-14 w-14 rounded-xl shadow-sm" />
-          <h1 class="text-2xl font-bold text-center text-gray-800 mt-4">
-            Welcome back
-          </h1>
-          <p class="text-sm text-gray-500 mt-1">Sign in to Karibu Events</p>
+  <div class="min-h-screen flex">
+    <div class="hidden lg:flex lg:w-5/12 brand-panel relative flex-col justify-between p-12">
+      <router-link to="/" class="flex items-center gap-2 text-white font-bold text-lg relative z-10">
+        <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
+        Karibu Events
+      </router-link>
+      <div class="relative z-10">
+        <h2 class="text-3xl font-bold text-white leading-snug">
+          Welcome back. Your next event is waiting.
+        </h2>
+        <p class="mt-4 text-indigo-100">
+          Sign in to RSVP, manage your registrations, and never miss what's
+          happening in Kampala.
+        </p>
+      </div>
+      <p class="relative z-10 text-indigo-200 text-sm">&copy; {{ new Date().getFullYear() }} Karibu Events</p>
+    </div>
+
+    <div class="flex-1 flex items-center justify-center px-4 py-12 bg-gray-50">
+      <div class="max-w-sm w-full auth-card">
+        <router-link
+          to="/"
+          class="lg:hidden text-indigo-600 hover:text-indigo-800 text-sm font-medium inline-flex items-center gap-1 mb-6"
+          >&larr; Back to home</router-link
+        >
+        <div class="flex flex-col items-center lg:items-start mb-8">
+          <img
+            src="/images/logo-icon.svg"
+            alt="Karibu Events"
+            class="h-12 w-12 rounded-xl shadow-sm lg:hidden mb-4"
+          />
+          <h1 class="text-2xl font-bold text-gray-900">Sign in</h1>
+          <p class="text-sm text-gray-500 mt-1">Enter your details to continue</p>
         </div>
         <form @submit.prevent="submitHandler">
           <div class="mb-4">
@@ -68,7 +85,7 @@
             Sign In
           </button>
         </form>
-        <p class="text-center text-sm text-gray-600 mt-6">
+        <p class="text-center lg:text-left text-sm text-gray-600 mt-6">
           Don't have an account?
           <router-link to="/signup" class="text-indigo-600 hover:text-indigo-800 font-medium"
             >Sign up</router-link
@@ -136,6 +153,21 @@ export default {
 </script>
 
 <style scoped>
+.brand-panel {
+  background-image:
+    linear-gradient(160deg, rgba(49, 46, 129, 0.92), rgba(67, 56, 202, 0.88)),
+    url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.brand-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.25), transparent 50%);
+}
+
 .auth-card {
   animation: authCardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
