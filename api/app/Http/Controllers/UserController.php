@@ -8,6 +8,24 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
+    public function store(Request $request)
+    {
+        try {
+            $data = $request->validate([
+                'name' => 'required|min:4',
+                'email' => 'required|email|unique:users',
+                'password' => 'required|min:6',
+                'role' => 'required|in:admin,organizer,attendee',
+            ]);
+            $user = User::createUser($data);
+            return response()->json(['user' => $user], 201);
+        } catch (ValidationException $e) {
+            return response()->json(['errors' => $e->errors()], 400);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Something went wrong.'], 500);
+        }
+    }
+
     public function Users()
     {
         try {
