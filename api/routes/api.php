@@ -65,6 +65,7 @@ Route::middleware('auth:sanctum')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth:sanctum', 'role:admin'])->prefix('users')->group(function () {
+    Route::post('/',             [UserController::class, 'store']);
     Route::get('/',              [UserController::class, 'users']);
     Route::get('/users-count',   [UserController::class, 'count']);
     Route::get('show/{id}',      [UserController::class, 'show']);
