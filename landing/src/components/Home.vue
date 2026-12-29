@@ -51,7 +51,7 @@
         </button>
         <ul
           :class="{ hidden: mobileMenuOpen }"
-          class="md:flex space-x-4 hidden lg:flex"
+          class="md:flex items-center space-x-4 hidden lg:flex"
         >
           <li>
             <a href="#" class="text-gray-600 hover:text-gray-800">Home</a>
@@ -144,6 +144,16 @@
       <div class="hero-orb hero-orb-1"></div>
       <div class="hero-orb hero-orb-2"></div>
       <div class="hero-orb hero-orb-3"></div>
+
+      <div class="firework firework-amber" style="top: 14%; left: 10%">
+        <span v-for="n in 8" :key="'fw1-' + n" class="spark"></span>
+      </div>
+      <div class="firework firework-pink" style="top: 22%; right: 9%">
+        <span v-for="n in 8" :key="'fw2-' + n" class="spark"></span>
+      </div>
+      <div class="firework firework-cyan" style="bottom: 14%; left: 16%">
+        <span v-for="n in 8" :key="'fw3-' + n" class="spark"></span>
+      </div>
 
       <div class="relative z-10 max-w-3xl mx-auto">
         <span
@@ -289,6 +299,13 @@
               >
                 {{ formatDate(event.start_date) }}
               </span>
+              <div
+                v-if="eventRibbon(event, index)"
+                class="ribbon"
+                :class="eventRibbon(event, index).class"
+              >
+                {{ eventRibbon(event, index).label }}
+              </div>
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold text-gray-900 truncate">
@@ -308,53 +325,124 @@
       </div>
     </section>
 
-    <section class="bg-white py-24" id="contact">
-      <div
-        class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
-        data-animate="fade-up"
-      >
-        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-          Get in Touch
-        </h2>
-        <p class="text-gray-600 max-w-xl mx-auto mb-8">
-          Questions about an event, or want to list your own? Reach out and
-          we'll get back to you.
-        </p>
-        <a
-          href="mailto:eventsmanagement@gmail.com"
-          class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition"
-        >
-          eventsmanagement@gmail.com
-        </a>
-        <div class="flex justify-center space-x-8 mt-10">
-          <a href="#" class="text-2xl text-gray-400 hover:text-gray-700 transition">
-            <i class="fab fa-twitter"></i>
-          </a>
-          <a href="#" class="text-2xl text-gray-400 hover:text-gray-700 transition">
-            <i class="fab fa-facebook"></i>
-          </a>
-          <a href="#" class="text-2xl text-gray-400 hover:text-gray-700 transition">
-            <i class="fab fa-instagram"></i>
-          </a>
+    <section class="bg-gray-50 py-24" id="contact">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8" data-animate="fade-up">
+        <div class="contact-card relative overflow-hidden rounded-3xl px-6 py-14 sm:px-16 sm:py-16 text-center">
+          <div class="contact-orb contact-orb-1"></div>
+          <div class="contact-orb contact-orb-2"></div>
+
+          <div class="relative z-10">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Get in Touch
+            </h2>
+            <p class="text-indigo-100 max-w-xl mx-auto mb-10">
+              Questions about an event, or want to list your own? Reach out
+              and we'll get back to you.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+              <a
+                href="mailto:eventsmanagement@gmail.com"
+                class="inline-flex items-center gap-2 bg-white text-indigo-700 hover:bg-indigo-50 font-bold py-3 px-6 rounded-full transition shadow-lg"
+              >
+                <i class="fas fa-envelope"></i>
+                eventsmanagement@gmail.com
+              </a>
+            </div>
+
+            <div class="flex justify-center gap-4">
+              <a href="#" aria-label="Twitter" class="contact-social">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" aria-label="Facebook" class="contact-social">
+                <i class="fab fa-facebook"></i>
+              </a>
+              <a href="#" aria-label="Instagram" class="contact-social">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <footer class="bg-gray-800 py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
-        <img src="/images/logo-light.svg" alt="Ratiba" class="h-10 mb-6" />
-        <p class="text-center text-gray-400">
-          &copy; {{ new Date().getFullYear() }} Ratiba. All rights
-          reserved.
-        </p>
-        <p class="text-center text-gray-400 mt-2 space-x-4">
-          <router-link to="/terms" class="hover:text-white"
-            >Terms and Conditions</router-link
-          >
-          <router-link to="/privacy" class="hover:text-white"
-            >Privacy Policy</router-link
-          >
-        </p>
+    <footer class="bg-gray-900 pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-10">
+          <div class="col-span-2 sm:col-span-1">
+            <a href="#" class="flex items-center gap-2 text-white font-bold text-lg mb-4">
+              <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
+              Ratiba
+            </a>
+            <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
+              Discover, RSVP and show up. Ratiba brings Kampala's best events
+              to your fingertips.
+            </p>
+            <div class="flex gap-3 mt-5">
+              <a href="#" aria-label="Twitter" class="footer-social">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" aria-label="Facebook" class="footer-social">
+                <i class="fab fa-facebook"></i>
+              </a>
+              <a href="#" aria-label="Instagram" class="footer-social">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">
+              Explore
+            </h4>
+            <ul class="space-y-3 text-gray-400 text-sm">
+              <li><a href="#" class="hover:text-white transition">Home</a></li>
+              <li><a href="#about" class="hover:text-white transition">About</a></li>
+              <li><a href="#upcoming" class="hover:text-white transition">Events</a></li>
+              <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">
+              Legal
+            </h4>
+            <ul class="space-y-3 text-gray-400 text-sm">
+              <li>
+                <router-link to="/terms" class="hover:text-white transition"
+                  >Terms and Conditions</router-link
+                >
+              </li>
+              <li>
+                <router-link to="/privacy" class="hover:text-white transition"
+                  >Privacy Policy</router-link
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">
+              Get in Touch
+            </h4>
+            <ul class="space-y-3 text-gray-400 text-sm">
+              <li>
+                <a
+                  href="mailto:eventsmanagement@gmail.com"
+                  class="hover:text-white transition break-all"
+                  >eventsmanagement@gmail.com</a
+                >
+              </li>
+              <li>Kampala, Uganda</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-6">
+          <p class="text-center text-gray-500 text-sm">
+            &copy; {{ new Date().getFullYear() }} Ratiba. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   </div>
@@ -454,6 +542,15 @@ export default {
       if (/^https?:\/\//i.test(image)) return image;
       const apiUrl = import.meta.env.VITE_API_URL || "";
       return `${apiUrl.replace(/\/api\/?$/, "")}/uploads/events/${image}`;
+    },
+
+    eventRibbon(event, index) {
+      if (index === 0) return { label: "Next up", class: "ribbon-indigo" };
+      const daysAway = Math.ceil(
+        (new Date(event.start_date) - new Date()) / (1000 * 60 * 60 * 24)
+      );
+      if (daysAway <= 7) return { label: "This week", class: "ribbon-amber" };
+      return null;
     },
 
     onImageError(event) {
@@ -642,6 +739,125 @@ export default {
   }
 }
 
+.firework {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  pointer-events: none;
+}
+
+.firework .spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+}
+
+.firework .spark::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px 2px currentColor, 0 0 16px 5px currentColor;
+  animation: sparkBurst 3.6s ease-out infinite;
+}
+
+.firework::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff, currentColor 55%, transparent 75%);
+  animation: fireworkFlash 3.6s ease-out infinite;
+}
+
+.firework-amber {
+  color: #fbbf24;
+}
+.firework-pink {
+  color: #f472b6;
+}
+.firework-cyan {
+  color: #67e8f9;
+}
+
+.firework-pink .spark::before,
+.firework-pink::after {
+  animation-delay: 1.1s;
+}
+.firework-cyan .spark::before,
+.firework-cyan::after {
+  animation-delay: 2.2s;
+}
+
+@keyframes fireworkFlash {
+  0%,
+  55% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  63% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(2.6);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.firework .spark:nth-child(1) {
+  transform: rotate(0deg);
+}
+.firework .spark:nth-child(2) {
+  transform: rotate(45deg);
+}
+.firework .spark:nth-child(3) {
+  transform: rotate(90deg);
+}
+.firework .spark:nth-child(4) {
+  transform: rotate(135deg);
+}
+.firework .spark:nth-child(5) {
+  transform: rotate(180deg);
+}
+.firework .spark:nth-child(6) {
+  transform: rotate(225deg);
+}
+.firework .spark:nth-child(7) {
+  transform: rotate(270deg);
+}
+.firework .spark:nth-child(8) {
+  transform: rotate(315deg);
+}
+
+@keyframes sparkBurst {
+  0%,
+  55% {
+    transform: translateY(0) scale(0.3);
+    opacity: 0;
+  }
+  63% {
+    transform: translateY(-6px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-52px) scale(0.3);
+    opacity: 0;
+  }
+}
+
 .hero-title {
   color: #ffffff;
   opacity: 0;
@@ -709,6 +925,95 @@ export default {
   }
 }
 
+.ribbon {
+  position: absolute;
+  top: 14px;
+  right: -34px;
+  width: 140px;
+  padding: 5px 0;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.ribbon-indigo {
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+}
+
+.ribbon-amber {
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+}
+
+.contact-card {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.contact-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.contact-orb-1 {
+  width: 280px;
+  height: 280px;
+  top: -100px;
+  left: -60px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.6), transparent 70%);
+}
+
+.contact-orb-2 {
+  width: 260px;
+  height: 260px;
+  bottom: -90px;
+  right: -60px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.5), transparent 70%);
+}
+
+.contact-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+}
+
+.contact-social:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #9ca3af;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.footer-social:hover {
+  background: #4f46e5;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
 .category-tile:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 24px -10px rgba(17, 24, 39, 0.15);
@@ -728,6 +1033,10 @@ export default {
   .hero-gradient-overlay,
   .hero-orb {
     animation: none;
+  }
+
+  .firework {
+    display: none;
   }
 }
 
