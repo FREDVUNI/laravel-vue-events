@@ -138,14 +138,23 @@
 
     <section
       id="hero"
-      class="relative min-h-screen flex items-center justify-center text-center px-4"
+      class="relative min-h-screen flex items-center justify-center text-center px-4 overflow-hidden"
     >
+      <div
+        class="hero-bg absolute inset-0"
+        :style="{ transform: `translate3d(0, ${heroOffset}px, 0) scale(1.15)` }"
+      ></div>
+      <div class="hero-gradient-overlay absolute inset-0"></div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+
       <div class="relative z-10 max-w-3xl mx-auto">
         <span
           class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-amber-300 mb-5"
           >Kampala, Uganda</span
         >
-        <h1 class="text-5xl sm:text-6xl font-extrabold text-white leading-tight">
+        <h1 class="hero-title text-5xl sm:text-7xl font-extrabold text-white leading-tight">
           Welcome to Ratiba
         </h1>
         <p class="mt-6 text-lg sm:text-xl text-gray-200 max-w-xl mx-auto">
@@ -154,14 +163,44 @@
         <div class="hero-cta mt-10 flex flex-wrap items-center justify-center gap-4">
           <a
             href="#upcoming"
-            class="inline-block bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg transition"
+            class="hero-btn-primary inline-block bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg transition"
             >Explore Events</a
           >
           <a
             href="#about"
-            class="inline-block border-2 border-white/50 hover:border-white text-white font-bold py-3 px-6 rounded-lg transition"
+            class="hero-btn-ghost inline-block border-2 border-white/50 hover:border-white text-white font-bold py-3 px-6 rounded-lg transition"
             >Learn More</a
           >
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-20" id="categories">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12" data-animate="fade-up">
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">
+            Every kind of event
+          </h2>
+          <p class="mt-4 text-gray-600">
+            From festivals to founder meetups &mdash; here's what's happening
+            on Ratiba.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div
+            v-for="(type, index) in eventTypes"
+            :key="type.label"
+            class="category-tile flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all duration-300"
+            data-animate="scale"
+            :style="{ transitionDelay: (index % 4) * 0.08 + 's' }"
+          >
+            <div
+              :class="['h-11 w-11 rounded-xl flex items-center justify-center text-lg flex-shrink-0', type.bg, type.text]"
+            >
+              <i :class="['fas', type.icon]"></i>
+            </div>
+            <span class="font-semibold text-gray-800 text-sm">{{ type.label }}</span>
+          </div>
         </div>
       </div>
     </section>
@@ -336,6 +375,17 @@ export default {
       mobileMenuOpen: false,
       isScrolled: false,
       upcomingEvents: [],
+      heroOffset: 0,
+      eventTypes: [
+        { icon: "fa-music", label: "Music & Concerts", bg: "bg-pink-50", text: "text-pink-600" },
+        { icon: "fa-laptop-code", label: "Tech & Business", bg: "bg-indigo-50", text: "text-indigo-600" },
+        { icon: "fa-utensils", label: "Food & Drink", bg: "bg-amber-50", text: "text-amber-600" },
+        { icon: "fa-dumbbell", label: "Sports & Fitness", bg: "bg-emerald-50", text: "text-emerald-600" },
+        { icon: "fa-palette", label: "Arts & Culture", bg: "bg-purple-50", text: "text-purple-600" },
+        { icon: "fa-users", label: "Community", bg: "bg-sky-50", text: "text-sky-600" },
+        { icon: "fa-theater-masks", label: "Comedy & Entertainment", bg: "bg-rose-50", text: "text-rose-600" },
+        { icon: "fa-graduation-cap", label: "Education & Workshops", bg: "bg-teal-50", text: "text-teal-600" },
+      ],
     };
   },
   setup() {
@@ -378,6 +428,7 @@ export default {
     },
     handleScroll() {
       this.isScrolled = window.scrollY > 0;
+      this.heroOffset = window.scrollY * 0.3;
     },
     toggleMobileMenu() {
       this.mobileMenuOpen = !this.mobileMenuOpen;
@@ -445,40 +496,157 @@ export default {
 .nav-link:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
-#hero {
-  background-image:
-    linear-gradient(135deg, rgba(49, 46, 129, 0.8), rgba(15, 23, 42, 0.75)),
-    url("https://images.unsplash.com/photo-1603228254119-e6a4d095dc59?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80");
+.hero-bg {
+  background-image: url("https://images.unsplash.com/photo-1603228254119-e6a4d095dc59?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  background-attachment: fixed;
+  will-change: transform;
 }
-#hero h1 {
+
+.hero-gradient-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(49, 46, 129, 0.8) 0%,
+    rgba(15, 23, 42, 0.72) 40%,
+    rgba(236, 72, 153, 0.28) 70%,
+    rgba(245, 158, 11, 0.3) 100%
+  );
+  background-size: 250% 250%;
+  animation: heroGradientShift 14s ease-in-out infinite alternate;
+}
+
+@keyframes heroGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hero-orb-1 {
+  width: 420px;
+  height: 420px;
+  top: -80px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.7), transparent 70%);
+  animation: orbFloat1 9s ease-in-out infinite;
+}
+
+.hero-orb-2 {
+  width: 360px;
+  height: 360px;
+  bottom: -60px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.6), transparent 70%);
+  animation: orbFloat2 11s ease-in-out infinite;
+}
+
+.hero-orb-3 {
+  width: 300px;
+  height: 300px;
+  top: 30%;
+  right: 15%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.65), transparent 70%);
+  animation: orbFloat3 13s ease-in-out infinite;
+}
+
+@keyframes orbFloat1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, 30px) scale(1.15);
+  }
+}
+
+@keyframes orbFloat2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-30px, -40px) scale(1.1);
+  }
+}
+
+@keyframes orbFloat3 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-25px, 25px) scale(1.2);
+  }
+}
+
+.hero-title {
   color: #ffffff;
   opacity: 0;
-  letter-spacing: 0.08em;
-  transform: translateY(40px) scale(1.04);
-  animation: heroTitleIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  filter: blur(16px);
+  transform: scale(1.15);
+  animation:
+    heroTitleIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards,
+    heroGlowPulse 3.2s ease-in-out 1.6s infinite;
 }
 
 #hero p {
   opacity: 0;
   transform: translateY(24px);
-  animation: heroFadeIn 0.9s ease-out 0.65s forwards;
+  animation: heroFadeIn 0.9s ease-out 0.75s forwards;
 }
 
 #hero .hero-cta {
   opacity: 0;
   transform: translateY(18px);
-  animation: heroFadeIn 0.9s ease-out 0.95s forwards;
+  animation: heroFadeIn 0.9s ease-out 1.1s forwards;
+}
+
+.hero-btn-primary,
+.hero-btn-ghost {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.hero-btn-primary:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.6);
+}
+
+.hero-btn-ghost:hover {
+  transform: translateY(-2px) scale(1.04);
 }
 
 @keyframes heroTitleIn {
   to {
     opacity: 1;
-    letter-spacing: normal;
-    transform: translateY(0) scale(1);
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+@keyframes heroGlowPulse {
+  0%,
+  100% {
+    text-shadow: 0 0 24px rgba(129, 140, 248, 0);
+  }
+  50% {
+    text-shadow:
+      0 0 28px rgba(129, 140, 248, 0.55),
+      0 0 60px rgba(245, 158, 11, 0.25);
   }
 }
 
@@ -489,19 +657,25 @@ export default {
   }
 }
 
-@media (max-width: 768px) {
-  #hero {
-    background-attachment: scroll;
-  }
+.category-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(17, 24, 39, 0.15);
+  border-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #hero h1,
+  .hero-title,
   #hero p,
   #hero .hero-cta {
     animation: none;
     opacity: 1;
+    filter: none;
     transform: none;
+  }
+
+  .hero-gradient-overlay,
+  .hero-orb {
+    animation: none;
   }
 }
 
