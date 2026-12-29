@@ -77,16 +77,15 @@
               Sign Out
             </button>
           </li>
-          <li v-else>
-            <router-link to="/login" class="text-gray-600 hover:text-gray-800"
-              >Sign In</router-link
-            >
+          <li v-else class="flex items-center gap-2 ml-2">
+            <router-link to="/login" class="nav-pill-ghost">Log in</router-link>
+            <router-link to="/signup" class="nav-pill-solid">Sign up</router-link>
           </li>
         </ul>
       </div>
       <div
         :class="{ block: mobileMenuOpen, hidden: !mobileMenuOpen }"
-        class="md:hidden w-full"
+        class="md:hidden w-full mobile-nav-dropdown"
       >
         <ul>
           <li>
@@ -125,12 +124,9 @@
               Sign Out
             </button>
           </li>
-          <li v-else>
-            <router-link
-              to="/login"
-              class="block px-4 py-2 text-gray-600 hover:text-gray-800"
-              >Sign In</router-link
-            >
+          <li v-else class="px-4 pt-2 pb-1 flex items-center gap-2">
+            <router-link to="/login" class="nav-pill-ghost flex-1 text-center">Log in</router-link>
+            <router-link to="/signup" class="nav-pill-solid flex-1 text-center">Sign up</router-link>
           </li>
         </ul>
       </div>
@@ -163,7 +159,7 @@
         <div class="hero-cta mt-10 flex flex-wrap items-center justify-center gap-4">
           <a
             href="#upcoming"
-            class="hero-btn-primary inline-block bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg transition"
+            class="hero-btn-primary inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition"
             >Explore Events</a
           >
           <a
@@ -326,7 +322,7 @@
         </p>
         <a
           href="mailto:eventsmanagement@gmail.com"
-          class="inline-block bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg transition"
+          class="inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition"
         >
           eventsmanagement@gmail.com
         </a>
@@ -479,6 +475,10 @@ export default {
   /* width: 100%; */
 }
 
+#header.scrolled {
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 8px 24px -16px rgba(15, 23, 42, 0.15);
+}
+
 #header a {
   color: white;
 }
@@ -495,6 +495,58 @@ export default {
 
 .nav-link:hover {
   background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-pill-ghost,
+.nav-pill-solid {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.nav-pill-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  color: #fff !important;
+}
+
+#header.scrolled .nav-pill-ghost {
+  border-color: rgba(31, 41, 55, 0.25);
+  color: #1f2937 !important;
+}
+
+.nav-pill-ghost:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+#header.scrolled .nav-pill-ghost:hover {
+  border-color: #1f2937;
+  background-color: rgba(31, 41, 55, 0.05);
+}
+
+.mobile-nav-dropdown .nav-pill-ghost {
+  border-color: rgba(31, 41, 55, 0.25);
+  color: #1f2937 !important;
+}
+
+.mobile-nav-dropdown .nav-pill-ghost:hover {
+  border-color: #1f2937;
+  background-color: rgba(31, 41, 55, 0.05);
+}
+
+.nav-pill-solid {
+  background-color: #4f46e5;
+  color: #fff !important;
+  box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.5);
+}
+
+.nav-pill-solid:hover {
+  background-color: #4338ca;
+  box-shadow: 0 6px 16px -2px rgba(79, 70, 229, 0.6);
+  transform: translateY(-1px);
 }
 .hero-bg {
   background-image: url("https://images.unsplash.com/photo-1603228254119-e6a4d095dc59?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80");

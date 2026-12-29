@@ -137,7 +137,7 @@ export default {
 .modal-backdrop {
   background-image:
     linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)),
-    url("https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80");
+    url("https://images.unsplash.com/photo-1603228254119-e6a4d095dc59?auto=format&fit=crop&w=1400&q=80");
   background-size: cover;
   background-position: center;
 }
