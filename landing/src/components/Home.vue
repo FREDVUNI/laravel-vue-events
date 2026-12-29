@@ -256,8 +256,9 @@
       </div>
     </section>
 
-    <section class="relative bg-gray-50 py-24" id="about">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="relative bg-gray-50 py-24 overflow-hidden" id="about">
+      <div class="categories-bg"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start">
           <div class="lg:col-span-2" data-animate="fade-right">
             <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">How it works</span>
@@ -407,7 +408,8 @@
     </section>
 
     <section class="relative bg-gray-50 py-24 overflow-hidden" id="contact">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="categories-bg"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="contact-card relative overflow-hidden rounded-3xl px-6 py-14 sm:px-12 lg:px-16 sm:py-16">
           <div class="contact-orb contact-orb-1"></div>
           <div class="contact-orb contact-orb-2"></div>
@@ -448,7 +450,7 @@
             <div class="hidden lg:flex justify-center relative" data-animate="fade-left">
               <div class="contact-photo-blob"></div>
               <img
-                src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=500&q=80"
+                src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=500&q=80"
                 alt=""
                 class="contact-photo relative"
               />
