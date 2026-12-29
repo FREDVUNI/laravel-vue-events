@@ -61,9 +61,7 @@
               <a href="#about" @click="scrollToSection('about', $event)" class="text-gray-600 hover:text-gray-800">About</a>
             </li>
             <li>
-              <a href="#upcoming" @click="scrollToSection('upcoming', $event)" class="text-gray-600 hover:text-gray-800"
-                >Events</a
-              >
+              <router-link to="/events" class="text-gray-600 hover:text-gray-800">Events</router-link>
             </li>
             <li>
               <a href="#contact" @click="scrollToSection('contact', $event)" class="text-gray-600 hover:text-gray-800"
@@ -106,11 +104,11 @@
             >
           </li>
           <li>
-            <a
-              href="#upcoming"
-              @click="scrollToSection('upcoming', $event)"
+            <router-link
+              to="/events"
               class="block px-4 py-2 text-gray-600 hover:text-gray-800"
-              >Events</a
+              @click="mobileMenuOpen = false"
+              >Events</router-link
             >
           </li>
           <li>
@@ -172,11 +170,10 @@
           Discover, RSVP and show up &mdash; we bring the events to you.
         </p>
         <div class="hero-cta mt-10 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#upcoming"
-            @click="scrollToSection('upcoming', $event)"
+          <router-link
+            to="/events"
             class="hero-btn-primary inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition"
-            >Explore Events</a
+            >Explore Events</router-link
           >
           <a
             href="#about"
@@ -223,6 +220,43 @@
             d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
           ></path>
         </svg>
+      </div>
+    </section>
+
+    <section class="bg-white border-b border-gray-100 py-10" id="stats">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100"
+          data-animate="fade-up"
+        >
+          <div class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0 first:pt-0">
+            <div class="stat-icon bg-indigo-50 text-indigo-600">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div>
+              <div class="stat-number">{{ statsEventsDisplay }}+</div>
+              <div class="stat-label">Events Hosted</div>
+            </div>
+          </div>
+          <div class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0">
+            <div class="stat-icon bg-amber-50 text-amber-600">
+              <i class="fas fa-users"></i>
+            </div>
+            <div>
+              <div class="stat-number">{{ statsAttendeesDisplay }}+</div>
+              <div class="stat-label">Attendees Welcomed</div>
+            </div>
+          </div>
+          <div class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0">
+            <div class="stat-icon bg-pink-50 text-pink-600">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div>
+              <div class="stat-number">&lt;1 min</div>
+              <div class="stat-label">To RSVP</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -281,13 +315,12 @@
               keep attendees in the loop &mdash; from the first RSVP to the
               day you show up.
             </p>
-            <a
-              href="#upcoming"
-              @click="scrollToSection('upcoming', $event)"
+            <router-link
+              to="/events"
               class="inline-flex items-center gap-2 mt-6 text-indigo-600 font-semibold hover:text-indigo-800 transition"
             >
               See what's on <i class="fas fa-arrow-right text-sm"></i>
-            </a>
+            </router-link>
           </div>
 
           <div class="lg:col-span-3 divide-y divide-gray-200" data-animate="fade-left">
@@ -407,6 +440,15 @@
             </div>
           </router-link>
         </div>
+
+        <div class="text-center mt-12" data-animate="fade-up">
+          <router-link
+            to="/events"
+            class="inline-flex items-center gap-2 border-2 border-gray-200 hover:border-gray-300 text-gray-700 hover:text-gray-900 font-semibold px-6 py-3 rounded-full transition"
+          >
+            View all events <i class="fas fa-arrow-right text-sm"></i>
+          </router-link>
+        </div>
       </div>
 
       <div class="wave-divider wave-divider-flip">
@@ -513,7 +555,7 @@
             <ul class="space-y-3 text-gray-400 text-sm">
               <li><a href="#" class="hover:text-white transition">Home</a></li>
               <li><a href="#about" @click="scrollToSection('about', $event)" class="hover:text-white transition">About</a></li>
-              <li><a href="#upcoming" @click="scrollToSection('upcoming', $event)" class="hover:text-white transition">Events</a></li>
+              <li><router-link to="/events" class="hover:text-white transition">Events</router-link></li>
               <li><a href="#contact" @click="scrollToSection('contact', $event)" class="hover:text-white transition">Contact</a></li>
             </ul>
           </div>
@@ -581,6 +623,13 @@ export default {
         { class: "hero-event-spot-2" },
         { class: "hero-event-spot-3" },
       ],
+      statsVisible: false,
+      statsLoaded: false,
+      statsAnimated: false,
+      statsEventsTarget: 0,
+      statsAttendeesTarget: 0,
+      statsEventsDisplay: 0,
+      statsAttendeesDisplay: 0,
       eventTypes: [
         { icon: "fa-music", label: "Music & Concerts", bg: "bg-pink-50", text: "text-pink-600" },
         { icon: "fa-laptop-code", label: "Tech & Business", bg: "bg-indigo-50", text: "text-indigo-600" },
@@ -600,7 +649,9 @@ export default {
   mounted() {
     window.addEventListener("scroll", this.handleScroll);
     this.fetchUpcomingEvents();
+    this.fetchPublicStats();
     this.initScrollAnimations();
+    this.initStatsAnimation();
 
     const pendingSection = consumePendingScroll();
     if (pendingSection) {
@@ -661,6 +712,62 @@ export default {
       } catch (error) {
         console.error(error);
       }
+    },
+
+    async fetchPublicStats() {
+      try {
+        const apiUrl = import.meta.env.VITE_API_URL;
+        const { data } = await axios.get(`${apiUrl}/stats/public`);
+        this.statsEventsTarget = data.events_count;
+        this.statsAttendeesTarget = data.attendees_count;
+        this.statsLoaded = true;
+        this.maybeAnimateStats();
+      } catch (error) {
+        console.error(error);
+      }
+    },
+
+    initStatsAnimation() {
+      const statsEl = document.getElementById("stats");
+      if (!statsEl) return;
+      const statsObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              this.statsVisible = true;
+              this.maybeAnimateStats();
+              statsObserver.disconnect();
+            }
+          });
+        },
+        { threshold: 0.3 },
+      );
+      statsObserver.observe(statsEl);
+    },
+
+    maybeAnimateStats() {
+      if (this.statsAnimated || !this.statsVisible || !this.statsLoaded) return;
+      this.statsAnimated = true;
+
+      const eventsTarget = this.statsEventsTarget;
+      const attendeesTarget = this.statsAttendeesTarget;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        this.statsEventsDisplay = eventsTarget;
+        this.statsAttendeesDisplay = attendeesTarget;
+        return;
+      }
+
+      const duration = 1200;
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        this.statsEventsDisplay = Math.round(eventsTarget * eased);
+        this.statsAttendeesDisplay = Math.round(attendeesTarget * eased);
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     },
 
     formatDate(date) {
@@ -1381,6 +1488,31 @@ export default {
   filter: grayscale(1);
   opacity: 0.05;
   pointer-events: none;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-weight: 600;
+  margin-top: 0.1rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
