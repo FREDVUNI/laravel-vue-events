@@ -3,10 +3,20 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class PaymentController extends Controller
 {
+    private function authorizeAccess(Request $request, Payment $payment)
+    {
+        $user = $request->user();
+        $isOwner = $payment->ticket && $payment->ticket->user_id === $user->id;
+        $isStaff = in_array($user->role, [User::ROLE_ADMIN, User::ROLE_ORGANIZER], true);
+
+        return $isOwner || $isStaff;
+    }
+
     public function store(Request $request)
     {
         try {
@@ -36,12 +46,16 @@ class PaymentController extends Controller
         }
     }
 
-    public function show($slug)
+    public function show(Request $request, $slug)
     {
         try {
-            $payment = Payment::whereHas('ticket', function ($query) use ($slug) {
+            $payment = Payment::with('ticket')->whereHas('ticket', function ($query) use ($slug) {
                 $query->where('slug', $slug);
             })->firstOrFail();
+
+            if (!$this->authorizeAccess($request, $payment)) {
+                return response()->json(['message' => 'Forbidden.'], 403);
+            }
 
             return response()->json($payment);
         } catch (\Exception $e) {
@@ -52,24 +66,45 @@ class PaymentController extends Controller
     public function update(Request $request, $slug)
     {
         try {
-            $payment = Payment::whereHas('ticket', function ($query) use ($slug) {
+            $payment = Payment::with('ticket')->whereHas('ticket', function ($query) use ($slug) {
                 $query->where('slug', $slug);
             })->firstOrFail();
 
-            $payment->update($request->all());
+            if (!$this->authorizeAccess($request, $payment)) {
+                return response()->json(['message' => 'Forbidden.'], 403);
+            }
+
+            $isStaff = in_array($request->user()->role, [User::ROLE_ADMIN, User::ROLE_ORGANIZER], true);
+
+            $data = $request->validate([
+                'payment_method' => 'sometimes|string',
+                'payment_status' => 'sometimes|in:pending,paid,canceled,failed',
+            ]);
+
+            if (isset($data['payment_status']) && !$isStaff) {
+                unset($data['payment_status']);
+            }
+
+            $payment->update($data);
 
             return response()->json($payment);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['errors' => $e->errors()], 400);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Something went wrong.'], 500);
         }
     }
 
-    public function cancel($slug)
+    public function cancel(Request $request, $slug)
     {
         try {
-            $payment = Payment::whereHas('ticket', function ($query) use ($slug) {
+            $payment = Payment::with('ticket')->whereHas('ticket', function ($query) use ($slug) {
                 $query->where('slug', $slug);
             })->firstOrFail();
+
+            if (!$this->authorizeAccess($request, $payment)) {
+                return response()->json(['message' => 'Forbidden.'], 403);
+            }
 
             $payment->update(['payment_status' => 'canceled']);
 
