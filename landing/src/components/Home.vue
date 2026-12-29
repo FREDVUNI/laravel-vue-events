@@ -68,6 +68,19 @@
               >Contact</a
             >
           </li>
+          <li v-if="authStore.isAuthenticated">
+            <button
+              @click="logout"
+              class="text-gray-600 hover:text-gray-800"
+            >
+              Sign Out
+            </button>
+          </li>
+          <li v-else>
+            <router-link to="/login" class="text-gray-600 hover:text-gray-800"
+              >Sign In</router-link
+            >
+          </li>
         </ul>
       </div>
       <div
