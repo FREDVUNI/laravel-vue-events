@@ -358,7 +358,11 @@
               :src="eventImageUrl(event.image)"
               :alt="event.title"
               class="w-full h-80 object-cover rounded-md"
+              @error="onImageError"
             />
+            <div
+              class="absolute inset-0 rounded-md bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+            ></div>
             <div
               class="absolute top-0 left-0 w-full h-full flex items-center justify-center text-white text-center"
             >
@@ -453,6 +457,14 @@
           &copy; {{ new Date().getFullYear() }} Events Management. All rights
           reserved.
         </p>
+        <p class="text-center text-gray-400 mt-2 space-x-4">
+          <router-link to="/terms" class="hover:text-white"
+            >Terms and Conditions</router-link
+          >
+          <router-link to="/privacy" class="hover:text-white"
+            >Privacy Policy</router-link
+          >
+        </p>
       </div>
     </footer>
   </div>
@@ -513,10 +525,14 @@ export default {
     },
 
     eventImageUrl(image) {
-      if (!image) return "";
+      if (!image) return "/images/event-placeholder.svg";
       if (/^https?:\/\//i.test(image)) return image;
       const apiUrl = import.meta.env.VITE_API_URL || "";
       return `${apiUrl.replace(/\/api\/?$/, "")}/uploads/events/${image}`;
+    },
+
+    onImageError(event) {
+      event.target.src = "/images/event-placeholder.svg";
     },
   },
 };
