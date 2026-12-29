@@ -184,6 +184,7 @@
     <section class="bg-white py-20" id="categories">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12" data-animate="fade-up">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">What's on</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">
             Every kind of event
           </h2>
@@ -211,61 +212,79 @@
       </div>
     </section>
 
-    <section class="bg-white py-24" id="about">
+    <section class="bg-gray-50 py-24" id="about">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-16" data-animate="fade-up">
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">
-            Built for organizers and attendees
-          </h2>
-          <p class="mt-4 text-gray-600">
-            Ratiba makes it simple to publish an event, fill the room,
-            and keep attendees in the loop &mdash; from the first RSVP to the
-            day you show up.
-          </p>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-10">
-          <div class="text-center" data-animate="scale" style="transition-delay: 0s">
-            <div
-              class="mx-auto h-14 w-14 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-4"
-            >
-              <i class="fas fa-calendar-alt"></i>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2">Create &amp; Manage</h3>
-            <p class="text-gray-600 text-sm">
-              Publish an event in minutes and manage every detail from one
-              dashboard.
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-2" data-animate="fade-right">
+            <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">How it works</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
+              Built for organizers and attendees
+            </h2>
+            <p class="mt-5 text-gray-600">
+              Ratiba makes it simple to publish an event, fill the room, and
+              keep attendees in the loop &mdash; from the first RSVP to the
+              day you show up.
             </p>
+            <a
+              href="#upcoming"
+              class="inline-flex items-center gap-2 mt-6 text-indigo-600 font-semibold hover:text-indigo-800 transition"
+            >
+              See what's on <i class="fas fa-arrow-right text-sm"></i>
+            </a>
           </div>
-          <div class="text-center" data-animate="scale" style="transition-delay: 0.15s">
-            <div
-              class="mx-auto h-14 w-14 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4"
-            >
-              <i class="fas fa-map-marker-alt"></i>
+
+          <div class="lg:col-span-3 divide-y divide-gray-200" data-animate="fade-left">
+            <div class="flex gap-5 py-6 first:pt-0">
+              <div
+                class="h-12 w-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl flex-shrink-0"
+              >
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-1">Create &amp; Manage</h3>
+                <p class="text-gray-600 text-sm">
+                  Publish an event in minutes and manage every detail from
+                  one dashboard.
+                </p>
+              </div>
             </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2">Discover Events</h3>
-            <p class="text-gray-600 text-sm">
-              Browse what's happening nearby and RSVP in a couple of taps.
-            </p>
-          </div>
-          <div class="text-center" data-animate="scale" style="transition-delay: 0.3s">
-            <div
-              class="mx-auto h-14 w-14 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-4"
-            >
-              <i class="fas fa-users"></i>
+            <div class="flex gap-5 py-6">
+              <div
+                class="h-12 w-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0"
+              >
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-1">Discover Events</h3>
+                <p class="text-gray-600 text-sm">
+                  Browse what's happening nearby and RSVP in a couple of
+                  taps.
+                </p>
+              </div>
             </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2">Know Your Attendees</h3>
-            <p class="text-gray-600 text-sm">
-              Keep track of who's coming and stay in touch before the big
-              day.
-            </p>
+            <div class="flex gap-5 py-6 last:pb-0">
+              <div
+                class="h-12 w-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl flex-shrink-0"
+              >
+                <i class="fas fa-users"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 mb-1">Know Your Attendees</h3>
+                <p class="text-gray-600 text-sm">
+                  Keep track of who's coming and stay in touch before the
+                  big day.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="bg-gray-50 py-24" id="upcoming">
+    <section class="bg-white py-24" id="upcoming">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-16" data-animate="fade-up">
+          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">Don't miss out</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">
             What's Happening
           </h2>
@@ -325,41 +344,52 @@
       </div>
     </section>
 
-    <section class="bg-gray-50 py-24" id="contact">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8" data-animate="fade-up">
-        <div class="contact-card relative overflow-hidden rounded-3xl px-6 py-14 sm:px-16 sm:py-16 text-center">
+    <section class="bg-gray-50 py-24 overflow-hidden" id="contact">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="contact-card relative overflow-hidden rounded-3xl px-6 py-14 sm:px-12 lg:px-16 sm:py-16">
           <div class="contact-orb contact-orb-1"></div>
           <div class="contact-orb contact-orb-2"></div>
 
-          <div class="relative z-10">
-            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Get in Touch
-            </h2>
-            <p class="text-indigo-100 max-w-xl mx-auto mb-10">
-              Questions about an event, or want to list your own? Reach out
-              and we'll get back to you.
-            </p>
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div data-animate="fade-right">
+              <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight">
+                Let's get your event noticed.
+              </h2>
+              <p class="text-indigo-100 max-w-md mb-10">
+                Questions about an event, or want to list your own? Reach out
+                and we'll get back to you.
+              </p>
 
-            <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
-              <a
-                href="mailto:eventsmanagement@gmail.com"
-                class="inline-flex items-center gap-2 bg-white text-indigo-700 hover:bg-indigo-50 font-bold py-3 px-6 rounded-full transition shadow-lg"
-              >
-                <i class="fas fa-envelope"></i>
-                eventsmanagement@gmail.com
-              </a>
+              <div class="flex flex-wrap items-center gap-4 mb-10">
+                <a
+                  href="mailto:eventsmanagement@gmail.com"
+                  class="inline-flex items-center gap-2 bg-white text-indigo-700 hover:bg-indigo-50 font-bold py-3 px-6 rounded-full transition shadow-lg"
+                >
+                  <i class="fas fa-envelope"></i>
+                  eventsmanagement@gmail.com
+                </a>
+              </div>
+
+              <div class="flex gap-4">
+                <a href="#" aria-label="Twitter" class="contact-social">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" aria-label="Facebook" class="contact-social">
+                  <i class="fab fa-facebook"></i>
+                </a>
+                <a href="#" aria-label="Instagram" class="contact-social">
+                  <i class="fab fa-instagram"></i>
+                </a>
+              </div>
             </div>
 
-            <div class="flex justify-center gap-4">
-              <a href="#" aria-label="Twitter" class="contact-social">
-                <i class="fab fa-twitter"></i>
-              </a>
-              <a href="#" aria-label="Facebook" class="contact-social">
-                <i class="fab fa-facebook"></i>
-              </a>
-              <a href="#" aria-label="Instagram" class="contact-social">
-                <i class="fab fa-instagram"></i>
-              </a>
+            <div class="hidden lg:flex justify-center relative" data-animate="fade-left">
+              <div class="contact-photo-blob"></div>
+              <img
+                src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=500&q=80"
+                alt=""
+                class="contact-photo relative"
+              />
             </div>
           </div>
         </div>
@@ -975,6 +1005,24 @@ export default {
   bottom: -90px;
   right: -60px;
   background: radial-gradient(circle, rgba(56, 189, 248, 0.5), transparent 70%);
+}
+
+.contact-photo-blob {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
+  transform: rotate(-6deg);
+}
+
+.contact-photo {
+  width: 260px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 38% 62% 68% 32% / 48% 42% 58% 52%;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.35);
+  transform: rotate(-3deg);
 }
 
 .contact-social {
