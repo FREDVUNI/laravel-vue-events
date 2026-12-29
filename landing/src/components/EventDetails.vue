@@ -165,6 +165,7 @@
 import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
 import { url, setHeaders } from "./api";
+import { setPendingScroll } from "../scrollIntent";
 
 export default {
   name: "EventDetails",
@@ -202,7 +203,8 @@ export default {
   },
   methods: {
     close() {
-      this.$router.push({ path: "/", hash: "#upcoming" });
+      setPendingScroll("upcoming");
+      this.$router.push("/");
     },
 
     async submitRsvp() {
