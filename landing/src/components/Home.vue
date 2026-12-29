@@ -116,6 +116,21 @@
               >Contact</a
             >
           </li>
+          <li v-if="authStore.isAuthenticated">
+            <button
+              @click="logout"
+              class="block w-full text-left px-4 py-2 text-gray-600 hover:text-gray-800"
+            >
+              Sign Out
+            </button>
+          </li>
+          <li v-else>
+            <router-link
+              to="/login"
+              class="block px-4 py-2 text-gray-600 hover:text-gray-800"
+              >Sign In</router-link
+            >
+          </li>
         </ul>
       </div>
     </nav>
