@@ -8,6 +8,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\TicketController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PublicStatsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,6 +19,7 @@ use App\Http\Controllers\DashboardController;
 Route::get('/events',           [EventController::class, 'events']);
 Route::get('/events/upcoming',  [EventController::class, 'publicUpcoming']);
 Route::get('/events/show/{slug}', [EventController::class, 'show']);
+Route::get('/stats/public', [PublicStatsController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
