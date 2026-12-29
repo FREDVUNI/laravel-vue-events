@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64">
+  <defs>
+    <linearGradient id="kg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#kg2)"/>
+  <rect x="16" y="22" width="32" height="26" rx="5" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+  <line x1="16" y1="30" x2="48" y2="30" stroke="#ffffff" stroke-width="3.5"/>
+  <line x1="24" y1="16" x2="24" y2="26" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="40" y1="16" x2="40" y2="26" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="40" cy="40" r="5" fill="#f59e0b"/>
+  <text x="76" y="31" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#1f2937">Karibu</text>
+  <text x="76" y="52" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="500" fill="#6b7280" letter-spacing="1">EVENTS</text>
+</svg>

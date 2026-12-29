@@ -12,9 +12,10 @@
         :class="{ scrolled: isScrolled }"
         class="mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4"
       >
-        <a href="#" class="text-lg text-gray-900 md:text-gray-900"
-          >Events Management</a
-        >
+        <a href="#" class="flex items-center gap-2 text-lg font-bold">
+          <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
+          Karibu Events
+        </a>
 
         <button
           @click="toggleMobileMenu"
@@ -136,10 +137,10 @@
     </nav>
 
     <section id="hero" class="text-center py-80">
-      <h1 class="text-4xl font-bold text-gray-800">
-        Welcome to Events & Events Management
-      </h1>
-      <p class="mt-4 text-gray-600">We organize amazing events for you!</p>
+      <h1 class="text-4xl font-bold text-gray-800">Welcome to Karibu Events</h1>
+      <p class="mt-4 text-gray-600">
+        Discover, RSVP and show up &mdash; we bring the events to you.
+      </p>
       <a
         href="#about"
         class="inline-block bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 mt-8 rounded"
@@ -151,14 +152,14 @@
       <div
         class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center"
       >
-        <div class="w-full lg:w-1/2">
+        <div class="w-full lg:w-1/2" data-animate="fade-right">
           <img
             src="/images/dance.png"
             alt="About Image"
             class="w-full rounded-lg"
           />
         </div>
-        <div class="w-full lg:w-1/2 md:ml-5">
+        <div class="w-full lg:w-1/2 md:ml-5" data-animate="fade-left">
           <h2 class="text-3xl font-bold text-gray-800 mb-4 mt-5">About Us</h2>
           <p class="text-gray-600">
             We envision a world where every event, from intimate gatherings to
@@ -186,7 +187,11 @@
     <section id="features" class="py-32">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div class="bg-white rounded-lg shadow p-6">
+          <div
+            class="bg-white rounded-lg shadow p-6"
+            data-animate="scale"
+            style="transition-delay: 0s"
+          >
             <h2 class="text-2xl font-bold text-gray-800 mb-4">
               <i class="fas fa-calendar-alt mr-2"></i>
               Event Management
@@ -197,7 +202,11 @@
             </p>
           </div>
 
-          <div class="bg-white rounded-lg shadow p-6">
+          <div
+            class="bg-white rounded-lg shadow p-6"
+            data-animate="scale"
+            style="transition-delay: 0.15s"
+          >
             <h2 class="text-2xl font-bold text-gray-800 mb-4">
               <i class="fas fa-map mr-2"></i>
               Discover Events
@@ -208,7 +217,11 @@
             </p>
           </div>
 
-          <div class="bg-white rounded-lg shadow p-6">
+          <div
+            class="bg-white rounded-lg shadow p-6"
+            data-animate="scale"
+            style="transition-delay: 0.3s"
+          >
             <h2 class="text-2xl font-bold text-gray-800 mb-4">
               <i class="fas fa-user mr-2"></i>
               Attendee Management
@@ -229,6 +242,8 @@
             class="mb-6 block rounded-lg bg-white shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] dark:bg-neutral-700 lg:mb-0"
             data-te-ripple-init
             data-te-ripple-color="light"
+            data-animate="fade-up"
+            style="transition-delay: 0s"
           >
             <div class="relative overflow-hidden bg-cover bg-no-repeat">
               <img
@@ -264,6 +279,8 @@
 
           <div
             class="mb-6 block rounded-lg bg-white shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] dark:bg-neutral-700 lg:mb-0"
+            data-animate="fade-up"
+            style="transition-delay: 0.15s"
           >
             <div
               class="relative overflow-hidden bg-cover bg-no-repeat"
@@ -303,6 +320,8 @@
 
           <div
             class="block rounded-lg bg-white shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] dark:bg-neutral-700"
+            data-animate="fade-up"
+            style="transition-delay: 0.3s"
           >
             <div
               class="relative overflow-hidden bg-cover bg-no-repeat"
@@ -350,9 +369,11 @@
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 mt-16">
           <div
-            v-for="event in upcomingEvents"
+            v-for="(event, index) in upcomingEvents"
             :key="event.slug"
             class="rounded-lg p-6 relative"
+            data-animate="scale"
+            :style="{ transitionDelay: Math.min(index, 5) * 0.1 + 's' }"
           >
             <img
               :src="eventImageUrl(event.image)"
@@ -387,10 +408,9 @@
         <h2 class="text-3xl font-bold text-gray-800 mb-8">Contact Us</h2>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-16">
-            <div>
-              <h3 class="text-xl font-bold text-gray-800">Events Management</h3>
-              <p class="mt-4 text-gray-600">123 Main Street, Cityville, USA</p>
-              <p class="mt-2 text-gray-600">Phone: 123-456-7890</p>
+            <div data-animate="fade-right">
+              <h3 class="text-xl font-bold text-gray-800">Karibu Events</h3>
+              <p class="mt-4 text-gray-600">Kampala, Uganda</p>
               <p class="mt-2 text-gray-600">
                 Email: eventsmanagement@gmail.com
               </p>
@@ -408,7 +428,7 @@
               </div>
             </div>
 
-            <div>
+            <div data-animate="fade-left">
               <form class="flex flex-col">
                 <label for="name" class="text-gray-800 font-bold">Name</label>
                 <input
@@ -452,9 +472,10 @@
     </section>
 
     <footer class="bg-gray-800 py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+        <img src="/images/logo-light.svg" alt="Karibu Events" class="h-10 mb-6" />
         <p class="text-center text-gray-400">
-          &copy; {{ new Date().getFullYear() }} Events Management. All rights
+          &copy; {{ new Date().getFullYear() }} Karibu Events. All rights
           reserved.
         </p>
         <p class="text-center text-gray-400 mt-2 space-x-4">
@@ -475,7 +496,7 @@ import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
 
 export default {
-  name: "EventsManagement",
+  name: "KaribuEvents",
   data() {
     return {
       mobileMenuOpen: false,
@@ -490,11 +511,33 @@ export default {
   mounted() {
     window.addEventListener("scroll", this.handleScroll);
     this.fetchUpcomingEvents();
+    this.initScrollAnimations();
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener("scroll", this.handleScroll);
+    if (this.scrollObserver) this.scrollObserver.disconnect();
   },
   methods: {
+    initScrollAnimations() {
+      this.scrollObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              this.scrollObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+      this.observeAnimatedElements();
+    },
+
+    observeAnimatedElements() {
+      this.$el
+        .querySelectorAll("[data-animate]:not(.is-visible)")
+        .forEach((el) => this.scrollObserver.observe(el));
+    },
     logout() {
       this.authStore.logout();
       this.$router.push("/");
@@ -511,6 +554,7 @@ export default {
         const apiUrl = import.meta.env.VITE_API_URL;
         const { data } = await axios.get(`${apiUrl}/events/upcoming`);
         this.upcomingEvents = data.events;
+        this.$nextTick(() => this.observeAnimatedElements());
       } catch (error) {
         console.error(error);
       }
@@ -574,26 +618,68 @@ export default {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  background-attachment: fixed;
   height: 800px;
 }
 #hero h1 {
   color: #ffffff;
   font-size: 45px;
+  opacity: 0;
+  letter-spacing: 0.08em;
+  transform: translateY(40px) scale(1.04);
+  animation: heroTitleIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
 }
 
 #hero p {
   color: #ffffff;
   font-size: 25px;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: heroFadeIn 0.9s ease-out 0.65s forwards;
 }
 
 #hero a {
   background-color: #ffffff;
   color: #1b2033;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroFadeIn 0.9s ease-out 0.95s forwards;
 }
 
 #hero a:hover {
   background-color: #e5e7eb;
   color: #1b2033;
+}
+
+@keyframes heroTitleIn {
+  to {
+    opacity: 1;
+    letter-spacing: normal;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  #hero {
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero h1,
+  #hero p,
+  #hero a {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (min-width: 768px) {
