@@ -15,7 +15,7 @@ class Ticket extends Model
     public static function FetchTickets()
     {
         // It only fetches the tickets, and it does it in ONE query.
-        return self::whereHas('payments', function ($query) {
+        return self::whereHas('payment', function ($query) {
             $query->where('payment_status', 'paid');
         })
             ->with(['event', 'user'])
@@ -59,7 +59,7 @@ class Ticket extends Model
             'user_id' => $data['user_id'],
         ]);
 
-        $event = $ticket->events()->first();
+        $event = $ticket->event;
         $event->update([
             'start_date' => $data['start_date'],
             'end_date' => $data['end_date'],
@@ -74,9 +74,9 @@ class Ticket extends Model
         $ticket->delete();
     }
 
-    public function events()
+    public function event()
     {
-        return $this->belongsToMany(Event::class)->withPivot('start_date', 'end_date');
+        return $this->belongsTo(Event::class);
     }
 
     public function user()
