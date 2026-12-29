@@ -18,12 +18,15 @@ class AuthController extends Controller
                 'name' => 'required|min:4',
                 'email' => 'required|email|unique:users',
                 'password' => 'required|min:6',
-                'role' => 'required'
             ]);
+
+            // Public signup is ALWAYS an attendee. Admin/organizer accounts are
+            // created by an admin through the authenticated /users endpoint.
+            $data['role'] = User::ROLE_ATTENDEE;
 
             $user = User::createUser($data);
             $token = $user->createToken('auth-token')->plainTextToken;
-            return response()->json(['token' => $token], 201);
+            return response()->json(['user' => $user, 'token' => $token, 'role' => $user->role], 201);
         } catch (ValidationException $e) {
             return response()->json(['errors' => $e->errors()], 422);
         }
@@ -37,7 +40,7 @@ class AuthController extends Controller
             ]);
             $user = User::userLogin($data);
             $token = $user->createToken('auth-token')->plainTextToken;
-            return response()->json(['token' => $token], 200);
+            return response()->json(['user' => $user, 'token' => $token, 'role' => $user->role], 200);
         } catch (ValidationException $e) {
             return response()->json(['errors' => $e->errors()], 401);
         }
