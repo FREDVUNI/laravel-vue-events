@@ -63,7 +63,8 @@
           >
             <option value="" disabled>Select a role</option>
             <option value="admin">Admin</option>
-            <option value="user">User</option>
+            <option value="organizer">Organizer</option>
+            <option value="attendee">Attendee</option>
           </select>
           <p v-if="errors.role" class="text-red-500 text-xs mt-1">
             {{ errors.role }}
@@ -109,7 +110,7 @@ import { reactive } from "vue";
 import axios from "axios";
 import { toast } from "vue3-toastify";
 import { useRouter } from "vue-router";
-import { url } from "../api";
+import { url, setHeaders } from "../api";
 
 export default {
   setup() {
@@ -154,12 +155,16 @@ export default {
       }
 
       try {
-        const response = await axios.post(`${url}/auth/signup`, {
-          name: formData.name,
-          email: formData.email,
-          password: formData.password,
-          role: formData.role,
-        });
+        const response = await axios.post(
+          `${url}/users`,
+          {
+            name: formData.name,
+            email: formData.email,
+            password: formData.password,
+            role: formData.role,
+          },
+          setHeaders(),
+        );
 
         await router.push("/users");
         toast.success("user has been created.", {
