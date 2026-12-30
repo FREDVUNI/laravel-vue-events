@@ -27,6 +27,8 @@ class Event extends Model
             'slug' => Str::slug($data['title']),
             'start_date' => $data['start_date'],
             'end_date' => $data['end_date'],
+            'price' => $data['price'] ?? 0,
+            'category' => $data['category'] ?? null,
         ]);
     }
 
@@ -55,6 +57,8 @@ class Event extends Model
             'slug' => Str::slug($data['title']),
             'start_date' => $data['start_date'],
             'end_date' => $data['end_date'],
+            'price' => $data['price'] ?? 0,
+            'category' => $data['category'] ?? null,
         ]);
 
         return $event;
