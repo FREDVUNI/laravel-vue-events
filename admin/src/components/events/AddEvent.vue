@@ -96,6 +96,57 @@
           </p>
         </div>
 
+        <div class="mb-4 flex flex-col sm:flex-row gap-4">
+          <div class="flex-1">
+            <label for="price" class="block text-[#5a7184] font-semibold mb-2"
+              >Price (UGX)</label
+            >
+            <input
+              type="number"
+              id="price"
+              min="0"
+              step="1"
+              v-model.number="formData.price"
+              @input="clearError('price')"
+              class="w-full px-4 py-2 rounded-lg border placeholder-[#959ead] text-dark-hard"
+              :class="{
+                'border-red-500': errors.price,
+                'border-[#c3cad9]': !errors.price,
+              }"
+              placeholder="0 for a free event"
+            />
+            <p v-if="errors.price" class="text-red-500 text-xs mt-1">
+              {{ errors.price }}
+            </p>
+          </div>
+
+          <div class="flex-1">
+            <label
+              for="category"
+              class="block text-[#5a7184] font-semibold mb-2"
+              >Category</label
+            >
+            <select
+              id="category"
+              v-model="formData.category"
+              @change="clearError('category')"
+              class="w-full px-4 py-2 rounded-lg border placeholder-[#959ead] text-dark-hard"
+              :class="{
+                'border-red-500': errors.category,
+                'border-[#c3cad9]': !errors.category,
+              }"
+            >
+              <option value="" disabled>Select a category</option>
+              <option v-for="c in categoryOptions" :key="c" :value="c">
+                {{ c }}
+              </option>
+            </select>
+            <p v-if="errors.category" class="text-red-500 text-xs mt-1">
+              {{ errors.category }}
+            </p>
+          </div>
+        </div>
+
         <!-- Start Date Field with VueDatePicker -->
         <div class="mb-4">
           <label
@@ -159,9 +210,24 @@ export default {
       location: "",
       description: "",
       image: "",
+      price: 0,
+      category: "",
       start_date: formatDate(new Date()),
       end_date: formatDate(new Date()),
     });
+
+    const categoryOptions = [
+      "Festival",
+      "Food & Drink",
+      "Music",
+      "Tech",
+      "Sports",
+      "Networking",
+      "Arts & Culture",
+      "Education",
+      "Community",
+      "Comedy",
+    ];
 
     const errors = reactive({});
 
@@ -227,6 +293,8 @@ export default {
         data.append("start_date", formData.start_date);
         data.append("end_date", formData.end_date);
         data.append("slug", formData.title);
+        data.append("price", formData.price || 0);
+        data.append("category", formData.category);
 
         const response = await axios.post(`${url}/events`, data, setHeaders());
         await router.push("/event-management");
@@ -257,6 +325,12 @@ export default {
             : "";
           errors.end_date = error.response.data.errors.end_date
             ? error.response.data.errors.end_date[0]
+            : "";
+          errors.price = error.response.data.errors.price
+            ? error.response.data.errors.price[0]
+            : "";
+          errors.category = error.response.data.errors.category
+            ? error.response.data.errors.category[0]
             : "";
         }
       }
@@ -292,6 +366,7 @@ export default {
       formData,
       errors,
       isLoading,
+      categoryOptions,
       clearError,
       isValid,
       submitHandler,
