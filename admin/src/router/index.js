@@ -5,6 +5,8 @@ import LoginView from "../views/LoginView.vue";
 import RegisterView from "../views/users/RegisterView.vue";
 import EventView from "../views/events/EventView.vue";
 import UserView from "../views/users/UserView.vue";
+import EditUserView from "../views/users/EditUserView.vue";
+import PaymentView from "../views/payments/PaymentView.vue";
 import AddEventView from "../views/events/AddEventView.vue";
 import EditEventView from "../views/events/EditEventView.vue";
 import AttendeeView from "../views/attendees/AttendeeView.vue";
@@ -12,6 +14,7 @@ import AddAttendeeView from "../views/attendees/AddAttendeeView.vue";
 import EditAttendeeView from "../views/attendees/EditAttendeeView.vue";
 import NotFoundView from "../views/NotFoundView.vue";
 import { useAuthStore } from "../stores/authStore";
+import { toast } from "vue3-toastify";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -37,7 +40,7 @@ const router = createRouter({
       path: "/settings",
       name: "settings",
       component: RegisterView,
-      meta: { requiresAuth: true },
+      meta: { requiresAuth: true, adminOnly: true },
     },
     {
       path: "/attendee-management",
@@ -79,6 +82,18 @@ const router = createRouter({
       path: "/users",
       name: "users",
       component: UserView,
+      meta: { requiresAuth: true, adminOnly: true },
+    },
+    {
+      path: "/users/edit/:id",
+      name: "edit-user",
+      component: EditUserView,
+      meta: { requiresAuth: true, adminOnly: true },
+    },
+    {
+      path: "/payment-management",
+      name: "payments",
+      component: PaymentView,
       meta: { requiresAuth: true },
     },
     {
@@ -107,6 +122,12 @@ router.beforeEach((to, from, next) => {
     next("/login");
   } else if (to.path === "/login" && isAuthenticated) {
     console.log("Redirecting to home - already authenticated");
+    next("/");
+  } else if (to.meta.adminOnly && authStore.role !== "admin") {
+    toast.error("You don't have access to that page.", {
+      position: "top-right",
+      timeout: 3000,
+    });
     next("/");
   } else {
     next();
