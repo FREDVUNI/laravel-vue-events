@@ -227,7 +227,6 @@ export default {
             name: this.rsvpForm.name,
             email: this.rsvpForm.email,
             phone: this.rsvpForm.phone,
-            slug: this.rsvpForm.name,
             event_id: this.event.id,
           },
           setHeaders()
