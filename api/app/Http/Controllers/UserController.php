@@ -66,6 +66,14 @@ class UserController extends Controller
                 'password' => 'nullable|min:6',
                 'role' => 'required|in:admin,organizer,attendee'
             ]);
+
+            $currentUser = $request->user();
+            if ((int) $currentUser->id === (int) $id && $data['role'] !== $currentUser->role) {
+                return response()->json([
+                    'errors' => ['role' => ['You cannot change your own role.']],
+                ], 400);
+            }
+
             $user = User::getUser($id);
             $update = User::updateUser($id, $data);
             return response()->json(['user' => $update], 200);
@@ -77,9 +85,12 @@ class UserController extends Controller
             return response()->json(['message' => 'Something went wrong.'], 500);
         }
     }
-    public function delete($id)
+    public function delete(Request $request, $id)
     {
         try {
+            if ((int) $request->user()->id === (int) $id) {
+                return response()->json(['message' => 'You cannot delete your own account.'], 422);
+            }
             User::deleteUser($id);
             return response()->json(["message" => "user has been deleted."]);
         } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {

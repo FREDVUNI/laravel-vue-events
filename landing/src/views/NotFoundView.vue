@@ -1,9 +1,9 @@
 <script setup>
-import Login from "../components/Login.vue";
+import NotFound from "../components/NotFound.vue";
 </script>
 
 <template>
   <main>
-    <Login />
+    <NotFound />
   </main>
 </template>

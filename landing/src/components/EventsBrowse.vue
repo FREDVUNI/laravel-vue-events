@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen bg-gray-50">
-    <nav class="bg-white border-b border-gray-100">
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-4">
         <router-link to="/" class="flex items-center gap-2 text-lg font-bold text-gray-900">
           <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
@@ -13,12 +13,83 @@
           <a href="#" @click.prevent="goHomeSection('contact')" class="hover:text-gray-900">Contact</a>
         </div>
         <div class="flex items-center gap-2">
-          <button v-if="authStore.isAuthenticated" @click="logout" class="nav-pill-ghost-static">Sign Out</button>
+          <template v-if="authStore.isAuthenticated">
+            <button v-if="isDashboardRole" @click="goToDashboard" class="nav-pill-solid-static">Dashboard</button>
+            <button @click="logout" class="nav-pill-ghost-static">Sign Out</button>
+          </template>
           <template v-else>
             <router-link to="/login" class="nav-pill-ghost-static">Log in</router-link>
             <router-link to="/signup" class="nav-pill-solid-static">Sign up</router-link>
           </template>
+          <button
+            @click="mobileMenuOpen = !mobileMenuOpen"
+            class="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none ml-1"
+            aria-label="Toggle menu"
+          >
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path
+                :class="{ hidden: mobileMenuOpen, 'inline-flex': !mobileMenuOpen }"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+              <path
+                :class="{ hidden: !mobileMenuOpen, 'inline-flex': mobileMenuOpen }"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
         </div>
+      </div>
+      <div :class="{ block: mobileMenuOpen, hidden: !mobileMenuOpen }" class="md:hidden w-full border-t border-gray-100">
+        <ul>
+          <li>
+            <router-link
+              to="/"
+              class="block px-4 py-2 text-gray-600 hover:text-gray-800"
+              @click="mobileMenuOpen = false"
+              >Home</router-link
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              @click.prevent="goHomeSection('about'); mobileMenuOpen = false"
+              class="block px-4 py-2 text-gray-600 hover:text-gray-800"
+              >About</a
+            >
+          </li>
+          <li>
+            <router-link
+              to="/events"
+              class="block px-4 py-2 text-indigo-600 font-semibold"
+              @click="mobileMenuOpen = false"
+              >Events</router-link
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              @click.prevent="goHomeSection('contact'); mobileMenuOpen = false"
+              class="block px-4 py-2 text-gray-600 hover:text-gray-800"
+              >Contact</a
+            >
+          </li>
+          <li v-if="authStore.isAuthenticated && isDashboardRole" class="px-4 pt-2 pb-1">
+            <button @click="goToDashboard" class="nav-pill-solid-static w-full text-center">Dashboard</button>
+          </li>
+          <li v-if="authStore.isAuthenticated" class="px-4 pt-1 pb-2">
+            <button @click="logout" class="block w-full text-left text-gray-600 hover:text-gray-800">Sign Out</button>
+          </li>
+          <li v-else class="px-4 pt-2 pb-1 flex items-center gap-2">
+            <router-link to="/login" class="nav-pill-ghost-static flex-1 text-center">Log in</router-link>
+            <router-link to="/signup" class="nav-pill-solid-static flex-1 text-center">Sign up</router-link>
+          </li>
+        </ul>
       </div>
     </nav>
 
@@ -163,6 +234,7 @@
 import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
 import { setPendingScroll } from "../scrollIntent";
+import { goToAdminDashboard } from "../utils/adminHandoff";
 import SiteFooter from "./Footer.vue";
 
 export default {
@@ -178,6 +250,7 @@ export default {
       sortBy: "soonest",
       currentPage: 1,
       perPage: 9,
+      mobileMenuOpen: false,
       timeFilters: [
         { value: "upcoming", label: "Upcoming" },
         { value: "past", label: "Past" },
@@ -195,6 +268,9 @@ export default {
     return { authStore };
   },
   computed: {
+    isDashboardRole() {
+      return this.authStore.user?.role === "admin" || this.authStore.user?.role === "organizer";
+    },
     nextUpSlug() {
       const upcoming = this.events
         .filter((e) => new Date(e.start_date) > new Date())
@@ -305,6 +381,10 @@ export default {
     logout() {
       this.authStore.logout();
       this.$router.push("/");
+    },
+
+    goToDashboard() {
+      goToAdminDashboard(this.authStore.token, this.authStore.user?.role);
     },
   },
 };

@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -45,6 +46,23 @@ class AuthController extends Controller
             return response()->json(['errors' => $e->errors()], 401);
         }
     }
+    public function updateProfile(Request $request)
+    {
+        try {
+            $user = $request->user();
+            $data = $request->validate([
+                'name' => 'required|min:4',
+                'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
+                'password' => 'nullable|min:6',
+            ]);
+
+            $updated = User::updateUser($user->id, $data);
+            return response()->json(['user' => $updated], 200);
+        } catch (ValidationException $e) {
+            return response()->json(['errors' => $e->errors()], 422);
+        }
+    }
+
     public function logout(Request $request)
     {
         // $tokenId = Str::before($request->bearerToken(), '|');

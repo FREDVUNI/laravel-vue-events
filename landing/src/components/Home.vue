@@ -9,7 +9,7 @@
     >
       <div
         id="header"
-        :class="{ scrolled: isScrolled }"
+        :class="{ scrolled: isScrolled || mobileMenuOpen }"
         class="py-4"
       >
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
@@ -68,12 +68,10 @@
                 >Contact</a
               >
             </li>
-            <li v-if="authStore.isAuthenticated">
-              <button
-                @click="logout"
-                class="text-gray-600 hover:text-gray-800"
-              >
-                Sign Out
+            <li v-if="authStore.isAuthenticated" class="flex items-center gap-2 ml-2">
+              <button @click="logout" class="nav-pill-ghost">Sign Out</button>
+              <button v-if="isDashboardRole" @click="goToDashboard" class="nav-pill-solid">
+                Dashboard
               </button>
             </li>
             <li v-else class="flex items-center gap-2 ml-2">
@@ -119,12 +117,12 @@
               >Contact</a
             >
           </li>
-          <li v-if="authStore.isAuthenticated">
-            <button
-              @click="logout"
-              class="block w-full text-left px-4 py-2 text-gray-600 hover:text-gray-800"
-            >
-              Sign Out
+          <li v-if="authStore.isAuthenticated" class="px-4 pt-2 pb-1">
+            <button @click="logout" class="nav-pill-ghost w-full text-center">Sign Out</button>
+          </li>
+          <li v-if="authStore.isAuthenticated && isDashboardRole" class="px-4 pt-1 pb-1">
+            <button @click="goToDashboard" class="nav-pill-solid w-full text-center">
+              Dashboard
             </button>
           </li>
           <li v-else class="px-4 pt-2 pb-1 flex items-center gap-2">
@@ -571,6 +569,7 @@
 import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
 import { consumePendingScroll } from "../scrollIntent";
+import { goToAdminDashboard } from "../utils/adminHandoff";
 import SiteFooter from "./Footer.vue";
 
 export default {
@@ -610,6 +609,11 @@ export default {
   setup() {
     const authStore = useAuthStore();
     return { authStore };
+  },
+  computed: {
+    isDashboardRole() {
+      return this.authStore.user?.role === "admin" || this.authStore.user?.role === "organizer";
+    },
   },
   mounted() {
     window.addEventListener("scroll", this.handleScroll);
@@ -651,6 +655,9 @@ export default {
     logout() {
       this.authStore.logout();
       this.$router.push("/");
+    },
+    goToDashboard() {
+      goToAdminDashboard(this.authStore.token, this.authStore.user?.role);
     },
     scrollToSection(id, event) {
       if (event) event.preventDefault();
@@ -798,11 +805,13 @@ export default {
   box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06), 0 8px 24px -16px rgba(15, 23, 42, 0.15);
 }
 
-#header a {
+#header a,
+#header button {
   color: white;
 }
 
-#header.scrolled a {
+#header.scrolled a,
+#header.scrolled button {
   color: #374151;
 }
 

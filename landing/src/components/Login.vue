@@ -114,11 +114,10 @@ export default {
         });
         authStore.setToken(data.token);
         authStore.setUser(data.user);
+
         router.push(route.query.redirect || "/");
       } catch (error) {
-        if (error.response?.status === 401) {
-          errors.general = "Invalid email or password.";
-        } else if (error.response?.data?.errors) {
+        if (error.response?.data?.errors) {
           const apiErrors = error.response.data.errors;
           errors.email = apiErrors.email ? apiErrors.email[0] : "";
           errors.password = apiErrors.password ? apiErrors.password[0] : "";

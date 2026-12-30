@@ -32,6 +32,7 @@ Route::prefix('auth')->group(function () {
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('user',    [AuthController::class, 'user']);
+        Route::patch('profile', [AuthController::class, 'updateProfile']);
         Route::post('logout', [AuthController::class, 'logout']);
     });
 });
@@ -42,9 +43,6 @@ Route::prefix('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth:sanctum')->group(function () {
-
-    // Dashboard stats (controller filters by role)
-    Route::get('/dashboard-stats', [DashboardController::class, 'getDashboardStats']);
 
     // Attendee: RSVP to an event
     Route::post('/attendees', [AttendeeController::class, 'store']);
@@ -82,6 +80,9 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('users')->group(functi
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth:sanctum', 'role:admin,organizer'])->group(function () {
+
+    // Dashboard stats (controller further scopes organizers to their own data)
+    Route::get('/dashboard-stats', [DashboardController::class, 'getDashboardStats']);
 
     // Events CRUD
     Route::get('/events/manage',          [EventController::class, 'manage']);

@@ -5,11 +5,13 @@
         <v-col>
           <div class="flex justify-between items-center mb-4">
             <h1 class="text-2xl font-semibold mb-4">Users</h1>
-            <router-link
-              to="/settings"
+            <button
+              type="button"
+              @click="showAddModal = true"
               class="bg-blue-500 text-white px-3 py-1 rounded"
-              >Add</router-link
             >
+              Add
+            </button>
           </div>
           <v-card flat>
             <v-card-title class="d-flex align-center">
@@ -55,7 +57,16 @@
                     <v-icon @click="editUser(item)" class="mx-2"
                       >mdi-pencil</v-icon
                     >
-                    <v-icon @click="deleteUser(item.id)" class="mx-2"
+                    <v-icon
+                      v-if="item.id !== currentUserId"
+                      @click="deleteUser(item.id)"
+                      class="mx-2"
+                      >mdi-delete</v-icon
+                    >
+                    <v-icon
+                      v-else
+                      class="mx-2 text-gray-300"
+                      title="You can't delete your own account"
                       >mdi-delete</v-icon
                     >
                   </td>
@@ -67,6 +78,18 @@
         </v-col>
       </v-row>
     </v-container>
+
+    <UserFormModal
+      v-if="showAddModal"
+      @close="showAddModal = false"
+      @saved="fetchUsersData"
+    />
+    <UserFormModal
+      v-if="editingUserId !== null"
+      :user-id="editingUserId"
+      @close="editingUserId = null"
+      @saved="fetchUsersData"
+    />
   </section>
 </template>
 
@@ -75,14 +98,17 @@ import { ref, onMounted } from "vue";
 import axios from "axios";
 import { url, setHeaders } from "../api";
 import { toast } from "vue3-toastify";
-import { useRouter } from "vue-router";
+import UserFormModal from "./UserFormModal.vue";
 
 export default {
+  components: { UserFormModal },
   setup() {
-    const router = useRouter();
     const usersData = ref([]);
     const search = ref("");
     const isSmallScreen = ref(false);
+    const currentUserId = ref(null);
+    const showAddModal = ref(false);
+    const editingUserId = ref(null);
 
     const headers = [
       { text: "#", value: "id" },
@@ -101,8 +127,17 @@ export default {
       }
     };
 
+    const fetchCurrentUser = async () => {
+      try {
+        const response = await axios.get(`${url}/auth/user`, setHeaders());
+        currentUserId.value = response.data.id;
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
     const editUser = (user) => {
-      router.push(`/users/edit/${user.id}`);
+      editingUserId.value = user.id;
     };
 
     const deleteUser = async (userId) => {
@@ -131,6 +166,7 @@ export default {
 
     onMounted(() => {
       fetchUsersData();
+      fetchCurrentUser();
       checkScreenSize();
       window.addEventListener("resize", checkScreenSize);
     });
@@ -142,6 +178,10 @@ export default {
       editUser,
       deleteUser,
       isSmallScreen,
+      currentUserId,
+      showAddModal,
+      editingUserId,
+      fetchUsersData,
     };
   },
 };

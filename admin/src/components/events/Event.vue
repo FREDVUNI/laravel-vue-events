@@ -7,11 +7,13 @@
             <h1 class="text-2xl font-semibold mb-4">
               {{ isOrganizer ? "My Events" : "Events" }}
             </h1>
-            <router-link
-              to="/event-management/create"
+            <button
+              type="button"
+              @click="showAddModal = true"
               class="bg-blue-500 text-white px-3 py-1 rounded"
-              >Add</router-link
             >
+              Add
+            </button>
           </div>
           <v-card flat>
             <v-card-title class="d-flex align-center">
@@ -86,6 +88,18 @@
         </v-col>
       </v-row>
     </v-container>
+
+    <EventFormModal
+      v-if="showAddModal"
+      @close="showAddModal = false"
+      @saved="fetchEventsData"
+    />
+    <EventFormModal
+      v-if="editingSlug"
+      :slug="editingSlug"
+      @close="editingSlug = null"
+      @saved="fetchEventsData"
+    />
   </section>
 </template>
 
@@ -94,19 +108,21 @@ import { ref, onMounted } from "vue";
 import axios from "axios";
 import { url, setHeaders } from "../api";
 import { shortenDetails, formatDateTime } from "../../utils";
-import { useRouter } from "vue-router";
 import { toast } from "vue3-toastify";
 import { useAuthStore } from "../../stores/authStore";
+import EventFormModal from "./EventFormModal.vue";
 
 export default {
+  components: { EventFormModal },
   setup() {
-    const router = useRouter();
     const authStore = useAuthStore();
     const isOrganizer = authStore.role === "organizer";
     const eventsData = ref([]);
     const search = ref("");
     const isSmallScreen = ref(false);
     const deletingSlug = ref(null);
+    const showAddModal = ref(false);
+    const editingSlug = ref(null);
 
     const headers = [
       { text: "#", value: "id" },
@@ -126,7 +142,7 @@ export default {
     };
 
     const editEvent = (slug) => {
-      router.push(`/event-management/edit/${slug}`);
+      editingSlug.value = slug;
     };
 
     const deleteEvent = async (slug) => {
@@ -183,6 +199,9 @@ export default {
       formatDateTime,
       formatPrice,
       isOrganizer,
+      showAddModal,
+      editingSlug,
+      fetchEventsData,
     };
   },
 };

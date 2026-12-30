@@ -6,6 +6,7 @@ import LoginView from "../views/LoginView.vue";
 import SignupView from "../views/SignupView.vue";
 import TermsView from "../views/TermsView.vue";
 import PrivacyView from "../views/PrivacyView.vue";
+import NotFoundView from "../views/NotFoundView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -44,6 +45,11 @@ const router = createRouter({
       path: "/privacy",
       name: "privacy",
       component: PrivacyView,
+    },
+    {
+      path: "/:catchAll(.*)",
+      name: "not-found",
+      component: NotFoundView,
     },
   ],
   scrollBehavior(to, from, savedPosition) {

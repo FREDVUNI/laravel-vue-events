@@ -7,11 +7,13 @@
             <h1 class="text-2xl font-semibold mb-4">
               {{ isOrganizer ? "My Attendees" : "Attendees" }}
             </h1>
-            <router-link 
-              to="/attendee-management/create"
+            <button
+              type="button"
+              @click="showAddModal = true"
               class="bg-blue-500 text-white px-3 py-1 rounded"
-              >Add</router-link
             >
+              Add
+            </button>
           </div>
           <v-card flat>
             <v-card-title class="d-flex align-center">
@@ -54,13 +56,10 @@
                   <td class="truncate-cell" :title="item.email">{{ item.email }}</td>
                   <td v-if="!isSmallScreen">{{ item.phone }}</td>
                   <td>
-                    <router-link
-                      :to="'/attendee-management/edit/' + item.slug"
-                      class="mx-2"
+                    <v-icon @click="editingSlug = item.slug" class="mx-2 cursor-pointer"
+                      >mdi-pencil</v-icon
                     >
-                      <v-icon>mdi-pencil</v-icon>
-                    </router-link>
-                    <v-icon @click="deleteAttendee(item.slug)" class="mx-2"
+                    <v-icon @click="deleteAttendee(item.slug)" class="mx-2 cursor-pointer"
                       >mdi-delete</v-icon
                     >
                   </td>
@@ -72,6 +71,18 @@
         </v-col>
       </v-row>
     </v-container>
+
+    <AttendeeFormModal
+      v-if="showAddModal"
+      @close="showAddModal = false"
+      @saved="fetchattendeesData"
+    />
+    <AttendeeFormModal
+      v-if="editingSlug"
+      :slug="editingSlug"
+      @close="editingSlug = null"
+      @saved="fetchattendeesData"
+    />
   </section>
 </template>
 
@@ -81,14 +92,18 @@ import axios from "axios";
 import { url, setHeaders } from "../api";
 import { toast } from "vue3-toastify";
 import { useAuthStore } from "../../stores/authStore";
+import AttendeeFormModal from "./AttendeeFormModal.vue";
 
 export default {
+  components: { AttendeeFormModal },
   setup() {
     const authStore = useAuthStore();
     const isOrganizer = authStore.role === "organizer";
     const attendeesData = ref([]);
     const search = ref("");
     const isSmallScreen = ref(false);
+    const showAddModal = ref(false);
+    const editingSlug = ref(null);
 
     const headers = [
       { text: "#", value: "id" },
@@ -103,15 +118,6 @@ export default {
         const response = await axios.get(`${url}/attendees`, setHeaders());
 
         // console.log("Fetched attendees data:", response.data.attendees);
-        attendeesData.value = response.data.attendees;
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    const editAttendee = async (attendee) => {
-      try {
-        const response = await axios.get(`${url}/attendees`, setHeaders());
         attendeesData.value = response.data.attendees;
       } catch (error) {
         console.error(error);
@@ -152,10 +158,12 @@ export default {
       attendeesData,
       search,
       headers,
-      editAttendee,
       deleteAttendee,
       isSmallScreen,
       isOrganizer,
+      showAddModal,
+      editingSlug,
+      fetchattendeesData,
     };
   },
 };

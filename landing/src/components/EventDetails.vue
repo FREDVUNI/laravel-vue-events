@@ -1,5 +1,99 @@
 <template>
-  <div class="modal-backdrop min-h-screen flex items-center justify-center p-4" :style="backdropStyle">
+  <div class="modal-backdrop min-h-screen flex flex-col" :style="backdropStyle">
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between py-4">
+        <router-link to="/" class="flex items-center gap-2 text-lg font-bold text-gray-900">
+          <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
+          Ratiba
+        </router-link>
+        <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-gray-600">
+          <router-link to="/" class="hover:text-gray-900">Home</router-link>
+          <a href="#" @click.prevent="goHomeSection('about')" class="hover:text-gray-900">About</a>
+          <router-link to="/events" class="hover:text-gray-900">Events</router-link>
+          <a href="#" @click.prevent="goHomeSection('contact')" class="hover:text-gray-900">Contact</a>
+        </div>
+        <div class="flex items-center gap-2">
+          <template v-if="authStore.isAuthenticated">
+            <button v-if="isDashboardRole" @click="goToDashboard" class="nav-pill-solid-static">Dashboard</button>
+            <button @click="logout" class="nav-pill-ghost-static">Sign Out</button>
+          </template>
+          <template v-else>
+            <router-link to="/login" class="nav-pill-ghost-static">Log in</router-link>
+            <router-link to="/signup" class="nav-pill-solid-static">Sign up</router-link>
+          </template>
+          <button
+            @click="mobileMenuOpen = !mobileMenuOpen"
+            class="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none ml-1"
+            aria-label="Toggle menu"
+          >
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path
+                :class="{ hidden: mobileMenuOpen, 'inline-flex': !mobileMenuOpen }"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+              <path
+                :class="{ hidden: !mobileMenuOpen, 'inline-flex': mobileMenuOpen }"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div :class="{ block: mobileMenuOpen, hidden: !mobileMenuOpen }" class="md:hidden w-full border-t border-gray-100">
+        <ul>
+          <li>
+            <router-link
+              to="/"
+              class="block px-4 py-2 text-gray-600 hover:text-gray-800"
+              @click="mobileMenuOpen = false"
+              >Home</router-link
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              @click.prevent="goHomeSection('about'); mobileMenuOpen = false"
+              class="block px-4 py-2 text-gray-600 hover:text-gray-800"
+              >About</a
+            >
+          </li>
+          <li>
+            <router-link
+              to="/events"
+              class="block px-4 py-2 text-gray-600 hover:text-gray-800"
+              @click="mobileMenuOpen = false"
+              >Events</router-link
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              @click.prevent="goHomeSection('contact'); mobileMenuOpen = false"
+              class="block px-4 py-2 text-gray-600 hover:text-gray-800"
+              >Contact</a
+            >
+          </li>
+          <li v-if="authStore.isAuthenticated && isDashboardRole" class="px-4 pt-2 pb-1">
+            <button @click="goToDashboard" class="nav-pill-solid-static w-full text-center">Dashboard</button>
+          </li>
+          <li v-if="authStore.isAuthenticated" class="px-4 pt-1 pb-2">
+            <button @click="logout" class="block w-full text-left text-gray-600 hover:text-gray-800">Sign Out</button>
+          </li>
+          <li v-else class="px-4 pt-2 pb-1 flex items-center gap-2">
+            <router-link to="/login" class="nav-pill-ghost-static flex-1 text-center">Log in</router-link>
+            <router-link to="/signup" class="nav-pill-solid-static flex-1 text-center">Sign up</router-link>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="flex-1 flex items-center justify-center p-4">
     <div class="relative max-w-4xl w-full auth-card">
       <button
         type="button"
@@ -12,7 +106,7 @@
 
       <div
         class="bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[88vh]"
-        :class="event ? 'grid grid-cols-1 md:grid-cols-[2fr_1.5rem_3fr]' : ''"
+        :class="event ? 'flex flex-col md:grid md:grid-cols-[2fr_1.5rem_3fr]' : ''"
       >
         <div v-if="loading" class="flex flex-col items-center justify-center py-20 text-gray-500">
           <i class="fas fa-circle-notch fa-spin text-2xl text-indigo-500 mb-3"></i>
@@ -58,7 +152,7 @@
             <span class="ticket-notch ticket-notch-bottom"></span>
           </div>
 
-          <div class="p-6 sm:p-8 overflow-y-auto">
+          <div class="p-6 sm:p-8 overflow-y-auto flex-1 min-h-0">
             <span class="text-xs font-bold tracking-[0.2em] uppercase text-indigo-600">About this event</span>
             <p class="mt-3 text-gray-700 text-sm whitespace-pre-line leading-relaxed">
               {{ event.description }}
@@ -164,6 +258,7 @@
         </template>
       </div>
     </div>
+    </div>
   </div>
 </template>
 
@@ -172,6 +267,7 @@ import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
 import { url, setHeaders } from "./api";
 import { setPendingScroll } from "../scrollIntent";
+import { goToAdminDashboard } from "../utils/adminHandoff";
 
 export default {
   name: "EventDetails",
@@ -188,6 +284,7 @@ export default {
       rsvpErrors: {},
       rsvpLoading: false,
       rsvpSuccess: false,
+      mobileMenuOpen: false,
     };
   },
   setup() {
@@ -195,6 +292,9 @@ export default {
     return { authStore };
   },
   computed: {
+    isDashboardRole() {
+      return this.authStore.user?.role === "admin" || this.authStore.user?.role === "organizer";
+    },
     backdropStyle() {
       const image = this.event ? this.eventImageUrl(this.event.image) : "/images/event-placeholder.svg";
       return {
@@ -215,6 +315,20 @@ export default {
       }
       setPendingScroll("upcoming");
       this.$router.push("/");
+    },
+
+    goHomeSection(id) {
+      setPendingScroll(id);
+      this.$router.push("/");
+    },
+
+    logout() {
+      this.authStore.logout();
+      this.$router.push("/");
+    },
+
+    goToDashboard() {
+      goToAdminDashboard(this.authStore.token, this.authStore.user?.role);
     },
 
     async submitRsvp() {
@@ -292,6 +406,33 @@ export default {
 .modal-backdrop {
   background-size: cover;
   background-position: center;
+}
+
+.nav-pill-ghost-static,
+.nav-pill-solid-static {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.nav-pill-ghost-static {
+  border: 1.5px solid rgba(31, 41, 55, 0.25);
+  color: #1f2937;
+  background: transparent;
+}
+
+.nav-pill-ghost-static:hover {
+  border-color: #1f2937;
+  background: rgba(31, 41, 55, 0.05);
+}
+
+.nav-pill-solid-static {
+  background: #4f46e5;
+  color: #fff;
+  box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.5);
 }
 
 .auth-card {

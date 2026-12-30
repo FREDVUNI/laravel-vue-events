@@ -64,35 +64,16 @@
           >
           <p>{{ formData.role }}</p>
         </div>
-        <div class="mb-4">
-          <label for="role" class="block text-[#5a7184] font-semibold mb-2"
-            >Role</label
-          >
-          <select
-            id="role"
-            class="w-full px-4 py-2 rounded-lg border placeholder-[#959ead] text-dark-hard"
-            :class="{
-              'border-red-500': errors.role,
-              'border-[#c3cad9]': !errors.role,
-            }"
-          >
-            <option value>Change role</option>
-            <option value="admin">Admin</option>
-            <option value="user">User</option>
-          </select>
-          <p v-if="errors.role" class="text-red-500 text-xs mt-1">
-            {{ errors.role }}
-          </p>
-        </div>
 
         <!-- Password Field -->
         <div class="mb-4">
           <label for="password" class="block text-[#5a7184] font-semibold mb-2"
-            >Password</label
+            >New Password</label
           >
           <input
             type="password"
             id="password"
+            ref="passwordInput"
             v-model="formData.password"
             @input="clearError('password')"
             class="w-full px-4 py-2 rounded-lg border placeholder-[#959ead] text-dark-hard"
@@ -100,7 +81,7 @@
               'border-red-500': errors.password,
               'border-[#c3cad9]': !errors.password,
             }"
-            placeholder="Enter password"
+            placeholder="Leave blank to keep current password"
           />
           <p v-if="errors.password" class="text-red-500 text-xs mt-1">
             {{ errors.password }}
@@ -109,7 +90,7 @@
 
         <button
           type="submit"
-          :disabled="!isValid || isLoading"
+          :disabled="!isValid() || isLoading"
           class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-lg py-2 px-4 rounded-lg disabled:opacity-70 disabled:cursor-not-allowed"
         >
           Update Profile
@@ -120,15 +101,15 @@
 </template>
 
 <script>
-import { reactive, computed, onMounted } from "vue";
+import { reactive, computed, ref, onMounted, nextTick } from "vue";
 import axios from "axios";
-import { useRouter } from "vue-router";
 import { toast } from "vue3-toastify";
+import { useRoute } from "vue-router";
 import { url, setHeaders } from "../api";
 
 export default {
   setup() {
-    const router = useRouter();
+    const route = useRoute();
     const formData = reactive({
       id: "",
       name: "",
@@ -138,7 +119,8 @@ export default {
     });
 
     const errors = reactive({});
-    const isLoading = false;
+    const isLoading = ref(false);
+    const passwordInput = ref(null);
 
     const initials = computed(() => {
       if (!formData.name) return "?";
@@ -157,12 +139,7 @@ export default {
     };
 
     const isValid = () => {
-      return (
-        formData.name.trim() !== "" &&
-        formData.email.trim() !== "" &&
-        formData.password.trim() !== "" &&
-        formData.role.trim() !== ""
-      );
+      return formData.name.trim() !== "" && formData.email.trim() !== "";
     };
 
     const submitHandler = async (event) => {
@@ -175,50 +152,39 @@ export default {
         if (formData.email.trim() === "") {
           errors.email = "Email is required";
         }
-        if (formData.role.trim() === "") {
-          errors.role = "Role is required";
-        }
-        if (formData.password.trim() === "") {
-          errors.password = "Password is required";
-        }
         return;
       }
+
+      isLoading.value = true;
       try {
-        const id = formData.id;
-        const response = await axios.patch(
-          `${url}/users/update/${id}`,
-          {
-            name: formData.name,
-            email: formData.email,
-            password: formData.password,
-            role: formData.role,
-          },
-          setHeaders()
-        );
-        await router.push("/users");
-        toast.success("profile has been updated.", {
+        const payload = {
+          name: formData.name,
+          email: formData.email,
+        };
+        if (formData.password.trim() !== "") {
+          payload.password = formData.password;
+        }
+
+        await axios.patch(`${url}/auth/profile`, payload, setHeaders());
+        formData.password = "";
+        toast.success("Your profile has been updated.", {
           position: "top-right",
           timeout: 3000,
         });
       } catch (error) {
-        if (
-          error.response &&
-          error.response.data &&
-          error.response.data.errors
-        ) {
-          errors.name = error.response.data.errors.name
-            ? error.response.data.errors.name[0]
-            : "";
-          errors.email = error.response.data.errors.email
-            ? error.response.data.errors.email[0]
-            : "";
-          errors.role = error.response.data.errors.role
-            ? error.response.data.errors.role[0]
-            : "";
-          errors.password = error.response.data.errors.password
-            ? error.response.data.errors.password[0]
-            : "";
+        if (error.response?.data?.errors) {
+          const apiErrors = error.response.data.errors;
+          errors.name = apiErrors.name ? apiErrors.name[0] : "";
+          errors.email = apiErrors.email ? apiErrors.email[0] : "";
+          errors.password = apiErrors.password ? apiErrors.password[0] : "";
+        } else {
+          toast.error("Could not update your profile. Please try again.", {
+            position: "top-right",
+            timeout: 3000,
+          });
         }
+      } finally {
+        isLoading.value = false;
       }
     };
 
@@ -235,8 +201,13 @@ export default {
       }
     };
 
-    onMounted(() => {
-      fetchUserData();
+    onMounted(async () => {
+      await fetchUserData();
+      if (route.query.focus === "password") {
+        await nextTick();
+        passwordInput.value?.focus();
+        passwordInput.value?.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
     });
 
     return {
@@ -244,6 +215,7 @@ export default {
       errors,
       isLoading,
       initials,
+      passwordInput,
       clearError,
       isValid,
       submitHandler,
