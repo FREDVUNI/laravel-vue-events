@@ -144,19 +144,6 @@
         :style="{ transform: `translate3d(0, ${heroOffset}px, 0) scale(1.15)` }"
       ></div>
       <div class="hero-gradient-overlay absolute inset-0"></div>
-      <div class="hero-orb hero-orb-1"></div>
-      <div class="hero-orb hero-orb-2"></div>
-      <div class="hero-orb hero-orb-3"></div>
-
-      <div class="firework firework-amber" style="top: 14%; left: 10%">
-        <span v-for="n in 8" :key="'fw1-' + n" class="spark"></span>
-      </div>
-      <div class="firework firework-pink" style="top: 22%; right: 9%">
-        <span v-for="n in 8" :key="'fw2-' + n" class="spark"></span>
-      </div>
-      <div class="firework firework-cyan" style="bottom: 14%; left: 16%">
-        <span v-for="n in 8" :key="'fw3-' + n" class="spark"></span>
-      </div>
 
       <div class="relative z-10 max-w-3xl mx-auto">
         <span
@@ -200,7 +187,6 @@
             class="hero-event-card-img"
             @error="onImageError"
           />
-          <span class="hero-event-pulse"></span>
         </span>
         <span v-if="upcomingEvents[index]" class="hero-event-card-text">
           <span class="hero-event-card-label">{{ formatDate(upcomingEvents[index].start_date) }}</span>
@@ -212,20 +198,24 @@
       <a href="#categories" @click="scrollToSection('categories', $event)" class="hero-scroll-cue" aria-label="Scroll down">
         <i class="fas fa-chevron-down"></i>
       </a>
-
-      <div class="wave-divider">
-        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
-          <path
-            fill="#ffffff"
-            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
-          ></path>
-        </svg>
-      </div>
     </section>
 
     <section class="bg-white border-b border-gray-100 py-10" id="stats">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
+          v-if="isLoadingStats"
+          class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100"
+        >
+          <div v-for="n in 3" :key="n" class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0 first:pt-0">
+            <div class="stat-icon skeleton-block"></div>
+            <div>
+              <div class="skeleton-block skeleton-line" style="width: 3.5rem; height: 1.3rem"></div>
+              <div class="skeleton-block skeleton-line" style="width: 6rem; height: 0.7rem; margin-top: 0.4rem"></div>
+            </div>
+          </div>
+        </div>
+        <div
+          v-else
           class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100"
           data-animate="fade-up"
         >
@@ -239,7 +229,7 @@
             </div>
           </div>
           <div class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0">
-            <div class="stat-icon bg-amber-50 text-amber-600">
+            <div class="stat-icon bg-indigo-50 text-indigo-600">
               <i class="fas fa-users"></i>
             </div>
             <div>
@@ -248,7 +238,7 @@
             </div>
           </div>
           <div class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0">
-            <div class="stat-icon bg-pink-50 text-pink-600">
+            <div class="stat-icon bg-amber-50 text-amber-600">
               <i class="fas fa-bolt"></i>
             </div>
             <div>
@@ -260,9 +250,8 @@
       </div>
     </section>
 
-    <section class="relative bg-indigo-50/60 py-20 overflow-hidden" id="categories">
-      <div class="categories-bg"></div>
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="bg-indigo-50/60 py-20" id="categories">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10" data-animate="fade-up">
           <div>
             <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">What's on</span>
@@ -284,7 +273,7 @@
             :style="{ transitionDelay: (index % 4) * 0.08 + 's' }"
           >
             <div
-              :class="['h-8 w-8 rounded-full flex items-center justify-center text-sm flex-shrink-0', type.bg, type.text]"
+              class="h-8 w-8 rounded-full flex items-center justify-center text-sm flex-shrink-0 bg-indigo-600 text-white"
             >
               <i :class="['fas', type.icon]"></i>
             </div>
@@ -292,20 +281,10 @@
           </div>
         </div>
       </div>
-
-      <div class="wave-divider wave-divider-flip">
-        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
-          <path
-            fill="#f9fafb"
-            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
-          ></path>
-        </svg>
-      </div>
     </section>
 
-    <section class="relative bg-gray-50 py-24 overflow-hidden" id="about">
-      <div class="categories-bg"></div>
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="bg-gray-50 py-24" id="about">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-start">
           <div class="lg:col-span-2" data-animate="fade-right">
             <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">How it works</span>
@@ -371,18 +350,9 @@
           </div>
         </div>
       </div>
-
-      <div class="wave-divider">
-        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
-          <path
-            fill="#ffffff"
-            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
-          ></path>
-        </svg>
-      </div>
     </section>
 
-    <section class="relative bg-white py-24" id="upcoming">
+    <section class="bg-white py-24" id="upcoming">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-16" data-animate="fade-up">
           <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">Don't miss out</span>
@@ -394,7 +364,21 @@
           </p>
         </div>
 
-        <div v-if="upcomingEvents.length === 0" class="text-center text-gray-500 py-12">
+        <div
+          v-if="isLoadingEvents"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <div v-for="n in 3" :key="n" class="rounded-xl overflow-hidden bg-white shadow">
+            <div class="skeleton-block" style="height: 14rem"></div>
+            <div class="p-5">
+              <div class="skeleton-block skeleton-line" style="width: 4rem; height: 0.8rem"></div>
+              <div class="skeleton-block skeleton-line" style="width: 80%; height: 1.1rem; margin-top: 0.75rem"></div>
+              <div class="skeleton-block skeleton-line" style="width: 50%; height: 0.8rem; margin-top: 0.6rem"></div>
+            </div>
+          </div>
+        </div>
+
+        <div v-else-if="upcomingEvents.length === 0" class="text-center text-gray-500 py-12">
           No upcoming events right now. Check back soon.
         </div>
 
@@ -425,13 +409,13 @@
               >
                 {{ formatPrice(event.price) }}
               </span>
-              <div
+              <span
                 v-if="eventRibbon(event, index)"
-                class="ribbon"
+                class="event-tag absolute top-3 right-3"
                 :class="eventRibbon(event, index).class"
               >
                 {{ eventRibbon(event, index).label }}
-              </div>
+              </span>
             </div>
             <div class="p-5">
               <span
@@ -464,24 +448,11 @@
           </router-link>
         </div>
       </div>
-
-      <div class="wave-divider wave-divider-flip">
-        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
-          <path
-            fill="#f9fafb"
-            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
-          ></path>
-        </svg>
-      </div>
     </section>
 
-    <section class="relative bg-gray-50 py-24 overflow-hidden" id="contact">
-      <div class="categories-bg"></div>
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section class="bg-gray-50 py-24" id="contact">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="contact-card relative overflow-hidden rounded-3xl px-6 py-14 sm:px-12 lg:px-16 sm:py-16">
-          <div class="contact-orb contact-orb-1"></div>
-          <div class="contact-orb contact-orb-2"></div>
-
           <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div data-animate="fade-right">
               <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight">
@@ -515,25 +486,16 @@
               </div>
             </div>
 
-            <div class="hidden lg:flex justify-center relative" data-animate="fade-left">
-              <div class="contact-photo-blob"></div>
-              <img
-                src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=500&q=80"
-                alt=""
-                class="contact-photo relative"
-              />
+            <div class="hidden lg:flex justify-center" data-animate="fade-left">
+              <div class="contact-panel">
+                <div class="contact-panel-dots"></div>
+                <i class="fas fa-paper-plane contact-panel-icon"></i>
+                <p class="contact-panel-title">We reply within a day</p>
+                <p class="contact-panel-sub">Organizer support, event listings &amp; partnerships</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="wave-divider">
-        <svg viewBox="0 0 1440 74" preserveAspectRatio="none">
-          <path
-            fill="#111827"
-            d="M0,32 C 320,96 1120,-32 1440,32 L1440,74 L0,74 Z"
-          ></path>
-        </svg>
       </div>
     </section>
 
@@ -555,6 +517,8 @@ export default {
       mobileMenuOpen: false,
       isScrolled: false,
       upcomingEvents: [],
+      isLoadingEvents: true,
+      isLoadingStats: true,
       heroOffset: 0,
       heroEventSpots: [
         { class: "hero-event-spot-1" },
@@ -569,14 +533,14 @@ export default {
       statsEventsDisplay: 0,
       statsAttendeesDisplay: 0,
       eventTypes: [
-        { icon: "fa-music", label: "Music & Concerts", bg: "bg-pink-50", text: "text-pink-600" },
-        { icon: "fa-laptop-code", label: "Tech & Business", bg: "bg-indigo-50", text: "text-indigo-600" },
-        { icon: "fa-utensils", label: "Food & Drink", bg: "bg-amber-50", text: "text-amber-600" },
-        { icon: "fa-dumbbell", label: "Sports & Fitness", bg: "bg-emerald-50", text: "text-emerald-600" },
-        { icon: "fa-palette", label: "Arts & Culture", bg: "bg-purple-50", text: "text-purple-600" },
-        { icon: "fa-users", label: "Community", bg: "bg-sky-50", text: "text-sky-600" },
-        { icon: "fa-theater-masks", label: "Comedy & Entertainment", bg: "bg-rose-50", text: "text-rose-600" },
-        { icon: "fa-graduation-cap", label: "Education & Workshops", bg: "bg-teal-50", text: "text-teal-600" },
+        { icon: "fa-music", label: "Music & Concerts" },
+        { icon: "fa-laptop-code", label: "Tech & Business" },
+        { icon: "fa-utensils", label: "Food & Drink" },
+        { icon: "fa-dumbbell", label: "Sports & Fitness" },
+        { icon: "fa-palette", label: "Arts & Culture" },
+        { icon: "fa-users", label: "Community" },
+        { icon: "fa-theater-masks", label: "Comedy & Entertainment" },
+        { icon: "fa-graduation-cap", label: "Education & Workshops" },
       ],
     };
   },
@@ -649,6 +613,8 @@ export default {
         this.$nextTick(() => this.observeAnimatedElements());
       } catch (error) {
         console.error(error);
+      } finally {
+        this.isLoadingEvents = false;
       }
     },
 
@@ -659,9 +625,11 @@ export default {
         this.statsEventsTarget = data.events_count;
         this.statsAttendeesTarget = data.attendees_count;
         this.statsLoaded = true;
+        this.isLoadingStats = false;
         this.maybeAnimateStats();
       } catch (error) {
         console.error(error);
+        this.isLoadingStats = false;
       }
     },
 
@@ -831,171 +799,17 @@ export default {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  filter: saturate(0.4) brightness(0.75);
   will-change: transform;
 }
 
 .hero-gradient-overlay {
   background: linear-gradient(
-    135deg,
-    rgba(49, 46, 129, 0.8) 0%,
-    rgba(15, 23, 42, 0.72) 40%,
-    rgba(236, 72, 153, 0.28) 70%,
-    rgba(245, 158, 11, 0.3) 100%
+    180deg,
+    rgba(15, 23, 42, 0.6) 0%,
+    rgba(30, 27, 75, 0.72) 55%,
+    rgba(15, 23, 42, 0.92) 100%
   );
-  background-size: 250% 250%;
-  animation: heroGradientShift 14s ease-in-out infinite alternate;
-}
-
-@keyframes heroGradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
-}
-
-.hero-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.hero-orb-1 {
-  width: 420px;
-  height: 420px;
-  top: -80px;
-  left: -100px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.7), transparent 70%);
-  animation: orbFloat1 9s ease-in-out infinite;
-}
-
-.hero-orb-2 {
-  width: 360px;
-  height: 360px;
-  bottom: -60px;
-  right: -80px;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.6), transparent 70%);
-  animation: orbFloat2 11s ease-in-out infinite;
-}
-
-.hero-orb-3 {
-  width: 300px;
-  height: 300px;
-  top: 30%;
-  right: 15%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.65), transparent 70%);
-  animation: orbFloat3 13s ease-in-out infinite;
-}
-
-@keyframes orbFloat1 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(40px, 30px) scale(1.15);
-  }
-}
-
-@keyframes orbFloat2 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-30px, -40px) scale(1.1);
-  }
-}
-
-@keyframes orbFloat3 {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-25px, 25px) scale(1.2);
-  }
-}
-
-.firework {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  pointer-events: none;
-}
-
-.firework .spark {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 5px;
-  height: 5px;
-}
-
-.firework .spark::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 9999px;
-  background: #fff;
-  box-shadow: 0 0 6px 2px currentColor, 0 0 16px 5px currentColor;
-  animation: sparkBurst 3.6s ease-out infinite;
-}
-
-.firework::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #fff, currentColor 55%, transparent 75%);
-  animation: fireworkFlash 3.6s ease-out infinite;
-}
-
-.firework-amber {
-  color: #fbbf24;
-}
-.firework-pink {
-  color: #f472b6;
-}
-.firework-cyan {
-  color: #67e8f9;
-}
-
-.firework-pink .spark::before,
-.firework-pink::after {
-  animation-delay: 1.1s;
-}
-.firework-cyan .spark::before,
-.firework-cyan::after {
-  animation-delay: 2.2s;
-}
-
-@keyframes fireworkFlash {
-  0%,
-  55% {
-    transform: scale(0);
-    opacity: 0;
-  }
-  63% {
-    transform: scale(1.4);
-    opacity: 1;
-  }
-  80% {
-    transform: scale(2.6);
-    opacity: 0.35;
-  }
-  100% {
-    transform: scale(3);
-    opacity: 0;
-  }
 }
 
 .hero-event-card {
@@ -1042,37 +856,6 @@ export default {
   display: block;
 }
 
-.hero-event-pulse {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #f59e0b;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95);
-}
-
-.hero-event-pulse::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #f59e0b;
-  animation: heroPulseRing 1.8s ease-out infinite;
-}
-
-@keyframes heroPulseRing {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
 .hero-event-card-text {
   display: flex;
   flex-direction: column;
@@ -1110,34 +893,24 @@ export default {
 .hero-event-spot-1 {
   top: 18%;
   left: 5%;
-  animation: heroFloat1 7s ease-in-out infinite;
+  animation: heroFloat 8s ease-in-out infinite;
 }
 
 .hero-event-spot-2 {
   top: 56%;
   right: 4%;
-  animation: heroFloat2 8s ease-in-out infinite 0.6s;
+  animation: heroFloat 8s ease-in-out infinite 1.3s;
 }
 
 .hero-event-spot-3 {
   bottom: 15%;
   left: 10%;
-  animation: heroFloat3 7.5s ease-in-out infinite 1.2s;
+  animation: heroFloat 8s ease-in-out infinite 2.6s;
 }
 
-@keyframes heroFloat1 {
-  0%, 100% { transform: rotate(-6deg) translateY(0); }
-  50% { transform: rotate(-6deg) translateY(-10px); }
-}
-
-@keyframes heroFloat2 {
-  0%, 100% { transform: rotate(5deg) translateY(0); }
-  50% { transform: rotate(5deg) translateY(-12px); }
-}
-
-@keyframes heroFloat3 {
-  0%, 100% { transform: rotate(-4deg) translateY(0); }
-  50% { transform: rotate(-4deg) translateY(-9px); }
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 .hero-scroll-cue {
@@ -1174,81 +947,12 @@ export default {
   }
 }
 
-.wave-divider {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: 50px;
-  line-height: 0;
-  z-index: 20;
-}
-
-.wave-divider svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.wave-divider-flip svg {
-  transform: scaleX(-1);
-}
-
-@media (min-width: 640px) {
-  .wave-divider {
-    height: 74px;
-  }
-}
-
-.firework .spark:nth-child(1) {
-  transform: rotate(0deg);
-}
-.firework .spark:nth-child(2) {
-  transform: rotate(45deg);
-}
-.firework .spark:nth-child(3) {
-  transform: rotate(90deg);
-}
-.firework .spark:nth-child(4) {
-  transform: rotate(135deg);
-}
-.firework .spark:nth-child(5) {
-  transform: rotate(180deg);
-}
-.firework .spark:nth-child(6) {
-  transform: rotate(225deg);
-}
-.firework .spark:nth-child(7) {
-  transform: rotate(270deg);
-}
-.firework .spark:nth-child(8) {
-  transform: rotate(315deg);
-}
-
-@keyframes sparkBurst {
-  0%,
-  55% {
-    transform: translateY(0) scale(0.3);
-    opacity: 0;
-  }
-  63% {
-    transform: translateY(-6px) scale(1.1);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-52px) scale(0.3);
-    opacity: 0;
-  }
-}
-
 .hero-title {
   color: #ffffff;
   opacity: 0;
   filter: blur(16px);
   transform: scale(1.15);
-  animation:
-    heroTitleIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards,
-    heroGlowPulse 3.2s ease-in-out 1.6s infinite;
+  animation: heroTitleIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
 }
 
 #hero p {
@@ -1289,18 +993,6 @@ export default {
   }
 }
 
-@keyframes heroGlowPulse {
-  0%,
-  100% {
-    text-shadow: 0 0 24px rgba(129, 140, 248, 0);
-  }
-  50% {
-    text-shadow:
-      0 0 28px rgba(129, 140, 248, 0.55),
-      0 0 60px rgba(245, 158, 11, 0.25);
-  }
-}
-
 @keyframes heroFadeIn {
   to {
     opacity: 1;
@@ -1308,28 +1000,23 @@ export default {
   }
 }
 
-.ribbon {
-  position: absolute;
-  top: 14px;
-  right: -34px;
-  width: 140px;
-  padding: 5px 0;
-  text-align: center;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+.event-tag {
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #fff;
-  transform: rotate(45deg);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .ribbon-indigo {
-  background: linear-gradient(135deg, #6366f1, #4338ca);
+  background: #4338ca;
 }
 
 .ribbon-amber {
-  background: linear-gradient(135deg, #fbbf24, #d97706);
+  background: #d97706;
 }
 
 .category-tag {
@@ -1346,46 +1033,54 @@ export default {
   background: linear-gradient(135deg, #4f46e5, #7c3aed);
 }
 
-.contact-orb {
+.contact-panel {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  padding: 2.5rem 2rem;
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  text-align: center;
+  overflow: hidden;
+}
+
+.contact-panel-dots {
   position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 75%);
+}
+
+.contact-panel-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
   border-radius: 9999px;
-  filter: blur(60px);
-  opacity: 0.5;
-  pointer-events: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
 }
 
-.contact-orb-1 {
-  width: 280px;
-  height: 280px;
-  top: -100px;
-  left: -60px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.6), transparent 70%);
+.contact-panel-title {
+  position: relative;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
 }
 
-.contact-orb-2 {
-  width: 260px;
-  height: 260px;
-  bottom: -90px;
-  right: -60px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.5), transparent 70%);
-}
-
-.contact-photo-blob {
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
-  transform: rotate(-6deg);
-}
-
-.contact-photo {
-  width: 260px;
-  height: 320px;
-  object-fit: cover;
-  border-radius: 38% 62% 68% 32% / 48% 42% 58% 52%;
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.35);
-  transform: rotate(-3deg);
+.contact-panel-sub {
+  position: relative;
+  color: rgba(238, 242, 255, 0.85);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  line-height: 1.4;
 }
 
 .contact-social {
@@ -1425,17 +1120,6 @@ export default {
   border-radius: 9999px;
 }
 
-.categories-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url("https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=60");
-  background-size: cover;
-  background-position: center 30%;
-  filter: grayscale(1);
-  opacity: 0.05;
-  pointer-events: none;
-}
-
 .stat-icon {
   width: 44px;
   height: 44px;
@@ -1471,15 +1155,6 @@ export default {
     transform: none;
   }
 
-  .hero-gradient-overlay,
-  .hero-orb {
-    animation: none;
-  }
-
-  .firework {
-    display: none;
-  }
-
   .hero-scroll-cue {
     animation: none;
   }
@@ -1489,15 +1164,43 @@ export default {
   .hero-event-spot-3 {
     animation: none;
   }
-
-  .hero-event-pulse::after {
-    animation: none;
-  }
 }
 
 @media (min-width: 768px) {
   .nav-link {
     padding: 0.5rem 1.5rem;
+  }
+}
+
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background: #e5e7eb;
+  border-radius: 0.5rem;
+}
+
+.skeleton-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-line {
+  border-radius: 9999px;
+}
+
+@keyframes skeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block::after {
+    animation: none;
   }
 }
 </style>
