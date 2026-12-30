@@ -32,7 +32,13 @@
             :style="{ backgroundImage: `url(&quot;${eventImageUrl(event.image)}&quot;)` }"
           >
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10"></div>
-            <span class="ticket-tag absolute top-4 left-4">Event</span>
+            <span class="ticket-tag absolute top-4 left-4">{{ event.category || "Event" }}</span>
+            <span
+              class="ticket-tag absolute top-4 right-4"
+              :class="event.price ? '' : 'ticket-tag-free'"
+            >
+              {{ formatPrice(event.price) }}
+            </span>
             <div class="absolute bottom-0 left-0 right-0 p-5">
               <span class="inline-block bg-white/90 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">
                 {{ formatDate(event.start_date) }}
@@ -265,6 +271,10 @@ export default {
       });
     },
 
+    formatPrice(price) {
+      return !price ? "Free" : `UGX ${Number(price).toLocaleString()}`;
+    },
+
     eventImageUrl(image) {
       if (!image) return "/images/event-placeholder.svg";
       if (/^https?:\/\//i.test(image)) return image;
@@ -322,6 +332,11 @@ export default {
   padding: 0.3rem 0.65rem;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.ticket-tag-free {
+  background: rgba(16, 185, 129, 0.85);
+  border-color: rgba(16, 185, 129, 0.9);
 }
 
 .ticket-dash {
