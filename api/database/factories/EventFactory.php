@@ -21,6 +21,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1603228254119-e6a4d095dc59?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 9,
             'duration_days' => 1,
+            'price' => 50000,
+            'category' => 'Festival',
         ],
         [
             'title' => 'Kampala Food & Drink Expo',
@@ -29,6 +31,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 16,
             'duration_days' => 2,
+            'price' => 30000,
+            'category' => 'Food & Drink',
         ],
         [
             'title' => 'Kampala Live Nights: Afrobeat Edition',
@@ -37,6 +41,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 30,
             'duration_days' => 1,
+            'price' => 80000,
+            'category' => 'Music',
         ],
         [
             'title' => 'Uganda Tech & Innovation Summit',
@@ -45,6 +51,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 22,
             'duration_days' => 1,
+            'price' => 100000,
+            'category' => 'Tech',
         ],
         [
             'title' => 'Kampala City Charity Marathon',
@@ -53,6 +61,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 14,
             'duration_days' => 1,
+            'price' => 20000,
+            'category' => 'Sports',
         ],
         [
             'title' => 'Founders & Investors Networking Night',
@@ -61,6 +71,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 12,
             'duration_days' => 1,
+            'price' => 0,
+            'category' => 'Networking',
         ],
         [
             'title' => 'Uganda Arts & Culture Fair',
@@ -69,6 +81,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 35,
             'duration_days' => 2,
+            'price' => 10000,
+            'category' => 'Arts & Culture',
         ],
         [
             'title' => 'Digital Skills Bootcamp for Youth',
@@ -77,6 +91,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 20,
             'duration_days' => 1,
+            'price' => 0,
+            'category' => 'Education',
         ],
         [
             'title' => 'Kampala Community Cleanup & Picnic',
@@ -85,6 +101,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 7,
             'duration_days' => 1,
+            'price' => 0,
+            'category' => 'Community',
         ],
         [
             'title' => 'Comedy Night Live: Kampala Edition',
@@ -93,6 +111,8 @@ class EventFactory extends Factory
             'image' => 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=1200&q=80',
             'start_in_days' => 27,
             'duration_days' => 1,
+            'price' => 40000,
+            'category' => 'Comedy',
         ],
     ];
 
@@ -114,6 +134,8 @@ class EventFactory extends Factory
             'image'       => $spec['image'],
             'start_date'  => now()->addDays($spec['start_in_days']),
             'end_date'    => now()->addDays($spec['start_in_days'] + $spec['duration_days']),
+            'price'       => $spec['price'],
+            'category'    => $spec['category'],
         ];
     }
 }
