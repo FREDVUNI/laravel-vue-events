@@ -118,7 +118,7 @@
       <div v-if="!isMine" class="grid grid-cols-1 gap-8 mt-8">
         <div class="bg-gray-50 p-4 rounded-lg shadow">
           <h2 class="text-lg font-semibold mb-4">Top Events by Tickets Sold</h2>
-          <div class="relative h-72 max-w-md mx-auto">
+          <div class="relative h-[28rem] max-w-2xl mx-auto">
             <Pie
               v-if="topEventsChartData"
               :data="topEventsChartData"
@@ -148,6 +148,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import ChartDataLabels from "chartjs-plugin-datalabels";
 
 // Register Chart.js components
 ChartJS.register(
@@ -160,7 +161,13 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
+  ChartDataLabels,
 );
+
+// The datalabels plugin is registered globally above (so the Pie chart can
+// use it), but it would otherwise also draw labels on every Line/Bar chart —
+// opt it out by default and turn it back on only where we want it.
+ChartJS.defaults.plugins.datalabels = { display: false };
 
 export default {
   components: { Line, Bar, Pie },
@@ -203,7 +210,31 @@ export default {
       pieChartOptions: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { position: "right" } },
+        plugins: {
+          legend: {
+            position: "right",
+            labels: { font: { size: 13 }, padding: 16 },
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                const pct = total ? ((ctx.parsed / total) * 100).toFixed(1) : 0;
+                return ` ${ctx.label}: ${ctx.parsed} tickets (${pct}%)`;
+              },
+            },
+          },
+          datalabels: {
+            display: true,
+            color: "#fff",
+            font: { weight: "bold", size: 14 },
+            formatter: (value, ctx) => {
+              const total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+              const pct = total ? (value / total) * 100 : 0;
+              return pct >= 5 ? `${pct.toFixed(1)}%` : "";
+            },
+          },
+        },
       },
     };
   },
@@ -372,12 +403,13 @@ export default {
         }
 
         if (data.top_events && data.top_events.length) {
+          const pieColors = ["#ec4899", "#4f46e5", "#059669", "#f59e0b", "#0ea5e9"];
           this.topEventsChartData = {
             labels: data.top_events.map((e) => e.title),
             datasets: [
               {
                 label: "Tickets Sold",
-                backgroundColor: "#ec4899",
+                backgroundColor: data.top_events.map((_, i) => pieColors[i % pieColors.length]),
                 data: data.top_events.map((e) => e.tickets_sold),
               },
             ],
