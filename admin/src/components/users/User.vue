@@ -74,6 +74,7 @@
 import { ref, onMounted } from "vue";
 import axios from "axios";
 import { url, setHeaders } from "../api";
+import { toast } from "vue3-toastify";
 
 export default {
   setup() {
@@ -102,8 +103,24 @@ export default {
       console.log("Edit user:", user);
     };
 
-    const deleteUser = (userId) => {
-      console.log("Delete user with ID:", userId);
+    const deleteUser = async (userId) => {
+      if (!window.confirm("Delete this user? This cannot be undone.")) {
+        return;
+      }
+      try {
+        await axios.delete(`${url}/users/delete/${userId}`, setHeaders());
+        usersData.value = usersData.value.filter((u) => u.id !== userId);
+        toast.success("User has been deleted.", {
+          position: "top-right",
+          timeout: 3000,
+        });
+      } catch (error) {
+        console.error(error);
+        toast.error("Could not delete the user.", {
+          position: "top-right",
+          timeout: 3000,
+        });
+      }
     };
 
     const checkScreenSize = () => {
