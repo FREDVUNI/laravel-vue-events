@@ -65,15 +65,18 @@
                   </td>
                   <td>
                     <v-icon
+                      v-if="deletingSlug !== item.slug"
                       @click="() => editEvent(item.slug)"
                       class="mx-2 cursor-pointer"
                       >mdi-pencil</v-icon
                     >
                     <v-icon
+                      v-if="deletingSlug !== item.slug"
                       @click="() => deleteEvent(item.slug)"
                       class="mx-2 cursor-pointer"
                       >mdi-delete</v-icon
                     >
+                    <span v-if="deletingSlug === item.slug" class="row-spinner mx-2" aria-label="Deleting..."></span>
                   </td>
                 </tr>
               </template>
