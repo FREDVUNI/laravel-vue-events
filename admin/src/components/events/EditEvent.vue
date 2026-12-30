@@ -100,6 +100,57 @@
           </p>
         </div>
 
+        <div class="mb-4 flex flex-col sm:flex-row gap-4">
+          <div class="flex-1">
+            <label for="price" class="block text-[#5a7184] font-semibold mb-2"
+              >Price (UGX)</label
+            >
+            <input
+              type="number"
+              id="price"
+              min="0"
+              step="1"
+              v-model.number="formData.price"
+              @input="clearError('price')"
+              class="w-full px-4 py-2 rounded-lg border placeholder-[#959ead] text-dark-hard"
+              :class="{
+                'border-red-500': errors.price,
+                'border-[#c3cad9]': !errors.price,
+              }"
+              placeholder="0 for a free event"
+            />
+            <p v-if="errors.price" class="text-red-500 text-xs mt-1">
+              {{ errors.price }}
+            </p>
+          </div>
+
+          <div class="flex-1">
+            <label
+              for="category"
+              class="block text-[#5a7184] font-semibold mb-2"
+              >Category</label
+            >
+            <select
+              id="category"
+              v-model="formData.category"
+              @change="clearError('category')"
+              class="w-full px-4 py-2 rounded-lg border placeholder-[#959ead] text-dark-hard"
+              :class="{
+                'border-red-500': errors.category,
+                'border-[#c3cad9]': !errors.category,
+              }"
+            >
+              <option value="" disabled>Select a category</option>
+              <option v-for="c in categoryOptions" :key="c" :value="c">
+                {{ c }}
+              </option>
+            </select>
+            <p v-if="errors.category" class="text-red-500 text-xs mt-1">
+              {{ errors.category }}
+            </p>
+          </div>
+        </div>
+
         <!-- Start Date Field with VueDatePicker -->
         <div class="mb-4">
           <label
@@ -159,16 +210,31 @@ export default {
   setup() {
     const router = useRouter();
     const route = useRoute();
-    const slug = route.params;
+    const slug = route.params.slug;
 
     const formData = reactive({
       title: "",
       location: "",
       description: "",
       image: "",
+      price: 0,
+      category: "",
       start_date: formatDate(new Date()),
       end_date: formatDate(new Date()),
     });
+
+    const categoryOptions = [
+      "Festival",
+      "Food & Drink",
+      "Music",
+      "Tech",
+      "Sports",
+      "Networking",
+      "Arts & Culture",
+      "Education",
+      "Community",
+      "Comedy",
+    ];
 
     const errors = reactive({});
     const isLoading = false;
@@ -176,17 +242,18 @@ export default {
     const fetchEventDetails = async () => {
       try {
         const response = await axios.get(
-          `${slug}/events/edit/${slug}`,
+          `${url}/events/edit/${slug}`,
           setHeaders()
         );
         const event = response.data.event;
-        console.log("event", response);
         formData.title = event.title;
         formData.location = event.location;
         formData.description = event.description;
         formData.start_date = formatDate(new Date(event.start_date));
         formData.end_date = formatDate(new Date(event.end_date));
         formData.image = event.image;
+        formData.price = event.price || 0;
+        formData.category = event.category || "";
       } catch (error) {
         console.error("Error fetching event details:", error);
       }
@@ -255,9 +322,12 @@ export default {
         data.append("start_date", formData.start_date);
         data.append("end_date", formData.end_date);
         data.append("slug", formData.title);
+        data.append("price", formData.price || 0);
+        data.append("category", formData.category);
+        data.append("_method", "PATCH");
 
-        const response = await axios.put(
-          `${url}/events/${slug}`,
+        const response = await axios.post(
+          `${url}/events/update/${slug}`,
           data,
           setHeaders()
         );
@@ -289,6 +359,12 @@ export default {
             : "";
           errors.end_date = error.response.data.errors.end_date
             ? error.response.data.errors.end_date[0]
+            : "";
+          errors.price = error.response.data.errors.price
+            ? error.response.data.errors.price[0]
+            : "";
+          errors.category = error.response.data.errors.category
+            ? error.response.data.errors.category[0]
             : "";
         }
       }
@@ -324,6 +400,7 @@ export default {
       formData,
       errors,
       isLoading,
+      categoryOptions,
       clearError,
       isValid,
       submitHandler,
