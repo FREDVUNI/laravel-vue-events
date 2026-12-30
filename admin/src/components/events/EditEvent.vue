@@ -256,6 +256,11 @@ export default {
         formData.category = event.category || "";
       } catch (error) {
         console.error("Error fetching event details:", error);
+        toast.error(
+          error.response?.data?.message || "Unable to load this event.",
+          { autoClose: 3000 }
+        );
+        router.push("/event-management");
       }
     };
 
