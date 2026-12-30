@@ -10,6 +10,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PublicStatsController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\SettingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -84,6 +85,8 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('categories')->group(f
     Route::delete('{id}',     [CategoryController::class, 'delete']);
 });
 
+Route::middleware(['auth:sanctum', 'role:admin'])->patch('/settings/commission-rate', [SettingController::class, 'updateCommissionRate']);
+
 /*
 |--------------------------------------------------------------------------
 | ADMIN + ORGANIZER (event management)
@@ -108,6 +111,7 @@ Route::middleware(['auth:sanctum', 'role:admin,organizer'])->group(function () {
 
     // Payments overview (financial data — staff only)
     Route::get('/payments', [PaymentController::class, 'index']);
+    Route::get('/settings/commission-rate', [SettingController::class, 'commissionRate']);
 
     // Attendee management (view/edit/delete — creation happens via RSVP above)
     Route::get('/attendees',                [AttendeeController::class, 'attendees']);

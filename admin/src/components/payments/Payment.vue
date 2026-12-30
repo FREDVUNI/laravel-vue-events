@@ -7,7 +7,66 @@
             <h1 class="text-2xl font-semibold mb-4">
               {{ isOrganizer ? "My Payments" : "Payments" }}
             </h1>
+            <div v-if="isAdmin" class="flex items-center gap-2">
+              <span class="text-sm text-[#5a7184]">Platform commission:</span>
+              <template v-if="!editingRate">
+                <span class="font-semibold">{{ commissionRate }}%</span>
+                <button
+                  type="button"
+                  class="text-indigo-600 text-sm font-semibold hover:underline"
+                  @click="startEditingRate"
+                >
+                  Edit
+                </button>
+              </template>
+              <template v-else>
+                <input
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.5"
+                  v-model.number="rateInput"
+                  class="w-20 px-2 py-1 rounded border border-[#c3cad9] text-sm"
+                />
+                <span class="text-sm">%</span>
+                <button
+                  type="button"
+                  class="text-indigo-600 text-sm font-semibold hover:underline"
+                  :disabled="savingRate"
+                  @click="saveCommissionRate"
+                >
+                  {{ savingRate ? "saving..." : "Save" }}
+                </button>
+                <button
+                  type="button"
+                  class="text-gray-500 text-sm hover:underline"
+                  @click="editingRate = false"
+                >
+                  Cancel
+                </button>
+              </template>
+            </div>
           </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white rounded-lg border border-[#e5e9f0] p-4">
+              <p class="text-xs text-[#5a7184] uppercase tracking-wide">Total Collected</p>
+              <p class="text-xl font-semibold">{{ formatCurrency(totals.amount) }}</p>
+            </div>
+            <div class="bg-white rounded-lg border border-[#e5e9f0] p-4">
+              <p class="text-xs text-[#5a7184] uppercase tracking-wide">
+                {{ isOrganizer ? "Platform Fee Deducted" : "Platform Revenue" }}
+              </p>
+              <p class="text-xl font-semibold">{{ formatCurrency(totals.commission) }}</p>
+            </div>
+            <div class="bg-white rounded-lg border border-[#e5e9f0] p-4">
+              <p class="text-xs text-[#5a7184] uppercase tracking-wide">
+                {{ isOrganizer ? "You Earn" : "Organizer Payouts" }}
+              </p>
+              <p class="text-xl font-semibold">{{ formatCurrency(totals.organizer) }}</p>
+            </div>
+          </div>
+
           <v-card flat>
             <v-card-title class="d-flex align-center">
               <div>
@@ -40,6 +99,8 @@
                   <th>Attendee</th>
                   <th v-if="!isSmallScreen">Ticket Type</th>
                   <th>Amount</th>
+                  <th v-if="!isSmallScreen">{{ isOrganizer ? "Platform Fee" : "Commission" }}</th>
+                  <th v-if="!isSmallScreen">{{ isOrganizer ? "You Earn" : "Organizer Gets" }}</th>
                   <th>Status</th>
                   <th v-if="!isSmallScreen">Method</th>
                   <th v-if="!isSmallScreen">Date</th>
@@ -56,6 +117,8 @@
                   </td>
                   <td v-if="!isSmallScreen">{{ item.ticket_type }}</td>
                   <td>{{ formatCurrency(item.amount) }}</td>
+                  <td v-if="!isSmallScreen">{{ formatCurrency(item.commission_amount) }}</td>
+                  <td v-if="!isSmallScreen">{{ formatCurrency(item.organizer_amount) }}</td>
                   <td>
                     <span class="status-badge" :class="statusClass(item.payment_status)">
                       {{ item.payment_status }}
@@ -96,7 +159,7 @@
 </template>
 
 <script>
-import { ref, onMounted, onBeforeUnmount, nextTick } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, nextTick } from "vue";
 import axios from "axios";
 import { toast } from "vue3-toastify";
 import { url, setHeaders } from "../api";
@@ -107,7 +170,12 @@ export default {
   setup() {
     const authStore = useAuthStore();
     const isOrganizer = authStore.role === "organizer";
+    const isAdmin = authStore.role === "admin";
     const paymentsData = ref([]);
+    const commissionRate = ref(0);
+    const rateInput = ref(0);
+    const editingRate = ref(false);
+    const savingRate = ref(false);
     const search = ref("");
     const isSmallScreen = ref(false);
     const loading = ref(true);
@@ -129,6 +197,8 @@ export default {
           attendee_email: p.ticket?.user?.email || "",
           ticket_type: p.ticket?.ticket_type || "—",
           amount: p.amount,
+          commission_amount: p.commission_amount || 0,
+          organizer_amount: p.organizer_amount ?? p.amount,
           payment_status: p.payment_status,
           payment_method: p.payment_method,
           created_at: p.created_at,
@@ -139,6 +209,60 @@ export default {
         loading.value = false;
       }
     };
+
+    const fetchCommissionRate = async () => {
+      try {
+        const response = await axios.get(`${url}/settings/commission-rate`, setHeaders());
+        commissionRate.value = response.data.commission_rate;
+        rateInput.value = response.data.commission_rate;
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    const startEditingRate = () => {
+      rateInput.value = commissionRate.value;
+      editingRate.value = true;
+    };
+
+    const saveCommissionRate = async () => {
+      savingRate.value = true;
+      try {
+        const response = await axios.patch(
+          `${url}/settings/commission-rate`,
+          { commission_rate: rateInput.value },
+          setHeaders(),
+        );
+        commissionRate.value = response.data.commission_rate;
+        editingRate.value = false;
+        toast.success("Commission rate updated. This applies to new payments only.", {
+          position: "top-right",
+          timeout: 4000,
+        });
+      } catch (error) {
+        console.error(error);
+        toast.error("Could not update the commission rate.", {
+          position: "top-right",
+          timeout: 3000,
+        });
+      } finally {
+        savingRate.value = false;
+      }
+    };
+
+    const totals = computed(() =>
+      paymentsData.value.reduce(
+        (acc, p) => {
+          if (p.payment_status === "paid") {
+            acc.amount += p.amount;
+            acc.commission += p.commission_amount;
+            acc.organizer += p.organizer_amount;
+          }
+          return acc;
+        },
+        { amount: 0, commission: 0, organizer: 0 },
+      ),
+    );
 
     const canCancel = (item) => {
       return (
@@ -221,7 +345,7 @@ export default {
     onMounted(async () => {
       checkScreenSize();
       window.addEventListener("resize", checkScreenSize);
-      await fetchPaymentsData();
+      await Promise.all([fetchPaymentsData(), fetchCommissionRate()]);
       await nextTick();
       attachScrollWatcher();
     });
@@ -250,6 +374,14 @@ export default {
       canCancel,
       cancelPayment,
       isOrganizer,
+      isAdmin,
+      commissionRate,
+      rateInput,
+      editingRate,
+      savingRate,
+      startEditingRate,
+      saveCommissionRate,
+      totals,
     };
   },
 };
