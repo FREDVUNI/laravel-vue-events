@@ -330,7 +330,6 @@ export default {
         }
         data.append("start_date", formatDate(new Date(formData.start_date)));
         data.append("end_date", formatDate(new Date(formData.end_date)));
-        data.append("slug", formData.title);
         data.append("price", formData.price || 0);
         data.append("category", formData.category);
         data.append("_method", "PATCH");
