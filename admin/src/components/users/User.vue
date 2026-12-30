@@ -75,9 +75,11 @@ import { ref, onMounted } from "vue";
 import axios from "axios";
 import { url, setHeaders } from "../api";
 import { toast } from "vue3-toastify";
+import { useRouter } from "vue-router";
 
 export default {
   setup() {
+    const router = useRouter();
     const usersData = ref([]);
     const search = ref("");
     const isSmallScreen = ref(false);
@@ -100,7 +102,7 @@ export default {
     };
 
     const editUser = (user) => {
-      console.log("Edit user:", user);
+      router.push(`/users/edit/${user.id}`);
     };
 
     const deleteUser = async (userId) => {
