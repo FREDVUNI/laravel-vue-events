@@ -137,13 +137,9 @@
 
     <section
       id="hero"
-      class="relative min-h-screen flex items-center justify-center text-center px-4 overflow-hidden"
+      class="relative min-h-screen flex items-center px-4 overflow-hidden"
     >
-      <div
-        class="hero-bg absolute inset-0"
-        :style="{ transform: `translate3d(0, ${heroOffset}px, 0) scale(1.15)` }"
-      ></div>
-      <div class="hero-gradient-overlay absolute inset-0"></div>
+      <div class="hero-gradient-bg absolute inset-0"></div>
       <div class="hero-orb hero-orb-1"></div>
       <div class="hero-orb hero-orb-2"></div>
       <div class="hero-orb hero-orb-3"></div>
@@ -158,56 +154,59 @@
         <span v-for="n in 8" :key="'fw3-' + n" class="spark"></span>
       </div>
 
-      <div class="relative z-10 max-w-3xl mx-auto">
-        <span
-          class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-amber-300 mb-5"
-          >Kampala, Uganda</span
-        >
-        <h1 class="hero-title text-5xl sm:text-7xl font-extrabold text-white leading-tight">
-          Welcome to Ratiba
-        </h1>
-        <p class="mt-6 text-lg sm:text-xl text-gray-200 max-w-xl mx-auto">
-          Discover, RSVP and show up &mdash; we bring the events to you.
-        </p>
-        <div class="hero-cta mt-10 flex flex-wrap items-center justify-center gap-4">
+      <div class="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center py-28 lg:py-0">
+        <div class="text-center lg:text-left">
+          <span
+            class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-amber-300 mb-5"
+            >Kampala, Uganda</span
+          >
+          <h1 class="hero-title text-5xl sm:text-6xl font-extrabold text-white leading-tight">
+            Kampala's events,<br class="hidden sm:block" /> all in one place.
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-gray-200 max-w-xl mx-auto lg:mx-0">
+            Browse what's on, RSVP in seconds, and show up &mdash; no ticket app, no hassle.
+          </p>
+          <div class="hero-cta mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <router-link
+              to="/events"
+              class="hero-btn-primary inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition"
+              >Explore Events</router-link
+            >
+            <a
+              href="#about"
+              @click="scrollToSection('about', $event)"
+              class="hero-btn-ghost inline-block border-2 border-white/50 hover:border-white text-white font-bold py-3 px-6 rounded-lg transition"
+              >Learn More</a
+            >
+          </div>
+        </div>
+
+        <div class="hero-showcase relative hidden lg:block">
           <router-link
-            to="/events"
-            class="hero-btn-primary inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition"
-            >Explore Events</router-link
+            v-for="(spot, index) in heroEventSpots"
+            :key="spot.class"
+            v-show="upcomingEvents[index]"
+            :to="upcomingEvents[index] ? { name: 'event-details', params: { slug: upcomingEvents[index].slug } } : '#'"
+            class="hero-showcase-card"
+            :class="spot.class"
           >
-          <a
-            href="#about"
-            @click="scrollToSection('about', $event)"
-            class="hero-btn-ghost inline-block border-2 border-white/50 hover:border-white text-white font-bold py-3 px-6 rounded-lg transition"
-            >Learn More</a
-          >
+            <span class="hero-showcase-card-img-wrap">
+              <img
+                v-if="upcomingEvents[index]"
+                :src="eventImageUrl(upcomingEvents[index].image)"
+                :alt="upcomingEvents[index].title"
+                class="hero-showcase-card-img"
+                @error="onImageError"
+              />
+              <span v-if="index === 0" class="hero-event-pulse"></span>
+            </span>
+            <span v-if="upcomingEvents[index]" class="hero-showcase-card-body">
+              <span class="hero-event-card-label">{{ formatDate(upcomingEvents[index].start_date) }}</span>
+              <span class="hero-showcase-card-title">{{ upcomingEvents[index].title }}</span>
+            </span>
+          </router-link>
         </div>
       </div>
-
-      <router-link
-        v-for="(spot, index) in heroEventSpots"
-        :key="spot.class"
-        v-show="upcomingEvents[index]"
-        :to="upcomingEvents[index] ? { name: 'event-details', params: { slug: upcomingEvents[index].slug } } : '#'"
-        class="hero-event-card hidden lg:flex"
-        :class="spot.class"
-      >
-        <span class="hero-event-thumb-wrap">
-          <img
-            v-if="upcomingEvents[index]"
-            :src="eventImageUrl(upcomingEvents[index].image)"
-            :alt="upcomingEvents[index].title"
-            class="hero-event-card-img"
-            @error="onImageError"
-          />
-          <span class="hero-event-pulse"></span>
-        </span>
-        <span v-if="upcomingEvents[index]" class="hero-event-card-text">
-          <span class="hero-event-card-label">{{ formatDate(upcomingEvents[index].start_date) }}</span>
-          <span class="hero-event-card-title">{{ upcomingEvents[index].title }}</span>
-        </span>
-        <i class="fas fa-arrow-right hero-event-arrow"></i>
-      </router-link>
 
       <a href="#categories" @click="scrollToSection('categories', $event)" class="hero-scroll-cue" aria-label="Scroll down">
         <i class="fas fa-chevron-down"></i>
@@ -584,7 +583,6 @@ export default {
       isLoadingStats: true,
       isScrolled: false,
       upcomingEvents: [],
-      heroOffset: 0,
       heroEventSpots: [
         { class: "hero-event-spot-1" },
         { class: "hero-event-spot-2" },
@@ -664,7 +662,6 @@ export default {
     },
     handleScroll() {
       this.isScrolled = window.scrollY > 0;
-      this.heroOffset = window.scrollY * 0.3;
     },
     toggleMobileMenu() {
       this.mobileMenuOpen = !this.mobileMenuOpen;
@@ -869,21 +866,13 @@ export default {
   box-shadow: 0 6px 16px -2px rgba(79, 70, 229, 0.6);
   transform: translateY(-1px);
 }
-.hero-bg {
-  background-image: url("https://images.unsplash.com/photo-1603228254119-e6a4d095dc59?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  will-change: transform;
-}
-
-.hero-gradient-overlay {
+.hero-gradient-bg {
   background: linear-gradient(
     135deg,
-    rgba(49, 46, 129, 0.8) 0%,
-    rgba(15, 23, 42, 0.72) 40%,
-    rgba(236, 72, 153, 0.28) 70%,
-    rgba(245, 158, 11, 0.3) 100%
+    #1e1b4b 0%,
+    #312e81 40%,
+    #4c1d95 70%,
+    #581c87 100%
   );
   background-size: 250% 250%;
   animation: heroGradientShift 14s ease-in-out infinite alternate;
@@ -1041,54 +1030,47 @@ export default {
   }
 }
 
-.hero-event-card {
+.hero-showcase {
+  position: relative;
+  height: 560px;
+}
+
+.hero-showcase-card {
   position: absolute;
-  z-index: 10;
-  width: 232px;
-  align-items: center;
-  gap: 0.7rem;
-  background: rgba(255, 255, 255, 0.94);
+  width: 240px;
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.55);
-  border-radius: 1.1rem;
-  padding: 0.6rem 0.8rem 0.6rem 0.6rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
   text-decoration: none;
-  box-shadow: 0 14px 28px -10px rgba(79, 70, 229, 0.35), 0 8px 16px -8px rgba(0, 0, 0, 0.3);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  box-shadow: 0 20px 40px -12px rgba(79, 70, 229, 0.4), 0 10px 20px -10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.hero-event-card:hover {
-  transform: translateY(-6px) rotate(0deg) scale(1.03) !important;
-  background: rgba(255, 255, 255, 0.99);
-  box-shadow: 0 20px 36px -10px rgba(79, 70, 229, 0.45), 0 10px 20px -8px rgba(0, 0, 0, 0.35);
+.hero-showcase-card:hover {
+  transform: translateY(-6px) scale(1.03) !important;
+  box-shadow: 0 26px 48px -12px rgba(79, 70, 229, 0.5), 0 14px 24px -10px rgba(0, 0, 0, 0.35);
+  z-index: 10 !important;
 }
 
-.hero-event-card:hover .hero-event-arrow {
-  opacity: 1;
-  transform: translateX(2px);
-  color: #4f46e5;
-}
-
-.hero-event-thumb-wrap {
+.hero-showcase-card-img-wrap {
   position: relative;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  display: block;
 }
 
-.hero-event-card-img {
-  width: 44px;
-  height: 44px;
+.hero-showcase-card-img {
+  width: 100%;
+  height: 150px;
   object-fit: cover;
-  border-radius: 0.65rem;
   display: block;
 }
 
 .hero-event-pulse {
   position: absolute;
-  top: -3px;
-  right: -3px;
+  top: 10px;
+  right: 10px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -1116,11 +1098,9 @@ export default {
   }
 }
 
-.hero-event-card-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
+.hero-showcase-card-body {
+  display: block;
+  padding: 0.85rem 1rem 1.1rem;
 }
 
 .hero-event-card-label {
@@ -1131,40 +1111,33 @@ export default {
   color: #4f46e5;
 }
 
-.hero-event-card-title {
-  margin-top: 0.15rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.25;
+.hero-showcase-card-title {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
   color: #111827;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hero-event-arrow {
-  flex-shrink: 0;
-  font-size: 0.7rem;
-  color: #c7d2fe;
-  opacity: 0.6;
-  transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease;
 }
 
 .hero-event-spot-1 {
-  top: 18%;
-  left: 5%;
+  top: 0;
+  left: 8%;
+  z-index: 3;
   animation: heroFloat1 7s ease-in-out infinite;
 }
 
 .hero-event-spot-2 {
-  top: 56%;
-  right: 4%;
+  top: 140px;
+  right: 2%;
+  z-index: 2;
   animation: heroFloat2 8s ease-in-out infinite 0.6s;
 }
 
 .hero-event-spot-3 {
-  bottom: 15%;
-  left: 10%;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
   animation: heroFloat3 7.5s ease-in-out infinite 1.2s;
 }
 
@@ -1514,7 +1487,7 @@ export default {
     transform: none;
   }
 
-  .hero-gradient-overlay,
+  .hero-gradient-bg,
   .hero-orb {
     animation: none;
   }
