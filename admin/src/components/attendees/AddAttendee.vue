@@ -145,7 +145,7 @@ export default {
         formData.name.trim() !== "" &&
         formData.email.trim() !== "" &&
         formData.phone.trim() !== "" &&
-        formData.event_id === "choose-event"
+        formData.event_id !== "choose-event"
       );
     };
 
@@ -162,7 +162,7 @@ export default {
         if (formData.phone.trim() === "") {
           errors.phone = "Phone is required";
         }
-        if (formData.event_id.trim() === "choose-event") {
+        if (String(formData.event_id) === "choose-event") {
           errors.event_id = "Event is required";
         }
         return;
