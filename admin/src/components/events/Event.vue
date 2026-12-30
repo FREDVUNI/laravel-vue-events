@@ -4,7 +4,9 @@
       <v-row>
         <v-col>
           <div class="flex justify-between items-center mb-4">
-            <h1 class="text-2xl font-semibold mb-4">Events</h1>
+            <h1 class="text-2xl font-semibold mb-4">
+              {{ isOrganizer ? "My Events" : "Events" }}
+            </h1>
             <router-link
               to="/event-management/create"
               class="bg-blue-500 text-white px-3 py-1 rounded"
@@ -91,10 +93,13 @@ import { url, setHeaders } from "../api";
 import { shortenDetails, formatDateTime } from "../../utils";
 import { useRouter } from "vue-router";
 import { toast } from "vue3-toastify";
+import { useAuthStore } from "../../stores/authStore";
 
 export default {
   setup() {
     const router = useRouter();
+    const authStore = useAuthStore();
+    const isOrganizer = authStore.role === "organizer";
     const eventsData = ref([]);
     const search = ref("");
     const isSmallScreen = ref(false);
@@ -109,7 +114,7 @@ export default {
 
     const fetchEventsData = async () => {
       try {
-        const response = await axios.get(`${url}/events`, setHeaders());
+        const response = await axios.get(`${url}/events/manage`, setHeaders());
         eventsData.value = response.data.events;
       } catch (error) {
         console.error(error);
@@ -164,6 +169,7 @@ export default {
       shortenDetails,
       formatDateTime,
       formatPrice,
+      isOrganizer,
     };
   },
 };
