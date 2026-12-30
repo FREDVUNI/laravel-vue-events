@@ -209,7 +209,7 @@ export default {
 
     const fetchEventsData = async () => {
       try {
-        const response = await axios.get(`${url}/events`, setHeaders());
+        const response = await axios.get(`${url}/events/manage`, setHeaders());
         formData.event = response.data.events;
       } catch (error) {
         console.error(error);
