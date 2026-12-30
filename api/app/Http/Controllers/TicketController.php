@@ -27,13 +27,36 @@ class TicketController extends Controller
         }
     }
 
-    public function tickets()
+    public function tickets(Request $request)
     {
         try {
-            $tickets = Ticket::FetchTickets();
+            $tickets = Ticket::where('user_id', $request->user()->id)
+                ->whereHas('payment', function ($query) {
+                    $query->where('payment_status', 'paid');
+                })
+                ->with(['event', 'user'])
+                ->latest()
+                ->get();
             return response()->json(['tickets' => $tickets], 200);
         } catch (\Exception $e) {
-            return response()->json(['message' => $e], 500);
+            return response()->json(['message' => 'Something went wrong.'], 500);
+        }
+    }
+
+    public function show(Request $request, $slug)
+    {
+        try {
+            $ticket = Ticket::where('slug', $slug)->with(['event', 'user', 'payment'])->firstOrFail();
+
+            if ($ticket->user_id !== $request->user()->id) {
+                return response()->json(['message' => 'Forbidden.'], 403);
+            }
+
+            return response()->json(['ticket' => $ticket], 200);
+        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
+            return response()->json(['message' => 'Ticket not found.'], 404);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Something went wrong.'], 500);
         }
     }
 
