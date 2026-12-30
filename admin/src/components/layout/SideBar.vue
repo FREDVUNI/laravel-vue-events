@@ -104,7 +104,7 @@
             class="block py-2 px-4 hover:bg-gray-700 rounded transition duration-300"
             :class="{ 'bg-gray-700': $route.path === '/settings' }"
           >
-            Settings
+            Add User
           </router-link>
         </li>
       </ul>

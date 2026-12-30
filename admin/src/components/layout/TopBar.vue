@@ -60,7 +60,7 @@
               v-if="isAdmin"
               to="/settings"
               class="block px-4 py-2 text-gray-800 hover:bg-gray-200"
-              >Settings</router-link
+              >Add User</router-link
             >
             <router-link
               to="/profile"

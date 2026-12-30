@@ -1,7 +1,7 @@
 <template>
   <div class="container max-w-md mx-auto py-8 h-full">
     <div class="max-w-xl mx-auto bg-white rounded-lg overflow-hidden p-8">
-      <h1 class="text-2xl font-semibold mb-4">Register</h1>
+      <h1 class="text-2xl font-semibold mb-4">Add User</h1>
       <form @submit.prevent="submitHandler">
         <!-- Name Field -->
         <div class="mb-4">
@@ -98,7 +98,7 @@
           :disabled="!isValid || isLoading"
           class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-lg py-2 px-4 rounded-lg disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          Register
+          Add User
         </button>
       </form>
     </div>
