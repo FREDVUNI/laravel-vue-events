@@ -176,7 +176,6 @@ export default {
             email: formData.email,
             phone: formData.phone,
             event_id: formData.event_id,
-            slug: formData.name + " " + formData.email,
           },
           setHeaders(),
         );
