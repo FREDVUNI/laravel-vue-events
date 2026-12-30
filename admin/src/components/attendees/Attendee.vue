@@ -58,7 +58,7 @@
                     >
                       <v-icon>mdi-pencil</v-icon>
                     </router-link>
-                    <v-icon @click="deleteAttendee(item.id)" class="mx-2"
+                    <v-icon @click="deleteAttendee(item.slug)" class="mx-2"
                       >mdi-delete</v-icon
                     >
                   </td>
@@ -77,6 +77,7 @@
 import { ref, onMounted } from "vue";
 import axios from "axios";
 import { url, setHeaders } from "../api";
+import { toast } from "vue3-toastify";
 
 export default {
   setup() {
@@ -112,8 +113,24 @@ export default {
       }
     };
 
-    const deleteAttendee = (attendeeId) => {
-      console.log("Delete attendee with ID:", attendeeId);
+    const deleteAttendee = async (slug) => {
+      if (!window.confirm("Delete this attendee? This cannot be undone.")) {
+        return;
+      }
+      try {
+        await axios.delete(`${url}/attendees/delete/${slug}`, setHeaders());
+        attendeesData.value = attendeesData.value.filter((a) => a.slug !== slug);
+        toast.success("Attendee has been deleted.", {
+          position: "top-right",
+          timeout: 3000,
+        });
+      } catch (error) {
+        console.error(error);
+        toast.error("Could not delete the attendee.", {
+          position: "top-right",
+          timeout: 3000,
+        });
+      }
     };
 
     const checkScreenSize = () => {
