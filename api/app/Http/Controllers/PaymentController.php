@@ -12,9 +12,18 @@ class PaymentController extends Controller
     {
         $user = $request->user();
         $isOwner = $payment->ticket && $payment->ticket->user_id === $user->id;
-        $isStaff = in_array($user->role, [User::ROLE_ADMIN, User::ROLE_ORGANIZER], true);
 
-        return $isOwner || $isStaff;
+        if ($user->role === User::ROLE_ADMIN) {
+            return true;
+        }
+
+        if ($user->role === User::ROLE_ORGANIZER) {
+            return $isOwner || ($payment->ticket
+                && $payment->ticket->event
+                && $payment->ticket->event->organizer_id === $user->id);
+        }
+
+        return $isOwner;
     }
 
     public function store(Request $request)
