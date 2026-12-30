@@ -49,6 +49,9 @@ class DashboardController
 
         $revenuePerMonth = null;
         $topOrganizers = null;
+        $signupsPerMonth = null;
+        $cumulativeUsersPerMonth = null;
+        $topEvents = null;
 
         if (!$isOrganizer) {
             $paidPayments = (clone $paymentsQuery)
@@ -81,6 +84,45 @@ class DashboardController
                 ->sortByDesc('total_revenue')
                 ->take(5)
                 ->values();
+
+            $usersThisYear = User::whereYear('created_at', $currentYear)->get(['created_at', 'role']);
+
+            $signupsByMonth = $usersThisYear
+                ->groupBy(fn ($u) => $u->created_at->month)
+                ->map(fn ($group) => [
+                    'admin' => $group->where('role', User::ROLE_ADMIN)->count(),
+                    'organizer' => $group->where('role', User::ROLE_ORGANIZER)->count(),
+                    'attendee' => $group->where('role', User::ROLE_ATTENDEE)->count(),
+                ]);
+            $signupsPerMonth = $signupsByMonth;
+
+            $runningTotal = User::whereYear('created_at', '<', $currentYear)->count();
+            $cumulativeUsersPerMonth = [];
+            for ($month = 1; $month <= 12; $month++) {
+                $monthSplit = $signupsByMonth->get($month);
+                $runningTotal += $monthSplit ? array_sum($monthSplit) : 0;
+                $cumulativeUsersPerMonth[$month] = $runningTotal;
+            }
+
+            $topEvents = Ticket::whereHas('payment', function ($query) {
+                    $query->where('payment_status', 'paid');
+                })
+                ->whereHas('event')
+                ->with(['event', 'payment'])
+                ->get()
+                ->groupBy('event_id')
+                ->map(function ($tickets) {
+                    $event = $tickets->first()->event;
+                    return [
+                        'id' => $event->id,
+                        'title' => $event->title,
+                        'tickets_sold' => $tickets->count(),
+                        'revenue' => (int) $tickets->sum(fn ($t) => $t->payment->amount ?? 0),
+                    ];
+                })
+                ->sortByDesc('tickets_sold')
+                ->take(5)
+                ->values();
         }
 
         return response()->json([
@@ -97,6 +139,9 @@ class DashboardController
             'events_per_month' => $eventsPerMonth,
             'revenue_per_month' => $revenuePerMonth,
             'top_organizers' => $topOrganizers,
+            'signups_per_month' => $signupsPerMonth,
+            'cumulative_users_per_month' => $cumulativeUsersPerMonth,
+            'top_events' => $topEvents,
         ], 200);
     }
 }

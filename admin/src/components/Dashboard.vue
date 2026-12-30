@@ -87,6 +87,47 @@
           </div>
         </div>
       </div>
+
+      <!-- Admin-only: Growth -->
+      <div v-if="!isMine" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+        <div class="bg-gray-50 p-4 rounded-lg shadow">
+          <h2 class="text-lg font-semibold mb-4">New Signups per Month, by Role</h2>
+          <div class="relative h-64">
+            <Bar
+              v-if="signupsChartData"
+              :data="signupsChartData"
+              :options="stackedChartOptions"
+            />
+            <p v-else class="text-gray-500 text-sm">No signups recorded yet this year.</p>
+          </div>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-lg shadow">
+          <h2 class="text-lg font-semibold mb-4">Total Users Over Time</h2>
+          <div class="relative h-64">
+            <Line
+              v-if="cumulativeUsersChartData"
+              :data="cumulativeUsersChartData"
+              :options="chartOptions"
+            />
+            <p v-else class="text-gray-500 text-sm">No user data recorded yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin-only: Top Events -->
+      <div v-if="!isMine" class="grid grid-cols-1 gap-8 mt-8">
+        <div class="bg-gray-50 p-4 rounded-lg shadow">
+          <h2 class="text-lg font-semibold mb-4">Top Events by Tickets Sold</h2>
+          <div class="relative h-72 max-w-md mx-auto">
+            <Pie
+              v-if="topEventsChartData"
+              :data="topEventsChartData"
+              :options="pieChartOptions"
+            />
+            <p v-else class="text-gray-500 text-sm">No paid tickets recorded yet.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 </template>
@@ -94,7 +135,7 @@
 <script>
 import axios from "axios";
 import { setHeaders, url } from "./api";
-import { Line, Bar } from "vue-chartjs";
+import { Line, Bar, Pie } from "vue-chartjs";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -102,6 +143,7 @@ import {
   PointElement,
   LineElement,
   BarElement,
+  ArcElement,
   Title,
   Tooltip,
   Legend,
@@ -114,13 +156,14 @@ ChartJS.register(
   PointElement,
   LineElement,
   BarElement,
+  ArcElement,
   Title,
   Tooltip,
   Legend,
 );
 
 export default {
-  components: { Line, Bar },
+  components: { Line, Bar, Pie },
   data() {
     return {
       scope: "all",
@@ -136,6 +179,9 @@ export default {
       eventsChartData: null,
       revenueChartData: null,
       topOrganizersChartData: null,
+      signupsChartData: null,
+      cumulativeUsersChartData: null,
+      topEventsChartData: null,
       chartOptions: {
         responsive: true,
         maintainAspectRatio: false,
@@ -153,6 +199,11 @@ export default {
         responsive: true,
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
+      },
+      pieChartOptions: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "right" } },
       },
     };
   },
@@ -276,6 +327,63 @@ export default {
           };
         } else {
           this.topOrganizersChartData = null;
+        }
+
+        if (data.signups_per_month && Object.keys(data.signups_per_month).length) {
+          const adminData = Array(12).fill(0);
+          const organizerData = Array(12).fill(0);
+          const attendeeData = Array(12).fill(0);
+          for (const [month, split] of Object.entries(data.signups_per_month)) {
+            adminData[month - 1] = split.admin;
+            organizerData[month - 1] = split.organizer;
+            attendeeData[month - 1] = split.attendee;
+          }
+          this.signupsChartData = {
+            labels: monthLabels,
+            datasets: [
+              { label: "Admins", backgroundColor: "#f59e0b", data: adminData },
+              { label: "Organizers", backgroundColor: "#4f46e5", data: organizerData },
+              { label: "Attendees", backgroundColor: "#10b981", data: attendeeData },
+            ],
+          };
+        } else {
+          this.signupsChartData = null;
+        }
+
+        if (data.cumulative_users_per_month) {
+          const cumulativeData = Array(12).fill(0);
+          for (const [month, total] of Object.entries(data.cumulative_users_per_month)) {
+            cumulativeData[month - 1] = total;
+          }
+          this.cumulativeUsersChartData = {
+            labels: monthLabels,
+            datasets: [
+              {
+                label: "Total Users",
+                backgroundColor: "#0ea5e9",
+                borderColor: "#0284c7",
+                data: cumulativeData,
+                tension: 0.3,
+              },
+            ],
+          };
+        } else {
+          this.cumulativeUsersChartData = null;
+        }
+
+        if (data.top_events && data.top_events.length) {
+          this.topEventsChartData = {
+            labels: data.top_events.map((e) => e.title),
+            datasets: [
+              {
+                label: "Tickets Sold",
+                backgroundColor: "#ec4899",
+                data: data.top_events.map((e) => e.tickets_sold),
+              },
+            ],
+          };
+        } else {
+          this.topEventsChartData = null;
         }
       } catch (error) {
         console.error(error);
