@@ -5,12 +5,12 @@
         class="flex items-center hover:cursor-pointer"
         @click="toggleDropdown"
       >
-        <img
-          src="https://www.f6s.com/content-resource/profiles/3610847_th2.jpg"
-          alt="Profile"
-          class="h-8 w-8 rounded-full"
-        />
-        <span class="ml-2 text-gray-800">Fred</span>
+        <div
+          class="h-8 w-8 rounded-full bg-indigo-500 text-white flex items-center justify-center text-sm font-semibold"
+        >
+          {{ initials }}
+        </div>
+        <span class="ml-2 text-gray-800">{{ userName || "Account" }}</span>
         <div class="relative ml-2">
           <button class="focus:outline-none">
             <svg
@@ -82,15 +82,27 @@
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { ref, computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
+import axios from "axios";
 import { useAuthStore } from "../../stores/authStore";
+import { url, setHeaders } from "../api";
 
 const router = useRouter();
 const authStore = useAuthStore();
 
 const isDropdownOpen = ref(false);
+const userName = ref("");
 const isAdmin = computed(() => authStore.role === "admin");
+const initials = computed(() => {
+  if (!userName.value) return "?";
+  return userName.value
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+});
 
 function toggleDropdown() {
   isDropdownOpen.value = !isDropdownOpen.value;
@@ -101,6 +113,18 @@ function logout() {
   authStore.clearToken();
   router.push("/login");
 }
+
+async function fetchCurrentUser() {
+  if (!authStore.token && !localStorage.getItem("token")) return;
+  try {
+    const response = await axios.get(`${url}/auth/user`, setHeaders());
+    userName.value = response.data.name;
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+onMounted(fetchCurrentUser);
 </script>
 
 <style scoped>
