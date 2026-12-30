@@ -103,6 +103,7 @@ export default {
     const eventsData = ref([]);
     const search = ref("");
     const isSmallScreen = ref(false);
+    const deletingSlug = ref(null);
 
     const headers = [
       { text: "#", value: "id" },
@@ -129,19 +130,27 @@ export default {
       if (!window.confirm("Delete this event? This cannot be undone.")) {
         return;
       }
+      deletingSlug.value = slug;
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
       try {
-        await axios.delete(`${url}/events/delete/${slug}`, setHeaders());
+        await Promise.all([
+          axios.delete(`${url}/events/delete/${slug}`, setHeaders()),
+          minDelay,
+        ]);
         eventsData.value = eventsData.value.filter((e) => e.slug !== slug);
         toast.success("Event has been deleted.", {
           position: "top-right",
           timeout: 3000,
         });
       } catch (error) {
+        await minDelay;
         console.error(error);
         toast.error("Could not delete the event.", {
           position: "top-right",
           timeout: 3000,
         });
+      } finally {
+        deletingSlug.value = null;
       }
     };
 
@@ -166,6 +175,7 @@ export default {
       editEvent,
       deleteEvent,
       isSmallScreen,
+      deletingSlug,
       shortenDetails,
       formatDateTime,
       formatPrice,

@@ -188,9 +188,10 @@
         <button
           type="submit"
           :disabled="!isValid || isLoading"
-          class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-lg py-2 px-4 rounded-lg disabled:opacity-70 disabled:cursor-not-allowed"
+          class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-lg py-2 px-4 rounded-lg disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
-          Edit Event
+          <span v-if="isLoading" class="spinner" aria-hidden="true"></span>
+          {{ isLoading ? "saving changes..." : "Edit Event" }}
         </button>
       </form>
     </div>
@@ -198,7 +199,7 @@
 </template>
 
 <script>
-import { reactive, computed, onMounted } from "vue";
+import { reactive, computed, onMounted, ref } from "vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import axios from "axios";
 import { setHeaders, url } from "../api";
@@ -237,7 +238,7 @@ export default {
     ];
 
     const errors = reactive({});
-    const isLoading = false;
+    const isLoading = ref(false);
 
     const fetchEventDetails = async () => {
       try {
@@ -316,6 +317,9 @@ export default {
         return;
       }
 
+      isLoading.value = true;
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
+
       try {
         const data = new FormData();
         data.append("title", formData.title);
@@ -331,17 +335,17 @@ export default {
         data.append("category", formData.category);
         data.append("_method", "PATCH");
 
-        const response = await axios.post(
-          `${url}/events/update/${slug}`,
-          data,
-          setHeaders()
-        );
+        const [response] = await Promise.all([
+          axios.post(`${url}/events/update/${slug}`, data, setHeaders()),
+          minDelay,
+        ]);
         await router.push("/event-management");
         toast.success("Event has been updated.", {
           position: "top-right",
           timeout: 3000,
         });
       } catch (error) {
+        await minDelay;
         if (
           error.response &&
           error.response.data &&
@@ -372,6 +376,8 @@ export default {
             ? error.response.data.errors.category[0]
             : "";
         }
+      } finally {
+        isLoading.value = false;
       }
     };
 
@@ -425,5 +431,20 @@ export default {
   background-position: right 0.75rem center;
   background-size: 1rem;
   padding-right: 2.5rem;
+}
+
+.spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>
