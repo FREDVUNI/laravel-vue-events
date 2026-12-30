@@ -41,6 +41,7 @@
               >Dashboard</router-link
             >
             <router-link
+              v-if="isAdmin"
               to="/users"
               class="block px-4 py-2 text-gray-800 hover:bg-gray-200"
               >Users</router-link
@@ -56,6 +57,7 @@
               >Events</router-link
             >
             <router-link
+              v-if="isAdmin"
               to="/settings"
               class="block px-4 py-2 text-gray-800 hover:bg-gray-200"
               >Settings</router-link
@@ -65,9 +67,13 @@
               class="block px-4 py-2 text-gray-800 hover:bg-gray-200"
               >Profile</router-link
             >
-            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-200"
-              >Logout</a
+            <button
+              type="button"
+              class="block w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-200"
+              @click="logout"
             >
+              Logout
+            </button>
           </div>
         </div>
       </div>
@@ -76,12 +82,24 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
+import { useRouter } from "vue-router";
+import { useAuthStore } from "../../stores/authStore";
+
+const router = useRouter();
+const authStore = useAuthStore();
 
 const isDropdownOpen = ref(false);
+const isAdmin = computed(() => authStore.role === "admin");
 
 function toggleDropdown() {
   isDropdownOpen.value = !isDropdownOpen.value;
+}
+
+function logout() {
+  isDropdownOpen.value = false;
+  authStore.clearToken();
+  router.push("/login");
 }
 </script>
 

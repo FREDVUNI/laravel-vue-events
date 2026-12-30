@@ -296,6 +296,10 @@ export default {
   border-left: 3px solid #4f46e5;
 }
 
+.prose-like section {
+  scroll-margin-top: 90px;
+}
+
 .legal-note {
   background: #f9fafb;
   border: 1px solid #f1f5f9;
