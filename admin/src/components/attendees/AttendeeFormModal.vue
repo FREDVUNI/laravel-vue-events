@@ -130,18 +130,29 @@ export default {
       if (formData.name.trim() === "") {
         errors.name = "Name is required";
         valid = false;
+      } else {
+        errors.name = "";
       }
+
       if (formData.email.trim() === "") {
         errors.email = "Email is required";
         valid = false;
+      } else {
+        errors.email = "";
       }
+
       if (formData.phone.trim() === "") {
         errors.phone = "Phone is required";
         valid = false;
+      } else {
+        errors.phone = "";
       }
+
       if (!isEditMode.value && String(formData.event_id) === "choose-event") {
         errors.event_id = "Event is required";
         valid = false;
+      } else {
+        errors.event_id = "";
       }
 
       return valid;

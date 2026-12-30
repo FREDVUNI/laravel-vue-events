@@ -5,6 +5,7 @@ import EventView from "../views/events/EventView.vue";
 import UserView from "../views/users/UserView.vue";
 import PaymentView from "../views/payments/PaymentView.vue";
 import AttendeeView from "../views/attendees/AttendeeView.vue";
+import CategoryView from "../views/categories/CategoryView.vue";
 import NotFoundView from "../views/NotFoundView.vue";
 import { useAuthStore } from "../stores/authStore";
 import { toast } from "vue3-toastify";
@@ -44,6 +45,12 @@ const router = createRouter({
       path: "/users",
       name: "users",
       component: UserView,
+      meta: { requiresAuth: true, adminOnly: true },
+    },
+    {
+      path: "/categories",
+      name: "categories",
+      component: CategoryView,
       meta: { requiresAuth: true, adminOnly: true },
     },
     {

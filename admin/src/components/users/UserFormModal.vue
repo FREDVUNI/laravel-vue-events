@@ -140,18 +140,29 @@ export default {
       if (formData.name.trim() === "") {
         errors.name = "Name is required";
         valid = false;
+      } else {
+        errors.name = "";
       }
+
       if (formData.email.trim() === "") {
         errors.email = "Email is required";
         valid = false;
+      } else {
+        errors.email = "";
       }
+
       if (formData.role.trim() === "") {
         errors.role = "Role is required";
         valid = false;
+      } else {
+        errors.role = "";
       }
+
       if (!isEditMode.value && formData.password.trim() === "") {
         errors.password = "Password is required";
         valid = false;
+      } else {
+        errors.password = "";
       }
 
       return valid;

@@ -139,7 +139,7 @@
             <VueDatePicker
               v-model="formData.start_date"
               :config="{ format: 'Y-m-d H:i:s', enableTime: true }"
-              @input="clearError('start_date')"
+              @update:model-value="clearError('start_date')"
               class="w-full px-4 py-2 rounded-lg border placeholder-[#959ead] text-dark-hard"
             />
             <p v-if="errors.start_date" class="text-red-500 text-sm mt-1">{{ errors.start_date }}</p>
@@ -150,7 +150,7 @@
             <VueDatePicker
               v-model="formData.end_date"
               :config="{ format: 'Y-m-d H:i:s', enableTime: true }"
-              @input="clearError('end_date')"
+              @update:model-value="clearError('end_date')"
               class="w-full px-4 py-2 rounded-lg border placeholder-[#959ead] text-dark-hard"
             />
             <p v-if="errors.end_date" class="text-red-500 text-sm mt-1">{{ errors.end_date }}</p>
@@ -228,14 +228,22 @@ export default {
       if (formData.title.trim() === "") {
         errors.title = "Event title is required";
         valid = false;
+      } else {
+        errors.title = "";
       }
+
       if (formData.location.trim() === "") {
         errors.location = "Location is required";
         valid = false;
+      } else {
+        errors.location = "";
       }
+
       if (formData.description.trim() === "") {
         errors.description = "Description is required";
         valid = false;
+      } else {
+        errors.description = "";
       }
 
       const imageMissing =
@@ -243,6 +251,8 @@ export default {
       if (imageMissing) {
         errors.image = "Image / Flier is required";
         valid = false;
+      } else {
+        errors.image = "";
       }
 
       const currentDateTime = new Date();
@@ -253,6 +263,8 @@ export default {
       } else if (new Date(formData.start_date) <= currentDateTime) {
         errors.start_date = "Start date / time must be in the future";
         valid = false;
+      } else {
+        errors.start_date = "";
       }
 
       if (!formData.end_date || String(formData.end_date).trim() === "") {
@@ -261,6 +273,8 @@ export default {
       } else if (new Date(formData.end_date) <= currentDateTime) {
         errors.end_date = "End date / time must be in the future";
         valid = false;
+      } else {
+        errors.end_date = "";
       }
 
       return valid;
@@ -371,7 +385,11 @@ export default {
       if (formData.image instanceof File) {
         return URL.createObjectURL(formData.image);
       }
-      return typeof formData.image === "string" && formData.image ? formData.image : null;
+      if (typeof formData.image === "string" && formData.image) {
+        if (/^https?:\/\//i.test(formData.image)) return formData.image;
+        return `${url.replace(/\/api\/?$/, "")}/uploads/events/${formData.image}`;
+      }
+      return null;
     });
 
     return {

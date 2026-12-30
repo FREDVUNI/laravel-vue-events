@@ -9,6 +9,7 @@ use App\Http\Controllers\TicketController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PublicStatsController;
+use App\Http\Controllers\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,6 +45,9 @@ Route::prefix('auth')->group(function () {
 */
 Route::middleware('auth:sanctum')->group(function () {
 
+    // Event categories (read-only here; admins manage them below)
+    Route::get('/categories', [CategoryController::class, 'index']);
+
     // Attendee: RSVP to an event
     Route::post('/attendees', [AttendeeController::class, 'store']);
 
@@ -72,6 +76,12 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('users')->group(functi
     Route::get('edit/{id}',      [UserController::class, 'edit']);
     Route::patch('update/{id}',  [UserController::class, 'update']);
     Route::delete('delete/{id}', [UserController::class, 'delete']);
+});
+
+Route::middleware(['auth:sanctum', 'role:admin'])->prefix('categories')->group(function () {
+    Route::post('/',          [CategoryController::class, 'store']);
+    Route::patch('{id}',      [CategoryController::class, 'update']);
+    Route::delete('{id}',     [CategoryController::class, 'delete']);
 });
 
 /*
