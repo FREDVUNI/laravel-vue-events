@@ -4,7 +4,9 @@
       <v-row>
         <v-col>
           <div class="flex justify-between items-center mb-4">
-            <h1 class="text-2xl font-semibold mb-4">Attendees</h1>
+            <h1 class="text-2xl font-semibold mb-4">
+              {{ isOrganizer ? "My Attendees" : "Attendees" }}
+            </h1>
             <router-link 
               to="/attendee-management/create"
               class="bg-blue-500 text-white px-3 py-1 rounded"
@@ -78,9 +80,12 @@ import { ref, onMounted } from "vue";
 import axios from "axios";
 import { url, setHeaders } from "../api";
 import { toast } from "vue3-toastify";
+import { useAuthStore } from "../../stores/authStore";
 
 export default {
   setup() {
+    const authStore = useAuthStore();
+    const isOrganizer = authStore.role === "organizer";
     const attendeesData = ref([]);
     const search = ref("");
     const isSmallScreen = ref(false);
@@ -150,6 +155,7 @@ export default {
       editAttendee,
       deleteAttendee,
       isSmallScreen,
+      isOrganizer,
     };
   },
 };
