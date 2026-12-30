@@ -222,26 +222,26 @@
       </div>
     </section>
 
-    <section class="bg-white border-b border-gray-100 py-10" id="stats">
+    <section class="bg-white border-b border-gray-100 py-20" id="stats">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           v-if="isLoadingStats"
-          class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100"
+          class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-gray-100"
         >
-          <div v-for="n in 3" :key="n" class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0 first:pt-0">
+          <div v-for="n in 3" :key="n" class="stat-tile flex items-center justify-center gap-4 pt-8 sm:pt-0 first:pt-0">
             <div class="stat-icon skeleton-block"></div>
             <div>
-              <div class="skeleton-block skeleton-line" style="width: 3.5rem; height: 1.3rem"></div>
-              <div class="skeleton-block skeleton-line" style="width: 6rem; height: 0.7rem; margin-top: 0.4rem"></div>
+              <div class="skeleton-block skeleton-line" style="width: 4.5rem; height: 2rem"></div>
+              <div class="skeleton-block skeleton-line" style="width: 7.5rem; height: 0.9rem; margin-top: 0.5rem"></div>
             </div>
           </div>
         </div>
         <div
           v-else
-          class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 divide-y sm:divide-y-0 sm:divide-x divide-gray-100"
+          class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-gray-100"
           data-animate="fade-up"
         >
-          <div class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0 first:pt-0">
+          <div class="stat-tile flex items-center justify-center gap-4 pt-8 sm:pt-0 first:pt-0">
             <div class="stat-icon bg-indigo-50 text-indigo-600">
               <i class="fas fa-calendar-check"></i>
             </div>
@@ -250,7 +250,7 @@
               <div class="stat-label">Events Hosted</div>
             </div>
           </div>
-          <div class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0">
+          <div class="stat-tile flex items-center justify-center gap-4 pt-8 sm:pt-0">
             <div class="stat-icon bg-amber-50 text-amber-600">
               <i class="fas fa-users"></i>
             </div>
@@ -259,7 +259,7 @@
               <div class="stat-label">Attendees Welcomed</div>
             </div>
           </div>
-          <div class="stat-tile flex items-center justify-center gap-3 pt-6 sm:pt-0">
+          <div class="stat-tile flex items-center justify-center gap-4 pt-8 sm:pt-0">
             <div class="stat-icon bg-pink-50 text-pink-600">
               <i class="fas fa-bolt"></i>
             </div>
@@ -702,6 +702,7 @@ export default {
         await minDelay;
       } finally {
         this.isLoadingStats = false;
+        setTimeout(() => this.observeAnimatedElements(), 0);
       }
     },
 
@@ -1453,28 +1454,28 @@ export default {
 }
 
 .stat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 0.75rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 1rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.5rem;
   flex-shrink: 0;
 }
 
 .stat-number {
-  font-size: 1.5rem;
+  font-size: 2.25rem;
   font-weight: 800;
   color: #111827;
   line-height: 1.1;
 }
 
 .stat-label {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: #6b7280;
   font-weight: 600;
-  margin-top: 0.1rem;
+  margin-top: 0.25rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
