@@ -84,6 +84,7 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('users')->group(functi
 Route::middleware(['auth:sanctum', 'role:admin,organizer'])->group(function () {
 
     // Events CRUD
+    Route::get('/events/manage',          [EventController::class, 'manage']);
     Route::post('/events',                [EventController::class, 'store']);
     Route::patch('/events/update/{slug}', [EventController::class, 'update']);
     Route::delete('/events/delete/{slug}', [EventController::class, 'delete']);

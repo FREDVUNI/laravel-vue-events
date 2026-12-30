@@ -63,8 +63,8 @@ class UserController extends Controller
             $data = $request->validate([
                 'name' => 'required|min:4',
                 'email' => 'required|email|unique:users,email,' . $id,
-                'password' => 'required|min:6',
-                'role' => 'required'
+                'password' => 'nullable|min:6',
+                'role' => 'required|in:admin,organizer,attendee'
             ]);
             $user = User::getUser($id);
             $update = User::updateUser($id, $data);

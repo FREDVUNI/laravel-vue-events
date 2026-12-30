@@ -36,11 +36,19 @@ class PaymentController extends Controller
         }
     }
 
-    public function index()
+    public function index(Request $request)
     {
         try {
-            $payments = Payment::with(['ticket.event', 'ticket.user'])->latest()->get();
-            return response()->json($payments);
+            $user = $request->user();
+            $query = Payment::with(['ticket.event', 'ticket.user'])->latest();
+
+            if ($user->role === User::ROLE_ORGANIZER) {
+                $query->whereHas('ticket.event', function ($eventQuery) use ($user) {
+                    $eventQuery->where('organizer_id', $user->id);
+                });
+            }
+
+            return response()->json($query->get());
         } catch (\Exception $e) {
             return response()->json(['message' => 'Something went wrong.'], 500);
         }

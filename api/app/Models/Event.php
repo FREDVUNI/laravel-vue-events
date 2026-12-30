@@ -29,6 +29,7 @@ class Event extends Model
             'end_date' => $data['end_date'],
             'price' => $data['price'] ?? 0,
             'category' => $data['category'] ?? null,
+            'organizer_id' => $data['organizer_id'] ?? null,
         ]);
     }
 

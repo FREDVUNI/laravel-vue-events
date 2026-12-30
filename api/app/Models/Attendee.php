@@ -12,9 +12,17 @@ class Attendee extends Model
 
     protected $guarded = [];
 
-    public static function fetchAttendees()
+    public static function fetchAttendees($organizerId = null)
     {
-        return self::with('event')->latest()->get();
+        $query = self::with('event')->latest();
+
+        if ($organizerId) {
+            $query->whereHas('event', function ($q) use ($organizerId) {
+                $q->where('organizer_id', $organizerId);
+            });
+        }
+
+        return $query->get();
     }
 
     public static function createAttendee(array $data)
