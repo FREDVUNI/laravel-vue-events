@@ -46,7 +46,6 @@ class AttendeeController extends Controller
                     'required', 'email',
                     Rule::unique('attendees')->where('event_id', $eventId),
                 ],
-                'slug' => 'required',
                 'event_id' => 'required|exists:events,id',
             ]);
 
