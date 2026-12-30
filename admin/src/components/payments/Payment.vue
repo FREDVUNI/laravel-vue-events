@@ -43,6 +43,7 @@
                   <th>Status</th>
                   <th v-if="!isSmallScreen">Method</th>
                   <th v-if="!isSmallScreen">Date</th>
+                  <th>Actions</th>
                 </tr>
               </template>
 
@@ -62,6 +63,21 @@
                   </td>
                   <td v-if="!isSmallScreen">{{ item.payment_method }}</td>
                   <td v-if="!isSmallScreen">{{ formatDateTime(item.created_at) }}</td>
+                  <td>
+                    <v-icon
+                      v-if="cancelingSlug !== item.slug && canCancel(item)"
+                      @click="() => cancelPayment(item)"
+                      class="cursor-pointer"
+                      title="Cancel payment"
+                      >mdi-cancel</v-icon
+                    >
+                    <span
+                      v-if="cancelingSlug === item.slug"
+                      class="row-spinner"
+                      aria-label="Cancelling..."
+                    ></span>
+                    <span v-if="cancelingSlug !== item.slug && !canCancel(item)">&mdash;</span>
+                  </td>
                 </tr>
               </template>
 
@@ -82,6 +98,7 @@
 <script>
 import { ref, onMounted, onBeforeUnmount, nextTick } from "vue";
 import axios from "axios";
+import { toast } from "vue3-toastify";
 import { url, setHeaders } from "../api";
 import { formatDateTime } from "../../utils";
 import { useAuthStore } from "../../stores/authStore";
@@ -96,6 +113,7 @@ export default {
     const loading = ref(true);
     const scrollShell = ref(null);
     const showScrollFade = ref(false);
+    const cancelingSlug = ref(null);
     let tableWrapperEl = null;
     let resizeObserver = null;
 
@@ -105,6 +123,7 @@ export default {
         const response = await axios.get(`${url}/payments`, setHeaders());
         paymentsData.value = response.data.map((p) => ({
           id: p.id,
+          slug: p.ticket?.slug || null,
           event_title: p.ticket?.event?.title || "—",
           attendee_name: p.ticket?.user?.name || "—",
           attendee_email: p.ticket?.user?.email || "",
@@ -118,6 +137,42 @@ export default {
         console.error(error);
       } finally {
         loading.value = false;
+      }
+    };
+
+    const canCancel = (item) => {
+      return (
+        !!item.slug &&
+        (item.payment_status === "paid" || item.payment_status === "pending")
+      );
+    };
+
+    const cancelPayment = async (item) => {
+      if (!window.confirm("Cancel this payment? This cannot be undone.")) {
+        return;
+      }
+      cancelingSlug.value = item.slug;
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 600));
+      try {
+        await Promise.all([
+          axios.delete(`${url}/payments/${item.slug}`, setHeaders()),
+          minDelay,
+        ]);
+        const target = paymentsData.value.find((p) => p.slug === item.slug);
+        if (target) target.payment_status = "canceled";
+        toast.success("Payment has been cancelled.", {
+          position: "top-right",
+          timeout: 3000,
+        });
+      } catch (error) {
+        await minDelay;
+        console.error(error);
+        toast.error("Could not cancel the payment.", {
+          position: "top-right",
+          timeout: 3000,
+        });
+      } finally {
+        cancelingSlug.value = null;
       }
     };
 
@@ -188,9 +243,12 @@ export default {
       loading,
       scrollShell,
       showScrollFade,
+      cancelingSlug,
       formatCurrency,
       formatDateTime,
       statusClass,
+      canCancel,
+      cancelPayment,
       isOrganizer,
     };
   },
@@ -263,5 +321,22 @@ export default {
 .status-failed {
   background: #fee2e2;
   color: #991b1b;
+}
+
+.row-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(79, 70, 229, 0.25);
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: row-spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes row-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 </style>
