@@ -40,6 +40,8 @@
                   <th v-if="!isSmallScreen">#</th>
                   <th>Title</th>
                   <th>Description</th>
+                  <th v-if="!isSmallScreen">Price</th>
+                  <th v-if="!isSmallScreen">Category</th>
                   <th v-if="!isSmallScreen">Start Date</th>
                   <th v-if="!isSmallScreen">End Date</th>
                   <th></th>
@@ -51,6 +53,8 @@
                   <td v-if="!isSmallScreen">{{ index + 1 }}</td>
                   <td>{{ shortenDetails(item.title, 14) }}</td>
                   <td>{{ shortenDetails(item.description, 10) }}</td>
+                  <td v-if="!isSmallScreen">{{ formatPrice(item.price) }}</td>
+                  <td v-if="!isSmallScreen">{{ item.category || "—" }}</td>
                   <td v-if="!isSmallScreen">
                     {{ formatDateTime(item.start_date) }}
                   </td>
@@ -64,7 +68,7 @@
                       >mdi-pencil</v-icon
                     >
                     <v-icon
-                      @click="() => deleteEvent(item.id)"
+                      @click="() => deleteEvent(item.slug)"
                       class="mx-2 cursor-pointer"
                       >mdi-delete</v-icon
                     >
@@ -86,6 +90,7 @@ import axios from "axios";
 import { url, setHeaders } from "../api";
 import { shortenDetails, formatDateTime } from "../../utils";
 import { useRouter } from "vue-router";
+import { toast } from "vue3-toastify";
 
 export default {
   setup() {
@@ -115,12 +120,32 @@ export default {
       router.push(`/event-management/edit/${slug}`);
     };
 
-    const deleteEvent = (slug) => {
-      console.log("Delete event with ID:", slug);
+    const deleteEvent = async (slug) => {
+      if (!window.confirm("Delete this event? This cannot be undone.")) {
+        return;
+      }
+      try {
+        await axios.delete(`${url}/events/delete/${slug}`, setHeaders());
+        eventsData.value = eventsData.value.filter((e) => e.slug !== slug);
+        toast.success("Event has been deleted.", {
+          position: "top-right",
+          timeout: 3000,
+        });
+      } catch (error) {
+        console.error(error);
+        toast.error("Could not delete the event.", {
+          position: "top-right",
+          timeout: 3000,
+        });
+      }
     };
 
     const checkScreenSize = () => {
       isSmallScreen.value = window.innerWidth < 600;
+    };
+
+    const formatPrice = (price) => {
+      return !price ? "Free" : `UGX ${Number(price).toLocaleString()}`;
     };
 
     onMounted(() => {
@@ -138,6 +163,7 @@ export default {
       isSmallScreen,
       shortenDetails,
       formatDateTime,
+      formatPrice,
     };
   },
 };
