@@ -100,7 +100,6 @@ class AttendeeController extends Controller
                 'name' => 'required|min:5',
                 'phone' => 'required|min:10|max:14',
                 'email' => 'required|email',
-                'slug' => 'required',
                 'event_id' => 'required|exists:events,id',
             ]);
 
