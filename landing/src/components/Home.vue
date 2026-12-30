@@ -417,6 +417,12 @@
               >
                 {{ formatDate(event.start_date) }}
               </span>
+              <span
+                class="absolute bottom-3 right-3 text-xs font-bold px-3 py-1 rounded-full"
+                :class="event.price ? 'bg-gray-900/80 text-white' : 'bg-emerald-500 text-white'"
+              >
+                {{ formatPrice(event.price) }}
+              </span>
               <div
                 v-if="eventRibbon(event, index)"
                 class="ribbon"
@@ -426,6 +432,12 @@
               </div>
             </div>
             <div class="p-5">
+              <span
+                v-if="event.category"
+                class="category-tag inline-block mb-2"
+              >
+                {{ event.category }}
+              </span>
               <h3 class="text-lg font-bold text-gray-900 truncate">
                 {{ event.title }}
               </h3>
@@ -776,6 +788,10 @@ export default {
         month: "long",
         day: "numeric",
       });
+    },
+
+    formatPrice(price) {
+      return !price ? "Free" : `UGX ${Number(price).toLocaleString()}`;
     },
 
     eventImageUrl(image) {
@@ -1388,6 +1404,16 @@ export default {
 
 .ribbon-amber {
   background: linear-gradient(135deg, #fbbf24, #d97706);
+}
+
+.category-tag {
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
 }
 
 .contact-card {
