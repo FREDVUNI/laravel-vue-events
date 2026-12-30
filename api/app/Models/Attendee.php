@@ -57,11 +57,17 @@ class Attendee extends Model
     public static function updateAttendee(array $data, $slug)
     {
         $attendee = self::where('slug', $slug)->firstorFail();
+
+        $newSlug = $slug;
+        if ($data['name'] !== $attendee->name || $data['email'] !== $attendee->email) {
+            $newSlug = Str::slug($data['name'] . " " . $data['email']);
+        }
+
         $attendee->update([
             'name' => $data['name'],
             'email' => $data['email'],
             'phone' => $data['phone'],
-            'slug' => Str::slug($data['name'] . " " . $data['email']),
+            'slug' => $newSlug,
             'event_id' => $data['event_id'],
         ]);
         return $attendee;
