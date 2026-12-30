@@ -110,6 +110,7 @@ export default {
         });
         authStore.setAuthenticated(true);
         authStore.setToken(response.data.token);
+        authStore.setRole(response.data.role);
         router.push("/");
       } catch (error) {
         errors.email = error.response.data.errors.email[0];
