@@ -21,13 +21,15 @@ class EventController extends Controller
     {
         try {
             $data = $request->validate([
-                "title" => "required|unique:events|min:4|max:20",
+                "title" => "required|unique:events|min:4|max:255",
                 "description" => "required|min:4|max:200",
                 "location" => "required|string|max:255",
                 "slug" => "required",
                 "image" => "required|image|max:2048|mimes:jpeg,jpg,png,gif",
                 "start_date" => "required|date_format:Y-m-d H:i:s|after:now",
                 "end_date" => "required|date_format:Y-m-d H:i:s|after:now",
+                "price" => "nullable|integer|min:0",
+                "category" => "nullable|string|max:50",
             ]);
 
             if ($request->hasFile('image')) {
@@ -72,13 +74,15 @@ class EventController extends Controller
         try {
             // dd($request->all());
             $data = $request->validate([
-                "title" => "required|min:4|max:20",
+                "title" => "required|min:4|max:255",
                 "description" => "required|min:4|max:200",
                 "location" => "required|string|max:255",
                 "slug" => "required",
-                "image" => "required|image|max:2048|mimes:jpg,gif,png",
+                "image" => "nullable|image|max:2048|mimes:jpg,gif,png",
                 "start_date" => "required|date_format:Y-m-d H:i:s|after:now",
                 "end_date" => "required|date_format:Y-m-d H:i:s|after:now",
+                "price" => "nullable|integer|min:0",
+                "category" => "nullable|string|max:50",
             ]);
             $event = Event::getEvent($slug);
 
@@ -138,7 +142,7 @@ class EventController extends Controller
         $events = Event::where('start_date', '>', now())
             ->orderBy('start_date')
             ->take(6)
-            ->get(['title', 'slug', 'image', 'start_date', 'description', 'location']);
+            ->get(['title', 'slug', 'image', 'start_date', 'description', 'location', 'price', 'category']);
 
         return response()->json(['events' => $events]);
     }
