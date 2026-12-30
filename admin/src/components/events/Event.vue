@@ -192,4 +192,21 @@ export default {
 .search-input {
   width: 300px;
 }
+
+.row-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(79, 70, 229, 0.25);
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: row-spin 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes row-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 </style>
