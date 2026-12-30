@@ -1,5 +1,7 @@
 <template>
   <div class="modal-backdrop min-h-screen flex items-center justify-center p-4">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
     <div class="relative max-w-[440px] w-full auth-card">
       <button
         type="button"
@@ -135,11 +137,33 @@ export default {
 
 <style scoped>
 .modal-backdrop {
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)),
-    url("https://images.unsplash.com/photo-1603228254119-e6a4d095dc59?auto=format&fit=crop&w=1400&q=80");
-  background-size: cover;
-  background-position: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #4338ca, #7c3aed);
+}
+
+.auth-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.auth-orb-1 {
+  width: 320px;
+  height: 320px;
+  top: -110px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.6), transparent 70%);
+}
+
+.auth-orb-2 {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.5), transparent 70%);
 }
 
 .pill-input {

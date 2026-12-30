@@ -67,7 +67,7 @@
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <p class="text-sm text-gray-500 mb-6">
-        {{ loading ? "Loading events..." : `Showing ${filteredEvents.length} of ${events.length} events` }}
+        {{ loading ? "Loading events..." : showingText }}
       </p>
 
       <div v-if="loading" class="flex flex-col items-center justify-center py-20 text-gray-500">
@@ -85,7 +85,7 @@
 
       <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <router-link
-          v-for="event in filteredEvents"
+          v-for="event in paginatedEvents"
           :key="event.slug"
           :to="{ name: 'event-details', params: { slug: event.slug }, query: { from: 'events' } }"
           class="group block rounded-xl overflow-hidden bg-white shadow hover:shadow-xl transition-shadow duration-300"
@@ -125,7 +125,37 @@
           </div>
         </router-link>
       </div>
+
+      <div v-if="totalPages > 1" class="flex items-center justify-center gap-2 mt-10">
+        <button
+          class="page-pill"
+          :disabled="currentPage === 1"
+          @click="currentPage--"
+          aria-label="Previous page"
+        >
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button
+          v-for="page in totalPages"
+          :key="page"
+          class="page-pill"
+          :class="{ 'page-pill-active': page === currentPage }"
+          @click="currentPage = page"
+        >
+          {{ page }}
+        </button>
+        <button
+          class="page-pill"
+          :disabled="currentPage === totalPages"
+          @click="currentPage++"
+          aria-label="Next page"
+        >
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
     </div>
+
+    <SiteFooter />
   </div>
 </template>
 
@@ -133,9 +163,11 @@
 import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
 import { setPendingScroll } from "../scrollIntent";
+import SiteFooter from "./Footer.vue";
 
 export default {
   name: "EventsBrowse",
+  components: { SiteFooter },
   data() {
     return {
       events: [],
@@ -144,12 +176,19 @@ export default {
       timeFilter: "upcoming",
       categoryFilter: "all",
       sortBy: "soonest",
+      currentPage: 1,
+      perPage: 9,
       timeFilters: [
         { value: "upcoming", label: "Upcoming" },
         { value: "past", label: "Past" },
         { value: "all", label: "All" },
       ],
     };
+  },
+  watch: {
+    filteredEvents() {
+      this.currentPage = 1;
+    },
   },
   setup() {
     const authStore = useAuthStore();
@@ -190,6 +229,20 @@ export default {
       });
 
       return list;
+    },
+    totalPages() {
+      return Math.max(1, Math.ceil(this.filteredEvents.length / this.perPage));
+    },
+    paginatedEvents() {
+      const start = (this.currentPage - 1) * this.perPage;
+      return this.filteredEvents.slice(start, start + this.perPage);
+    },
+    showingText() {
+      const total = this.filteredEvents.length;
+      if (total === 0) return `Showing 0 of ${this.events.length} events`;
+      const start = (this.currentPage - 1) * this.perPage + 1;
+      const end = Math.min(start + this.perPage - 1, total);
+      return `Showing ${start}-${end} of ${total} events`;
     },
   },
   mounted() {
@@ -295,6 +348,32 @@ export default {
   background: #f3f4f6;
   border: none;
   cursor: pointer;
+}
+
+.page-pill {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4b5563;
+  background: #f3f4f6;
+  transition: all 0.2s ease;
+}
+
+.page-pill:hover:not(:disabled) {
+  background: #e5e7eb;
+}
+
+.page-pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-pill-active {
+  background: #4f46e5;
+  color: #fff;
 }
 
 .ribbon {

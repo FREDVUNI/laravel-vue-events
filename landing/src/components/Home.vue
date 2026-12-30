@@ -260,33 +260,35 @@
       </div>
     </section>
 
-    <section class="relative bg-white py-20 overflow-hidden" id="categories">
+    <section class="relative bg-indigo-50/60 py-20 overflow-hidden" id="categories">
       <div class="categories-bg"></div>
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12" data-animate="fade-up">
-          <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">What's on</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">
-            Every kind of event
-          </h2>
-          <p class="mt-4 text-gray-600">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10" data-animate="fade-up">
+          <div>
+            <span class="inline-block text-xs font-bold tracking-[0.2em] uppercase text-indigo-600 mb-3">What's on</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 max-w-sm">
+              Every kind of event
+            </h2>
+          </div>
+          <p class="text-gray-600 sm:max-w-xs sm:text-right">
             From festivals to founder meetups &mdash; here's what's happening
             on Ratiba.
           </p>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="category-scroll flex sm:flex-wrap gap-3 overflow-x-auto pb-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0">
           <div
             v-for="(type, index) in eventTypes"
             :key="type.label"
-            class="category-tile flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all duration-300"
+            class="category-pill flex items-center gap-2.5 rounded-full bg-white px-5 py-3 shadow-sm flex-shrink-0 transition-all duration-300"
             data-animate="scale"
             :style="{ transitionDelay: (index % 4) * 0.08 + 's' }"
           >
             <div
-              :class="['h-11 w-11 rounded-xl flex items-center justify-center text-lg flex-shrink-0', type.bg, type.text]"
+              :class="['h-8 w-8 rounded-full flex items-center justify-center text-sm flex-shrink-0', type.bg, type.text]"
             >
               <i :class="['fas', type.icon]"></i>
             </div>
-            <span class="font-semibold text-gray-800 text-sm">{{ type.label }}</span>
+            <span class="font-semibold text-gray-800 text-sm whitespace-nowrap">{{ type.label }}</span>
           </div>
         </div>
       </div>
@@ -535,85 +537,7 @@
       </div>
     </section>
 
-    <footer class="bg-gray-900 pt-16 pb-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-10">
-          <div class="col-span-2 sm:col-span-1">
-            <a href="#" class="flex items-center gap-2 text-white font-bold text-lg mb-4">
-              <img src="/images/logo-icon.svg" alt="" class="h-9 w-9 rounded-lg" />
-              Ratiba
-            </a>
-            <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
-              Discover, RSVP and show up. Ratiba brings Kampala's best events
-              to your fingertips.
-            </p>
-            <div class="flex gap-3 mt-5">
-              <a href="#" aria-label="Twitter" class="footer-social">
-                <i class="fab fa-twitter"></i>
-              </a>
-              <a href="#" aria-label="Facebook" class="footer-social">
-                <i class="fab fa-facebook"></i>
-              </a>
-              <a href="#" aria-label="Instagram" class="footer-social">
-                <i class="fab fa-instagram"></i>
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">
-              Explore
-            </h4>
-            <ul class="space-y-3 text-gray-400 text-sm">
-              <li><a href="#" class="hover:text-white transition">Home</a></li>
-              <li><a href="#about" @click="scrollToSection('about', $event)" class="hover:text-white transition">About</a></li>
-              <li><router-link to="/events" class="hover:text-white transition">Events</router-link></li>
-              <li><a href="#contact" @click="scrollToSection('contact', $event)" class="hover:text-white transition">Contact</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">
-              Legal
-            </h4>
-            <ul class="space-y-3 text-gray-400 text-sm">
-              <li>
-                <router-link to="/terms" class="hover:text-white transition"
-                  >Terms and Conditions</router-link
-                >
-              </li>
-              <li>
-                <router-link to="/privacy" class="hover:text-white transition"
-                  >Privacy Policy</router-link
-                >
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wide">
-              Get in Touch
-            </h4>
-            <ul class="space-y-3 text-gray-400 text-sm">
-              <li>
-                <a
-                  href="mailto:eventsmanagement@gmail.com"
-                  class="hover:text-white transition break-all"
-                  >eventsmanagement@gmail.com</a
-                >
-              </li>
-              <li>Kampala, Uganda</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="border-t border-gray-800 mt-12 pt-6">
-          <p class="text-center text-gray-500 text-sm">
-            &copy; {{ new Date().getFullYear() }} Ratiba. All rights reserved.
-          </p>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
   </div>
 </template>
 
@@ -621,9 +545,11 @@
 import axios from "axios";
 import { useAuthStore } from "../stores/authStore";
 import { consumePendingScroll } from "../scrollIntent";
+import SiteFooter from "./Footer.vue";
 
 export default {
   name: "Ratiba",
+  components: { SiteFooter },
   data() {
     return {
       mobileMenuOpen: false,
@@ -1480,29 +1406,23 @@ export default {
   transform: translateY(-2px);
 }
 
-.footer-social {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #9ca3af;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
-}
-
-.footer-social:hover {
-  background: #4f46e5;
-  color: #fff;
-  transform: translateY(-2px);
-}
-
-.category-tile:hover {
+.category-pill:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 24px -10px rgba(17, 24, 39, 0.15);
-  border-color: transparent;
+}
+
+.category-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c7d2fe transparent;
+}
+
+.category-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.category-scroll::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 9999px;
 }
 
 .categories-bg {
