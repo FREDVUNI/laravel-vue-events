@@ -97,6 +97,7 @@ export default {
       email: "",
       phone: "",
       slug: "",
+      event_id: "",
     });
 
     const errors = reactive({});
@@ -145,6 +146,7 @@ export default {
             email: formData.email,
             phone: formData.phone,
             slug: formData.slug,
+            event_id: formData.event_id,
           },
           setHeaders()
         );
@@ -165,12 +167,12 @@ export default {
           `${url}/attendees/edit/${slugValue}`,
           setHeaders()
         );
-        const { name, email, phone, slug } = response.data.attendee;
+        const { name, email, phone, event_id } = response.data.attendee;
         formData.name = name;
         formData.email = email;
         formData.phone = phone;
         formData.slug = slugValue;
-        console.log(response);
+        formData.event_id = event_id;
       } catch (error) {
         console.error(error);
       }
