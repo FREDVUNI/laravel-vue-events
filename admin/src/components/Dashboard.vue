@@ -1,19 +1,25 @@
 <template>
   <main class="flex-1 p-4">
     <div class="bg-white rounded-lg p-6">
-      <h1 class="text-2xl font-semibold mb-4">Dashboard</h1>
+      <h1 class="text-2xl font-semibold mb-4">
+        {{ isMine ? "My Dashboard" : "Dashboard" }}
+      </h1>
 
       <!-- Stat Cards Row -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <div class="bg-blue-200 p-4 rounded-lg shadow-md">
-          <h2 class="text-lg font-semibold mb-2">Total Events</h2>
+          <h2 class="text-lg font-semibold mb-2">
+            {{ isMine ? "My Events" : "Total Events" }}
+          </h2>
           <p class="text-gray-700">{{ stats.total_events }}</p>
         </div>
         <div class="bg-green-200 p-4 rounded-lg shadow-md">
-          <h2 class="text-lg font-semibold mb-2">Upcoming Events</h2>
+          <h2 class="text-lg font-semibold mb-2">
+            {{ isMine ? "My Upcoming Events" : "Upcoming Events" }}
+          </h2>
           <p class="text-gray-700">{{ stats.upcoming_events }}</p>
         </div>
-        <div class="bg-yellow-200 p-4 rounded-lg shadow-md">
+        <div v-if="!isMine" class="bg-yellow-200 p-4 rounded-lg shadow-md">
           <h2 class="text-lg font-semibold mb-2">Registered Users</h2>
           <p class="text-gray-700">{{ stats.registered_users }}</p>
         </div>
@@ -28,7 +34,7 @@
         </div>
         <div class="bg-indigo-200 p-4 rounded-lg shadow-md">
           <h2 class="text-lg font-semibold mb-2">Total Revenue</h2>
-          <p class="text-gray-700">${{ stats.total_revenue }}</p>
+          <p class="text-gray-700">{{ formatCurrency(stats.total_revenue) }}</p>
         </div>
       </div>
 
@@ -36,19 +42,23 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
         <div class="bg-gray-50 p-4 rounded-lg shadow">
           <h2 class="text-lg font-semibold mb-4">Tickets Sold per Month</h2>
-          <Line
-            v-if="ticketsChartData"
-            :data="ticketsChartData"
-            :options="chartOptions"
-          />
+          <div class="relative h-64">
+            <Line
+              v-if="ticketsChartData"
+              :data="ticketsChartData"
+              :options="chartOptions"
+            />
+          </div>
         </div>
         <div class="bg-gray-50 p-4 rounded-lg shadow">
           <h2 class="text-lg font-semibold mb-4">Events Created per Month</h2>
-          <Bar
-            v-if="eventsChartData"
-            :data="eventsChartData"
-            :options="chartOptions"
-          />
+          <div class="relative h-64">
+            <Bar
+              v-if="eventsChartData"
+              :data="eventsChartData"
+              :options="chartOptions"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -87,6 +97,7 @@ export default {
   components: { Line, Bar },
   data() {
     return {
+      scope: "all",
       stats: {
         total_events: 0,
         upcoming_events: 0,
@@ -103,7 +114,15 @@ export default {
       },
     };
   },
+  computed: {
+    isMine() {
+      return this.scope === "mine";
+    },
+  },
   methods: {
+    formatCurrency(amount) {
+      return `UGX ${Number(amount || 0).toLocaleString()}`;
+    },
     async fetchDashboardStats() {
       try {
         const response = await axios.get(
@@ -111,9 +130,10 @@ export default {
           setHeaders(),
         );
         const data = response.data;
+        this.scope = data.scope || "all";
 
         // Update stats
-        this.stats = { 
+        this.stats = {
           total_events: data.total_events,
           upcoming_events: data.upcoming_events,
           registered_users: data.registered_users,
