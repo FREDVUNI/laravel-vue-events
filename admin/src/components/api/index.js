@@ -9,11 +9,13 @@ export const setHeaders = () => {
 
   // console.log("Sending Token:", token);
 
+  // No Content-Type here: axios sets the right one per request body
+  // (application/json for a plain object, multipart/form-data with the
+  // correct boundary for a FormData payload like event/image uploads).
   return {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/json",
-      "Content-Type": "application/json",
     },
   };
 };
