@@ -160,8 +160,11 @@ onBeforeUnmount(() => {
 function logout() {
   isDropdownOpen.value = false;
   authStore.clearToken();
-  // Admin has no login page of its own; signing in only ever happens on the landing site.
-  window.location.href = `${import.meta.env.VITE_LANDING_URL}/`;
+  // Admin has no login page of its own; signing in only ever happens on the
+  // landing site. Its own session (separate-origin storage) is untouched by
+  // clearToken() above, so ?logout=1 tells it to clear itself too — otherwise
+  // its navbar would still show the user as signed in after this redirect.
+  window.location.href = `${import.meta.env.VITE_LANDING_URL}/?logout=1`;
 }
 
 async function fetchCurrentUser() {

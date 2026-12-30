@@ -61,6 +61,32 @@
           </div>
         </div>
       </div>
+
+      <!-- Admin-only: Revenue & Commission -->
+      <div v-if="!isMine" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+        <div class="bg-gray-50 p-4 rounded-lg shadow">
+          <h2 class="text-lg font-semibold mb-4">Platform Revenue vs. Organizer Payouts</h2>
+          <div class="relative h-64">
+            <Bar
+              v-if="revenueChartData"
+              :data="revenueChartData"
+              :options="stackedChartOptions"
+            />
+            <p v-else class="text-gray-500 text-sm">No paid transactions yet this year.</p>
+          </div>
+        </div>
+        <div class="bg-gray-50 p-4 rounded-lg shadow">
+          <h2 class="text-lg font-semibold mb-4">Top Organizers by Revenue</h2>
+          <div class="relative h-64">
+            <Bar
+              v-if="topOrganizersChartData"
+              :data="topOrganizersChartData"
+              :options="horizontalChartOptions"
+            />
+            <p v-else class="text-gray-500 text-sm">No organizer revenue recorded yet.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 </template>
@@ -108,9 +134,25 @@ export default {
       },
       ticketsChartData: null,
       eventsChartData: null,
+      revenueChartData: null,
+      topOrganizersChartData: null,
       chartOptions: {
         responsive: true,
         maintainAspectRatio: false,
+      },
+      stackedChartOptions: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true },
+          y: { stacked: true },
+        },
+      },
+      horizontalChartOptions: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
       },
     };
   },
@@ -193,7 +235,49 @@ export default {
             },
           ],
         };
-      } catch (error) { 
+
+        // Admin-only: revenue vs. commission, and top organizers
+        if (data.revenue_per_month && Object.keys(data.revenue_per_month).length) {
+          const commissionData = Array(12).fill(0);
+          const organizerData = Array(12).fill(0);
+          for (const [month, split] of Object.entries(data.revenue_per_month)) {
+            commissionData[month - 1] = split.commission;
+            organizerData[month - 1] = split.organizer;
+          }
+          this.revenueChartData = {
+            labels: monthLabels,
+            datasets: [
+              {
+                label: "Platform Revenue",
+                backgroundColor: "#4f46e5",
+                data: commissionData,
+              },
+              {
+                label: "Organizer Payouts",
+                backgroundColor: "#a5b4fc",
+                data: organizerData,
+              },
+            ],
+          };
+        } else {
+          this.revenueChartData = null;
+        }
+
+        if (data.top_organizers && data.top_organizers.length) {
+          this.topOrganizersChartData = {
+            labels: data.top_organizers.map((o) => o.name),
+            datasets: [
+              {
+                label: "Revenue Generated (UGX)",
+                backgroundColor: "#059669",
+                data: data.top_organizers.map((o) => o.total_revenue),
+              },
+            ],
+          };
+        } else {
+          this.topOrganizersChartData = null;
+        }
+      } catch (error) {
         console.error(error);
       }
     },

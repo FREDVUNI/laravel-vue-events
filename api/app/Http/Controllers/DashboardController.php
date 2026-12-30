@@ -47,6 +47,42 @@ class DashboardController
             ->groupBy(fn ($event) => $event->created_at->month)
             ->map->count();
 
+        $revenuePerMonth = null;
+        $topOrganizers = null;
+
+        if (!$isOrganizer) {
+            $paidPayments = (clone $paymentsQuery)
+                ->where('payment_status', 'paid')
+                ->whereYear('created_at', $currentYear)
+                ->get(['created_at', 'commission_amount', 'organizer_amount']);
+
+            $revenuePerMonth = $paidPayments
+                ->groupBy(fn ($payment) => $payment->created_at->month)
+                ->map(fn ($group) => [
+                    'commission' => (int) $group->sum('commission_amount'),
+                    'organizer' => (int) $group->sum('organizer_amount'),
+                ]);
+
+            $topOrganizers = Payment::where('payment_status', 'paid')
+                ->whereHas('ticket.event.organizer')
+                ->with('ticket.event.organizer')
+                ->get()
+                ->groupBy(fn ($payment) => $payment->ticket->event->organizer_id)
+                ->map(function ($payments) {
+                    $organizer = $payments->first()->ticket->event->organizer;
+                    return [
+                        'id' => $organizer->id,
+                        'name' => $organizer->name,
+                        'total_revenue' => (int) $payments->sum('amount'),
+                        'commission_generated' => (int) $payments->sum('commission_amount'),
+                        'net_payout' => (int) $payments->sum('organizer_amount'),
+                    ];
+                })
+                ->sortByDesc('total_revenue')
+                ->take(5)
+                ->values();
+        }
+
         return response()->json([
             'scope' => $isOrganizer ? 'mine' : 'all',
             'total_events' => (clone $eventsQuery)->count(),
@@ -59,6 +95,8 @@ class DashboardController
             'total_revenue' => (int) (clone $paymentsQuery)->where('payment_status', 'paid')->sum('amount'),
             'tickets_per_month' => $ticketsPerMonth,
             'events_per_month' => $eventsPerMonth,
+            'revenue_per_month' => $revenuePerMonth,
+            'top_organizers' => $topOrganizers,
         ], 200);
     }
 }
