@@ -46,8 +46,6 @@
             {{ errors.email }}
           </p>
         </div>
-        <!-- slug field -->
-        <input type="hidden" name="slug" id="slug" v-model="formData.slug" />
         <!-- Phone Field -->
         <div class="mb-4">
           <label for="phone" class="block text-[#5a7184] font-semibold mb-2"
@@ -96,7 +94,6 @@ export default {
       name: "",
       email: "",
       phone: "",
-      slug: "",
       event_id: "",
     });
 
@@ -113,8 +110,7 @@ export default {
       return (
         formData.name.trim() !== "" &&
         formData.email.trim() !== "" &&
-        formData.phone.trim() !== "" &&
-        formData.slug.trim() !== ""
+        formData.phone.trim() !== ""
       );
     };
 
@@ -131,9 +127,6 @@ export default {
         if (formData.phone.trim() === "") {
           errors.phone = "Phone is required";
         }
-        if (formData.slug.trim() === "") {
-          errors.slug = "Slug is required";
-        }
         return;
       }
 
@@ -145,7 +138,6 @@ export default {
             name: formData.name,
             email: formData.email,
             phone: formData.phone,
-            slug: formData.slug,
             event_id: formData.event_id,
           },
           setHeaders()
@@ -171,7 +163,6 @@ export default {
         formData.name = name;
         formData.email = email;
         formData.phone = phone;
-        formData.slug = slugValue;
         formData.event_id = event_id;
       } catch (error) {
         console.error(error);
