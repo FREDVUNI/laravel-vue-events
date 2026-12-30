@@ -194,7 +194,7 @@
 </template>
 
 <script>
-import { reactive, computed } from "vue";
+import { reactive, computed, ref } from "vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import axios from "axios";
 import { setHeaders, url } from "../api";
@@ -231,7 +231,7 @@ export default {
 
     const errors = reactive({});
 
-    const isLoading = false;
+    const isLoading = ref(false);
 
     const clearError = (field) => {
       if (errors[field]) {
