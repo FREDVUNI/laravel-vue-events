@@ -38,42 +38,6 @@ class Ticket extends Model
         return $ticket;
     }
 
-    public static function getTicket($slug)
-    {
-        return self::where('slug', $slug)->firstOrFail();
-    }
-
-    public static function editTicket($slug)
-    {
-        return self::where('slug', $slug)->firstOrFail();
-    }
-
-    public static function updateTicket($slug, array $data)
-    {
-        $ticket = self::where('slug', $slug)->firstOrFail();
-
-        $ticket->update([
-            'ticket_type' => $data['ticket_type'],
-            'price' => $data['price'],
-            'slug' => Str::slug($data['ticket_type']),
-            'user_id' => $data['user_id'],
-        ]);
-
-        $event = $ticket->event;
-        $event->update([
-            'start_date' => $data['start_date'],
-            'end_date' => $data['end_date'],
-        ]);
-
-        return $ticket;
-    }
-
-    public static function deleteTicket($slug)
-    {
-        $ticket = self::where('slug', $slug)->firstOrFail();
-        $ticket->delete();
-    }
-
     public function event()
     {
         return $this->belongsTo(Event::class);
