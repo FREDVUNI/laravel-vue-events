@@ -95,6 +95,18 @@ cd admin
 npm install
 ```
 
+### Demo Accounts
+
+After seeding, these accounts are ready to use on the dashboard (`/login`) and landing page sign-in:
+
+| Role          | Email                  | Password  |
+| :------------ | :---------------------- | :-------- |
+| Admin         | `admin@test.com`        | `password` |
+| Organizer     | `organizer@test.com`    | `password` |
+| Attendee      | `attendee@test.com`     | `password` |
+
+The seeder also creates a separate, configurable admin account (`admin@gmail.com` / `admin` by default) via the `$myEmail` / `$myPassword` variables in `DatabaseSeeder.php` — see [Database Setup & Seeding](#installation) above.
+
 ## Usage
 
 ### Start the Development Server
@@ -120,7 +132,7 @@ The landing page will be accessible at `http://localhost:5173`.
 
 ### Screenshot
 
-![image](https://github.com/FREDVUNI/laravel-vue-events/assets/41730664/f6da752b-d6d9-4016-a284-256ab84e0ed1)
+![Landing page](docs/screenshots/landing.png)
 
 ### Dashboard
 
@@ -137,7 +149,7 @@ The dashboard will be accessible at `http://localhost:5179`
 
 ### Screenshot
 
-![image](https://github.com/FREDVUNI/laravel-vue-events/assets/41730664/a75770db-1057-415f-b731-c1b783de7f95)
+![Admin dashboard](docs/screenshots/admin-dashboard.png)
 
 ## API Endpoints
 
