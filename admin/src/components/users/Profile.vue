@@ -3,20 +3,11 @@
     <div class="max-w-xl mx-auto bg-white rounded-lg overflow-hidden p-8">
       <h1 class="text-2xl font-semibold mb-4">Profile</h1>
       <div class="mb-8">
-        <div class="relative w-20 h-20 rounded-full bg-gray-200 mb-4">
-          <img
-            src="https://www.f6s.com/content-resource/profiles/3610847_th2.jpg"
-            alt="profile"
-            class="rounded-full bg-gray-200"
-          />
-        </div>
-        <button
-          type="button"
-          @click="handleDeleteImage"
-          class="text-red-500 font-semibold"
+        <div
+          class="w-20 h-20 rounded-full bg-indigo-500 text-white flex items-center justify-center text-2xl font-semibold"
         >
-          Delete
-        </button>
+          {{ initials }}
+        </div>
       </div>
 
       <form @submit.prevent="submitHandler">
@@ -129,7 +120,7 @@
 </template>
 
 <script>
-import { reactive, onMounted } from "vue";
+import { reactive, computed, onMounted } from "vue";
 import axios from "axios";
 import { useRouter } from "vue-router";
 import { toast } from "vue3-toastify";
@@ -148,6 +139,16 @@ export default {
 
     const errors = reactive({});
     const isLoading = false;
+
+    const initials = computed(() => {
+      if (!formData.name) return "?";
+      return formData.name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join("");
+    });
 
     const clearError = (field) => {
       if (errors[field]) {
@@ -221,18 +222,6 @@ export default {
       }
     };
 
-    const handleDeleteImage = async () => {
-      try {
-        const response = await axios.delete(
-          `${url}/auth/profile/delete-image`,
-          setHeaders()
-        );
-        // console.log(response.data);
-      } catch (error) {
-        console.error(error.response.data);
-      }
-    };
-
     const fetchUserData = async () => {
       try {
         const response = await axios.get(`${url}/auth/user`, setHeaders());
@@ -254,10 +243,10 @@ export default {
       formData,
       errors,
       isLoading,
+      initials,
       clearError,
       isValid,
       submitHandler,
-      handleDeleteImage,
       fetchUserData,
     };
   },
