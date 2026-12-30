@@ -26,7 +26,7 @@
             </v-card-title>
             <v-divider></v-divider>
 
-            <div style="overflow-x: auto">
+            <div class="table-scroll-shell" ref="scrollShell" :class="{ 'show-scroll-fade': showScrollFade }">
             <v-data-table
               v-model:search="search"
               :items="paymentsData"
@@ -80,7 +80,7 @@
 </template>
 
 <script>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onBeforeUnmount, nextTick } from "vue";
 import axios from "axios";
 import { url, setHeaders } from "../api";
 import { formatDateTime } from "../../utils";
@@ -94,6 +94,10 @@ export default {
     const search = ref("");
     const isSmallScreen = ref(false);
     const loading = ref(true);
+    const scrollShell = ref(null);
+    const showScrollFade = ref(false);
+    let tableWrapperEl = null;
+    let resizeObserver = null;
 
     const fetchPaymentsData = async () => {
       loading.value = true;
@@ -140,10 +144,41 @@ export default {
       isSmallScreen.value = window.innerWidth < 600;
     };
 
-    onMounted(() => {
-      fetchPaymentsData();
+    const updateScrollFade = () => {
+      if (!tableWrapperEl) {
+        showScrollFade.value = false;
+        return;
+      }
+      const { scrollLeft, clientWidth, scrollWidth } = tableWrapperEl;
+      showScrollFade.value = scrollLeft + clientWidth < scrollWidth - 1;
+    };
+
+    const attachScrollWatcher = () => {
+      tableWrapperEl = scrollShell.value?.querySelector(".v-table__wrapper") || null;
+      if (!tableWrapperEl) return;
+
+      tableWrapperEl.addEventListener("scroll", updateScrollFade);
+      resizeObserver = new ResizeObserver(updateScrollFade);
+      resizeObserver.observe(tableWrapperEl);
+      updateScrollFade();
+    };
+
+    onMounted(async () => {
       checkScreenSize();
       window.addEventListener("resize", checkScreenSize);
+      await fetchPaymentsData();
+      await nextTick();
+      attachScrollWatcher();
+    });
+
+    onBeforeUnmount(() => {
+      window.removeEventListener("resize", checkScreenSize);
+      if (tableWrapperEl) {
+        tableWrapperEl.removeEventListener("scroll", updateScrollFade);
+      }
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      }
     });
 
     return {
@@ -151,6 +186,8 @@ export default {
       search,
       isSmallScreen,
       loading,
+      scrollShell,
+      showScrollFade,
       formatCurrency,
       formatDateTime,
       statusClass,
@@ -163,6 +200,27 @@ export default {
 <style>
 .search-input {
   width: 300px;
+}
+
+.table-scroll-shell {
+  position: relative;
+}
+
+.table-scroll-shell::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.table-scroll-shell.show-scroll-fade::after {
+  opacity: 1;
 }
 
 .truncate-cell {
