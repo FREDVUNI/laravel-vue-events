@@ -41,6 +41,7 @@
                   <tr>
                     <th>#</th>
                     <th>Name</th>
+                    <th>Date Created</th>
                     <th></th>
                   </tr>
                 </template>
@@ -49,6 +50,7 @@
                   <tr>
                     <td>{{ index + 1 }}</td>
                     <td>{{ item.name }}</td>
+                    <td>{{ formatDateTime(item.created_at) }}</td>
                     <td>
                       <v-icon @click="editingCategory = item" class="mx-2 cursor-pointer"
                         >mdi-pencil</v-icon
@@ -85,6 +87,7 @@ import { ref, onMounted } from "vue";
 import axios from "axios";
 import { url, setHeaders } from "../api";
 import { toast } from "vue3-toastify";
+import { formatDateTime } from "../../utils";
 import CategoryFormModal from "./CategoryFormModal.vue";
 
 export default {
@@ -105,16 +108,16 @@ export default {
     };
 
     const deleteCategory = async (id) => {
-      if (!window.confirm("Delete this category? This cannot be undone.")) {
+      if (!window.confirm("Delete this event category? This cannot be undone.")) {
         return;
       }
       try {
         await axios.delete(`${url}/categories/${id}`, setHeaders());
         categoriesData.value = categoriesData.value.filter((c) => c.id !== id);
-        toast.success("Category has been deleted.", { position: "top-right", timeout: 3000 });
+        toast.success("Event category has been deleted.", { position: "top-right", timeout: 3000 });
       } catch (error) {
         console.error(error);
-        toast.error("Could not delete the category.", { position: "top-right", timeout: 3000 });
+        toast.error("Could not delete the event category.", { position: "top-right", timeout: 3000 });
       }
     };
 
@@ -129,6 +132,7 @@ export default {
       editingCategory,
       fetchCategoriesData,
       deleteCategory,
+      formatDateTime,
     };
   },
 };

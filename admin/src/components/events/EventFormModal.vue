@@ -127,7 +127,7 @@
               :class="{ 'border-red-500': errors.category, 'border-[#c3cad9]': !errors.category }"
             >
               <option value="" disabled>Select a category</option>
-              <option v-for="c in categoryOptions" :key="c" :value="c">{{ c }}</option>
+              <option v-for="c in categories" :key="c.id" :value="c.name">{{ c.name }}</option>
             </select>
             <p v-if="errors.category" class="text-red-500 text-sm mt-1">{{ errors.category }}</p>
           </div>
@@ -200,18 +200,16 @@ export default {
       end_date: formatDate(new Date()),
     });
 
-    const categoryOptions = [
-      "Festival",
-      "Food & Drink",
-      "Music",
-      "Tech",
-      "Sports",
-      "Networking",
-      "Arts & Culture",
-      "Education",
-      "Community",
-      "Comedy",
-    ];
+    const categories = ref([]);
+
+    const fetchCategories = async () => {
+      try {
+        const response = await axios.get(`${url}/categories`, setHeaders());
+        categories.value = response.data.categories;
+      } catch (error) {
+        console.error("Error fetching categories:", error);
+      }
+    };
 
     const errors = reactive({});
     const isLoading = ref(false);
@@ -303,6 +301,7 @@ export default {
     };
 
     onMounted(() => {
+      fetchCategories();
       if (isEditMode.value) {
         fetchEventDetails();
       }
@@ -397,7 +396,7 @@ export default {
       formData,
       errors,
       isLoading,
-      categoryOptions,
+      categories,
       clearError,
       isValid,
       submitHandler,

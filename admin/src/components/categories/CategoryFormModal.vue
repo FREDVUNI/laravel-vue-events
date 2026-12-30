@@ -15,7 +15,7 @@
         </svg>
       </button>
 
-      <h1 class="text-2xl font-semibold mb-4">{{ isEditMode ? "Edit Category" : "Add Category" }}</h1>
+      <h1 class="text-2xl font-semibold mb-4">{{ isEditMode ? "Edit Event Category" : "Add Event Category" }}</h1>
 
       <form @submit.prevent="submitHandler">
         <div class="mb-4">
@@ -38,7 +38,7 @@
           class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-lg py-2 px-4 rounded-lg disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           <span v-if="isLoading" class="spinner" aria-hidden="true"></span>
-          {{ isLoading ? "saving..." : (isEditMode ? "Save changes" : "Add category") }}
+          {{ isLoading ? "saving..." : (isEditMode ? "Save changes" : "Add event category") }}
         </button>
       </form>
     </div>
@@ -90,10 +90,10 @@ export default {
       try {
         if (isEditMode.value) {
           await axios.patch(`${url}/categories/${props.category.id}`, { name: formData.name }, setHeaders());
-          toast.success("Category has been updated.", { position: "top-right", timeout: 3000 });
+          toast.success("Event category has been updated.", { position: "top-right", timeout: 3000 });
         } else {
           await axios.post(`${url}/categories`, { name: formData.name }, setHeaders());
-          toast.success("Category has been created.", { position: "top-right", timeout: 3000 });
+          toast.success("Event category has been created.", { position: "top-right", timeout: 3000 });
         }
 
         emit("saved");
@@ -102,7 +102,7 @@ export default {
         if (error.response?.data?.errors) {
           errors.name = error.response.data.errors.name ? error.response.data.errors.name[0] : "";
         } else {
-          toast.error("Could not save the category.", { position: "top-right", timeout: 3000 });
+          toast.error("Could not save the event category.", { position: "top-right", timeout: 3000 });
         }
       } finally {
         isLoading.value = false;

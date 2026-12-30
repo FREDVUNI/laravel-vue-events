@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
 import DashboardView from "../views/DashboardView.vue";
-import ProfileView from "../views/users/ProfileView.vue";
 import EventView from "../views/events/EventView.vue";
 import UserView from "../views/users/UserView.vue";
 import PaymentView from "../views/payments/PaymentView.vue";
@@ -22,12 +21,6 @@ const router = createRouter({
     {
       path: "/dashboard",
       redirect: "/",
-    },
-    {
-      path: "/profile",
-      name: "profile",
-      component: ProfileView,
-      meta: { requiresAuth: true },
     },
     {
       path: "/attendee-management",

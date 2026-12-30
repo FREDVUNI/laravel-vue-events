@@ -57,18 +57,20 @@
             v-if="isDropdownOpen"
             class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50"
           >
-            <router-link
-              to="/profile"
-              class="block px-4 py-2 text-gray-800 hover:bg-gray-200"
-              @click="isDropdownOpen = false"
-              >Profile</router-link
+            <button
+              type="button"
+              class="block w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-200"
+              @click="openProfile(false)"
             >
-            <router-link
-              to="/profile?focus=password"
-              class="block px-4 py-2 text-gray-800 hover:bg-gray-200"
-              @click="isDropdownOpen = false"
-              >Change Password</router-link
+              Profile
+            </button>
+            <button
+              type="button"
+              class="block w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-200"
+              @click="openProfile(true)"
             >
+              Change Password
+            </button>
             <a
               :href="landingUrl"
               class="block px-4 py-2 text-gray-800 hover:bg-gray-200"
@@ -100,6 +102,12 @@
       </div>
     </div>
   </header>
+
+  <ProfileModal
+    v-if="showProfileModal"
+    :focus-password="focusPasswordOnOpen"
+    @close="showProfileModal = false"
+  />
 </template>
 
 <script setup>
@@ -107,6 +115,7 @@ import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import axios from "axios";
 import { useAuthStore } from "../../stores/authStore";
 import { url, setHeaders } from "../api";
+import ProfileModal from "../users/ProfileModal.vue";
 
 const authStore = useAuthStore();
 
@@ -114,6 +123,14 @@ const emit = defineEmits(["toggle-sidebar"]);
 
 const isDropdownOpen = ref(false);
 const accountMenu = ref(null);
+const showProfileModal = ref(false);
+const focusPasswordOnOpen = ref(false);
+
+function openProfile(focusPassword) {
+  isDropdownOpen.value = false;
+  focusPasswordOnOpen.value = focusPassword;
+  showProfileModal.value = true;
+}
 const userName = ref("");
 const landingUrl = `${import.meta.env.VITE_LANDING_URL}/`;
 const initials = computed(() => {
