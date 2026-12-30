@@ -668,7 +668,7 @@ export default {
     },
 
     async fetchUpcomingEvents() {
-      const minDelay = new Promise((resolve) => setTimeout(resolve, 500));
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 1400));
       try {
         const apiUrl = import.meta.env.VITE_API_URL;
         const [{ data }] = await Promise.all([
@@ -686,7 +686,7 @@ export default {
     },
 
     async fetchPublicStats() {
-      const minDelay = new Promise((resolve) => setTimeout(resolve, 500));
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 1400));
       try {
         const apiUrl = import.meta.env.VITE_API_URL;
         const [{ data }] = await Promise.all([
