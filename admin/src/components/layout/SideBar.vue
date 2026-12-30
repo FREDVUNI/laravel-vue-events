@@ -71,13 +71,22 @@
             Event Management
           </router-link>
         </li>
-        <li>
+        <li v-if="isAdmin">
           <router-link
             to="/users"
             class="block py-2 px-4 hover:bg-gray-700 rounded transition duration-300"
             :class="{ 'bg-gray-700': $route.path === '/users' }"
           >
             users
+          </router-link>
+        </li>
+        <li>
+          <router-link
+            to="/payment-management"
+            class="block py-2 px-4 hover:bg-gray-700 rounded transition duration-300"
+            :class="{ 'bg-gray-700': $route.path === '/payment-management' }"
+          >
+            Payments
           </router-link>
         </li>
         <li>
@@ -89,7 +98,7 @@
             Profile
           </router-link>
         </li>
-        <li>
+        <li v-if="isAdmin">
           <router-link
             to="/settings"
             class="block py-2 px-4 hover:bg-gray-700 rounded transition duration-300"
@@ -112,11 +121,22 @@
 </template>
 
 <script>
+import { useAuthStore } from "../../stores/authStore";
+
 export default {
+  setup() {
+    const authStore = useAuthStore();
+    return { authStore };
+  },
   data() {
     return {
       showSidebar: true,
     };
+  },
+  computed: {
+    isAdmin() {
+      return this.authStore.role === "admin";
+    },
   },
   methods: {
     toggleSidebar() {
