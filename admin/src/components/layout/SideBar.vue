@@ -95,14 +95,13 @@
         </router-link>
       </li>
       <li>
-        <router-link
-          to="/profile"
-          class="block py-2 px-4 hover:bg-gray-700 rounded transition duration-300"
-          :class="{ 'bg-gray-700': $route.path === '/profile' }"
-          @click="$emit('close')"
+        <button
+          type="button"
+          class="block w-full text-left py-2 px-4 hover:bg-gray-700 rounded transition duration-300"
+          @click="$emit('open-profile', false); $emit('close')"
         >
           Profile
-        </router-link>
+        </button>
       </li>
     </ul>
   </aside>
@@ -118,7 +117,7 @@ export default {
       default: false,
     },
   },
-  emits: ["close"],
+  emits: ["close", "open-profile"],
   setup() {
     const authStore = useAuthStore();
     return { authStore };

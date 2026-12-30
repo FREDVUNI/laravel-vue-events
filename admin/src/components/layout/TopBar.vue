@@ -102,12 +102,6 @@
       </div>
     </div>
   </header>
-
-  <ProfileModal
-    v-if="showProfileModal"
-    :focus-password="focusPasswordOnOpen"
-    @close="showProfileModal = false"
-  />
 </template>
 
 <script setup>
@@ -115,21 +109,17 @@ import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import axios from "axios";
 import { useAuthStore } from "../../stores/authStore";
 import { url, setHeaders } from "../api";
-import ProfileModal from "../users/ProfileModal.vue";
 
 const authStore = useAuthStore();
 
-const emit = defineEmits(["toggle-sidebar"]);
+const emit = defineEmits(["toggle-sidebar", "open-profile"]);
 
 const isDropdownOpen = ref(false);
 const accountMenu = ref(null);
-const showProfileModal = ref(false);
-const focusPasswordOnOpen = ref(false);
 
 function openProfile(focusPassword) {
   isDropdownOpen.value = false;
-  focusPasswordOnOpen.value = focusPassword;
-  showProfileModal.value = true;
+  emit("open-profile", focusPassword);
 }
 const userName = ref("");
 const landingUrl = `${import.meta.env.VITE_LANDING_URL}/`;
